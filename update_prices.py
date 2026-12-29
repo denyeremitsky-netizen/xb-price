@@ -38,7 +38,8 @@ DEFAULT_RATES = {
     "JPY": 152.0,
 }
 
-CARD_IMAGE_PRIORITY = ("BrandedKeyArt", "Poster", "BoxArt", "FeaturePromotionalSquareArt")
+# Только чистые обложки без зелёных плашек Xbox / Series X|S / One / 360
+CARD_IMAGE_PRIORITY = ("Poster", "BoxArt", "FeaturePromotionalSquareArt")
 BANNER_IMAGE_PRIORITY = ("TitledHeroArt", "SuperHeroArt", "Screenshot", "Poster", "BoxArt")
 
 FALLBACK_GAMES = [
@@ -185,7 +186,10 @@ def fetch_english_metadata(big_ids):
             }
         time.sleep(REQUEST_DELAY)
 
-    missing = [bid for bid in big_ids if bid not in meta or not meta[bid]["name"]]
+    missing = [
+        bid for bid in big_ids
+        if bid not in meta or not meta[bid]["name"] or not meta[bid]["image"] or not meta[bid]["banner"]
+    ]
     for i in range(0, len(missing), BATCH_SIZE):
         chunk = missing[i:i + BATCH_SIZE]
         batch, _ = fetch_products_batch(chunk, "PL", "en-US")
@@ -225,7 +229,7 @@ def main():
     rates = fetch_fx_rates(prev_rates)
     print(f"Курсы валют ({rates['source']}): {rates['values']}")
 
-    # Строго английские названия и обложки (независимо от региона цены)
+    # Строго английские названия и свежие чистые обложки (без старого кэша из games.json)
     en_meta = fetch_english_metadata(big_ids)
 
     games_out = {}
@@ -234,8 +238,8 @@ def main():
         em = en_meta.get(bid, {})
         games_out[bid] = {
             "name": em.get("name") or g.get("name") or bid,
-            "image": em.get("image") or g.get("image") or "",
-            "banner": em.get("banner") or g.get("banner") or em.get("image") or g.get("image") or "",
+            "image": em.get("image") or "",
+            "banner": em.get("banner") or em.get("image") or "",
             "gamePass": bool(g.get("gamePass")),
             "category": em.get("category") or g.get("category") or "",
             "prices": {},
@@ -263,7 +267,6 @@ def main():
                 if offer:
                     games_out[bid]["prices"][region_code] = offer
                     found += 1
-                # Если в US не нашлась картинка, добираем запасной URL из PL
                 if region_code == "PL" and (not games_out[bid]["image"] or not games_out[bid]["banner"]):
                     c_img, b_img = extract_images(prod)
                     games_out[bid]["image"] = games_out[bid]["image"] or c_img
