@@ -1270,4 +1270,362 @@
                 const modal = document.getElementById('gameModal');
                 modal.classList.add('hidden');
                 modal.classList.remove('flex');
-                document.body.
+               document.body.classList.remove('overflow-hidden');
+                state.selectedGameId = null;
+            }
+
+            function updateModalFavBtn(isFav) {
+                const btn = document.getElementById('modalFavBtn');
+                btn.className = isFav
+                    ? 'inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer border bg-red-500/20 border-red-400/50 text-red-100 hover:bg-red-500/30'
+                    : 'inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer border bg-black/55 border-white/20 text-white hover:bg-black/80';
+                btn.innerHTML = `
+                    <svg class="w-4 h-4 ${isFav ? 'text-red-400 fill-red-400' : ''}" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                    </svg>
+                    <span>${escapeHtml(isFav ? t('inFav') : t('addFav'))}</span>
+                `;
+            }
+
+            function updateActiveAlertUI(gameId, currencyObj) {
+                const row = document.getElementById('activeAlertRow');
+                const val = state.alerts[gameId];
+                if (val !== undefined) {
+                    document.getElementById('activeAlertText').textContent = `${t('alertActive')} ${val} ${currencyObj.symbol}`;
+                    row.classList.remove('hidden');
+                } else {
+                    row.classList.add('hidden');
+                }
+            }
+
+            function renderChart(game, priceSource, displayObj) {
+                const canvas = document.getElementById('priceHistoryChart');
+                if (!canvas || typeof Chart === 'undefined') return;
+
+                if (chartInstance) {
+                    chartInstance.destroy();
+                    chartInstance = null;
+                }
+
+                document.getElementById('modalChartTitle').textContent = t('chartTitle');
+                document.getElementById('modalChartNote').textContent = game.isLive ? t('chartEstNote') : '';
+
+                if (!priceSource || priceSource.usdCurrent == null) {
+                    document.getElementById('statLow').textContent = '';
+                    document.getElementById('statHigh').textContent = '';
+                    return;
+                }
+
+                const full = convertUsdToCurrency(priceSource.usdOriginal, displayObj);
+                const curr = convertUsdToCurrency(priceSource.usdCurrent, displayObj);
+                const seed = game.title.length;
+
+                const series = [
+                    full,
+                    full,
+                    full * (0.85 - (seed % 3) * 0.05),
+                    full,
+                    full * 0.78,
+                    full * 0.78,
+                    full,
+                    full * (0.70 - (seed % 4) * 0.04),
+                    full * 0.90,
+                    full,
+                    full * 0.80,
+                    curr
+                ].map(v => Number(Math.max(curr * (game.atl ? 1 : 0.92), v).toFixed(2)));
+
+                const minPrice = Math.min(...series);
+                const maxPrice = Math.max(...series);
+
+                document.getElementById('statLow').textContent = `${t('lowLabel')} ${formatMoney(minPrice, displayObj)}`;
+                document.getElementById('statHigh').textContent = `${t('highLabel')} ${formatMoney(maxPrice, displayObj)}`;
+
+                chartInstance = new Chart(canvas.getContext('2d'), {
+                    type: 'line',
+                    data: {
+                        labels: t('months'),
+                        datasets: [{
+                            label: displayObj.currency,
+                            data: series,
+                            borderColor: '#16A34A',
+                            backgroundColor: 'rgba(22, 163, 74, 0.15)',
+                            borderWidth: 2.5,
+                            pointRadius: 3.5,
+                            pointHoverRadius: 6,
+                            pointBackgroundColor: '#16A34A',
+                            stepped: 'before',
+                            fill: true
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                backgroundColor: '#222222',
+                                borderColor: '#2A2A2A',
+                                borderWidth: 1,
+                                titleColor: '#FFFFFF',
+                                bodyColor: '#16A34A',
+                                callbacks: {
+                                    label: ctx => formatMoney(ctx.parsed.y, displayObj)
+                                }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                grid: { color: 'rgba(255,255,255,0.05)' },
+                                ticks: { color: '#9CA3AF', font: { size: 11 } }
+                            },
+                            y: {
+                                grid: { color: 'rgba(255,255,255,0.05)' },
+                                ticks: {
+                                    color: '#9CA3AF',
+                                    font: { size: 11 },
+                                    callback: val => `${val} ${displayObj.symbol}`
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // --- Live Data Loader (prices.json) ---
+            async function loadPricesJson() {
+                try {
+                    const resp = await fetch(`./prices.json?t=${Date.now()}`, { cache: 'no-store' });
+                    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+                    const data = await resp.json();
+
+                    // Update exchange rates from prices.json
+                    const ratesValues = data && data.rates && data.rates.values;
+                    if (ratesValues && typeof ratesValues === 'object') {
+                        state.liveRates = { ...ratesValues };
+                        for (const c of getAllDisplayCurrencies()) {
+                            const val = Number(ratesValues[c.currency]);
+                            if (Number.isFinite(val) && val > 0) {
+                                c.rateFromUSD = val;
+                            }
+                        }
+                    }
+
+                    // Merge live games into catalog (and auto-append any newly added BigIds)
+                    const merged = DEFAULT_CATALOG.map(g => ({ ...g, isLive: false, livePrices: null }));
+                    const liveGames = (data && data.games) || {};
+
+                    for (const [bigId, liveInfo] of Object.entries(liveGames)) {
+                        const upperId = bigId.toUpperCase();
+                        const prices = (liveInfo && liveInfo.prices) || {};
+                        const hasAnyDiscount = Object.values(prices).some(
+                            info => info && Number(info.msrp) > Number(info.price) && Number(info.price) > 0
+                        );
+                        const existing = merged.find(g => g.bigId && g.bigId.toUpperCase() === upperId);
+
+                        if (existing) {
+                            existing.isLive = true;
+                            existing.livePrices = prices;
+                            if (liveInfo && liveInfo.name) existing.title = liveInfo.name;
+                            existing.isNewDeal = hasAnyDiscount;
+                            existing.atl = false;
+                        } else {
+                            const gameName = (liveInfo && liveInfo.name) || bigId;
+                            merged.push({
+                                id: bigId.toLowerCase(),
+                                bigId,
+                                title: gameName,
+                                initials: makeInitials(gameName),
+                                baseUSD: 0,
+                                discount: 0,
+                                isNewDeal: hasAnyDiscount,
+                                atl: false,
+                                gamePass: false,
+                                eaPlay: false,
+                                metacritic: null,
+                                opencritic: null,
+                                gradient: pickGradient(bigId),
+                                image: '',
+                                isLive: true,
+                                livePrices: prices
+                            });
+                        }
+                    }
+
+                    gamesList = merged;
+                    state.liveLoaded = true;
+                    state.liveLoadFailed = false;
+                    state.updatedAt = data.updated_at || null;
+                } catch {
+                    state.liveLoaded = false;
+                    state.liveLoadFailed = true;
+                }
+
+                updateStatusUI();
+                renderBudgetChips();
+                renderGames();
+                if (state.selectedGameId) openModal(state.selectedGameId);
+            }
+
+            // --- Wishlist Toggle ---
+            function toggleWishlist(gameId) {
+                const idx = state.wishlist.indexOf(gameId);
+                if (idx >= 0) state.wishlist.splice(idx, 1);
+                else state.wishlist.push(gameId);
+                localStorage.setItem(KEYS.wishlist, JSON.stringify(state.wishlist));
+                renderTabs();
+                renderGames();
+                if (state.selectedGameId === gameId) {
+                    updateModalFavBtn(state.wishlist.includes(gameId));
+                }
+            }
+
+            // --- Profile Dropdown Logic ---
+            const profileMenuBtn = document.getElementById('profileMenuBtn');
+            const profileDropdown = document.getElementById('profileDropdown');
+            const profileMenuWrapper = document.getElementById('profileMenuWrapper');
+
+            function closeProfileMenu() {
+                profileDropdown.classList.add('hidden');
+                profileMenuBtn.setAttribute('aria-expanded', 'false');
+            }
+
+            profileMenuBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isHidden = profileDropdown.classList.contains('hidden');
+                profileDropdown.classList.toggle('hidden', !isHidden);
+                profileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!profileMenuWrapper.contains(e.target)) closeProfileMenu();
+            });
+
+            document.getElementById('profileWishlistBtn').addEventListener('click', () => {
+                state.tab = 'wishlist';
+                renderTabs();
+                renderGames();
+                closeProfileMenu();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // --- Event Listeners ---
+            document.getElementById('logoHomeBtn').addEventListener('click', () => {
+                state.tab = 'all';
+                state.budget = 'all';
+                state.search = '';
+                document.querySelectorAll('.search-input').forEach(i => { i.value = ''; });
+                renderTabs();
+                renderBudgetChips();
+                renderGames();
+            });
+
+            document.getElementById('regionSelect').addEventListener('change', e => {
+                state.region = e.target.value;
+                localStorage.setItem(KEYS.region, state.region);
+                renderGames();
+                if (state.selectedGameId) openModal(state.selectedGameId);
+            });
+
+            document.getElementById('displayCurrencySelect').addEventListener('change', e => {
+                state.displayCurrency = e.target.value;
+                localStorage.setItem(KEYS.displayCurrency, state.displayCurrency);
+                renderBudgetChips();
+                renderGames();
+                if (state.selectedGameId) openModal(state.selectedGameId);
+            });
+
+            document.getElementById('langToggleBtn').addEventListener('click', () => {
+                const order = ['ru', 'ua', 'en'];
+                state.lang = order[(order.indexOf(state.lang) + 1) % order.length];
+                localStorage.setItem(KEYS.lang, state.lang);
+                applyTranslations();
+                renderGames();
+                if (state.selectedGameId) openModal(state.selectedGameId);
+            });
+
+            document.querySelectorAll('.search-input').forEach(inp => {
+                inp.addEventListener('input', e => {
+                    state.search = e.target.value;
+                    document.querySelectorAll('.search-input').forEach(other => {
+                        if (other !== e.target) other.value = state.search;
+                    });
+                    renderGames();
+                });
+            });
+
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.tab = btn.dataset.tab;
+                    renderTabs();
+                    renderGames();
+                });
+            });
+
+            document.getElementById('budgetChips').addEventListener('click', e => {
+                const chip = e.target.closest('.budget-chip');
+                if (!chip) return;
+                state.budget = chip.dataset.budget;
+                renderBudgetChips();
+                renderGames();
+            });
+
+            document.getElementById('sortSelect').addEventListener('change', e => {
+                state.sort = e.target.value;
+                renderGames();
+            });
+
+            document.getElementById('gamesGrid').addEventListener('click', e => {
+                const favBtn = e.target.closest('.fav-btn');
+                if (favBtn) {
+                    e.stopPropagation();
+                    toggleWishlist(favBtn.dataset.fav);
+                    return;
+                }
+                const card = e.target.closest('.game-card');
+                if (card) openModal(card.dataset.id);
+            });
+
+            document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+            document.getElementById('gameModal').addEventListener('click', e => {
+                if (e.target.id === 'gameModal') closeModal();
+            });
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape') {
+                    closeProfileMenu();
+                    if (state.selectedGameId) closeModal();
+                }
+            });
+
+            document.getElementById('modalFavBtn').addEventListener('click', () => {
+                if (state.selectedGameId) toggleWishlist(state.selectedGameId);
+            });
+
+            document.getElementById('alertForm').addEventListener('submit', e => {
+                e.preventDefault();
+                if (!state.selectedGameId) return;
+                const val = parseFloat(document.getElementById('targetPriceInput').value);
+                if (isNaN(val) || val <= 0) return;
+                state.alerts[state.selectedGameId] = Number(val.toFixed(2));
+                localStorage.setItem(KEYS.alerts, JSON.stringify(state.alerts));
+                updateActiveAlertUI(state.selectedGameId, getDisplayCurrencyObj());
+                showToast(t('alertSaved'));
+            });
+
+            document.getElementById('removeAlertBtn').addEventListener('click', () => {
+                if (!state.selectedGameId) return;
+                delete state.alerts[state.selectedGameId];
+                localStorage.setItem(KEYS.alerts, JSON.stringify(state.alerts));
+                document.getElementById('targetPriceInput').value = '';
+                updateActiveAlertUI(state.selectedGameId, getDisplayCurrencyObj());
+                showToast(t('alertRemoved'));
+            });
+
+            // --- Initial Boot ---
+            applyTranslations();
+            renderGames();
+            loadPricesJson();
+        });
+    </script>
+</body>
+</html>
