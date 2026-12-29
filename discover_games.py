@@ -58,7 +58,8 @@ SIGL_SOURCES = [
     ),
 ]
 
-CARD_IMAGE_PRIORITY = ("BrandedKeyArt", "Poster", "BoxArt", "FeaturePromotionalSquareArt")
+# Только чистые обложки без зелёных плашек Xbox / Series X|S / One / 360
+CARD_IMAGE_PRIORITY = ("Poster", "BoxArt", "FeaturePromotionalSquareArt")
 BANNER_IMAGE_PRIORITY = ("TitledHeroArt", "SuperHeroArt", "Screenshot", "Poster", "BoxArt")
 
 
@@ -209,7 +210,16 @@ def fetch_english_metadata(big_ids, pl_products):
         us_map.update(batch_data)
         time.sleep(REQUEST_DELAY)
 
-    missing_ids = [bid for bid in big_ids if bid not in us_map]
+    missing_ids = []
+    for bid in big_ids:
+        prod = us_map.get(bid)
+        if not prod:
+            missing_ids.append(bid)
+            continue
+        title, _, card_img, banner_img = extract_meta(prod)
+        if not title or not card_img or not banner_img:
+            missing_ids.append(bid)
+
     pl_en_map = {}
     for i in range(0, len(missing_ids), BATCH_SIZE):
         chunk = missing_ids[i:i + BATCH_SIZE]
@@ -219,21 +229,27 @@ def fetch_english_metadata(big_ids, pl_products):
 
     meta = {}
     for bid in big_ids:
-        prod = us_map.get(bid) or pl_en_map.get(bid) or pl_products.get(bid)
-        if not prod:
+        us_prod = us_map.get(bid)
+        pl_en_prod = pl_en_map.get(bid)
+        pl_prod = pl_products.get(bid)
+        primary = us_prod or pl_en_prod or pl_prod
+        if not primary:
             continue
-        title, category, card_img, banner_img = extract_meta(prod)
-        # Если в US не оказалось картинки — добираем из PL
-        if (not card_img or not banner_img) and bid in pl_products:
-            _, pl_cat, pl_card, pl_banner = extract_meta(pl_products[bid])
-            card_img = card_img or pl_card
-            banner_img = banner_img or pl_banner
-            category = category or pl_cat
+
+        title, category, card_img, banner_img = extract_meta(primary)
+        for fb in (pl_en_prod, pl_prod):
+            if fb and (not title or not category or not card_img or not banner_img):
+                fb_title, fb_cat, fb_card, fb_banner = extract_meta(fb)
+                title = title or fb_title
+                category = category or fb_cat
+                card_img = card_img or fb_card
+                banner_img = banner_img or fb_banner
+
         meta[bid] = {
             "name": title,
             "category": category,
             "image": card_img,
-            "banner": banner_img,
+            "banner": banner_img or card_img,
         }
     return meta
 
@@ -259,8 +275,8 @@ def main():
             "bigId": bid,
             "name": str(g.get("name") or bid).strip(),
             "category": str(g.get("category") or "").strip(),
-            "image": str(g.get("image") or "").strip(),
-            "banner": str(g.get("banner") or "").strip(),
+            "image": "",
+            "banner": "",
             "gamePass": bool(g.get("gamePass")),
         })
         seen_ids.add(bid)
@@ -272,7 +288,22 @@ def main():
 
     print(f"Сохранено из существующего {GAMES_FILE}: {len(selected)}")
 
-    # Всегда обновляем метки Game Pass из SIGL
+    # Обновляем чистые обложки (без плашек Xbox) и английские названия для текущих игр
+    if selected:
+        existing_bids = [g["bigId"] for g in selected]
+        refreshed = fetch_english_metadata(existing_bids, {})
+        for g in selected:
+            info = refreshed.get(g["bigId"])
+            if not info:
+                continue
+            if info["name"]:
+                g["name"] = info["name"]
+            if info["category"]:
+                g["category"] = info["category"]
+            g["image"] = info["image"]
+            g["banner"] = info["banner"]
+
+    # Обновляем метки Game Pass из SIGL
     gamepass_ids = set()
     sigl_ordered = []
     for name, url in SIGL_SOURCES:
