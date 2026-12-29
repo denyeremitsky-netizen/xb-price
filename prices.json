@@ -1,5 +1,17 @@
 {
-  "updated_at": "2026-12-29 18:23 UTC",
+  "updated_at": "2026-12-29 18:37 UTC",
+  "rates": {
+    "base": "USD",
+    "values": {
+      "USD": 1.0,
+      "EUR": 0.9364,
+      "PLN": 4.155,
+      "TRY": 51.6562,
+      "UAH": 44.9688,
+      "KRW": 1338.5959,
+      "JPY": 162.5737
+    }
+  },
   "games": {
     "BX3M8L83BBRW": {
       "name": "Cyberpunk 2077",
