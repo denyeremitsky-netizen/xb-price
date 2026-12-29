@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>XB Price</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23107C41'/%3E%3Cpath fill='%23fff' d='M16 5a11 11 0 1 0 0 22 11 11 0 0 0 0-22zm-4.5 3.6c1.5-.3 3.2.4 4.5 1.7 1.3-1.3 3-2 4.5-1.7-1.1.8-2.3 2-3.4 3.4 2.4 2.2 4.2 4.9 4.7 6.8a9 9 0 0 1-11.6 0c.5-1.9 2.3-4.6 4.7-6.8-1.1-1.4-2.3-2.6-3.4-3.4z'/%3E%3C/svg%3E">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -43,27 +44,12 @@
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
             -webkit-tap-highlight-color: transparent;
         }
-        ::-webkit-scrollbar {
-            width: 7px;
-            height: 7px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0E0E0E;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #2E2E2E;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #107C41;
-        }
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #0E0E0E; }
+        ::-webkit-scrollbar-thumb { background: #2E2E2E; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #107C41; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
         .line-clamp-2 {
             display: -webkit-box;
             -webkit-line-clamp: 2;
@@ -77,7 +63,6 @@
     <!-- Header -->
     <header class="sticky top-0 z-40 bg-[#0E0E0E]/95 backdrop-blur-md border-b border-border">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3">
-            <!-- Top Bar: Logo, Search (desktop), Region/Currency, Language -->
             <div class="flex items-center justify-between gap-2 sm:gap-3">
                 <!-- Logo -->
                 <div class="flex items-center gap-2 shrink-0 cursor-pointer" id="logoHomeBtn">
@@ -88,7 +73,7 @@
                     </div>
                     <div class="leading-tight">
                         <span class="block text-sm sm:text-lg font-extrabold tracking-tight text-white">XB <span class="text-xbox-light">Price</span></span>
-                        <span id="liveStatusText" class="block text-[10px] text-gray-500 font-medium truncate max-w-[160px] sm:max-w-none"></span>
+                        <span id="liveStatusText" class="block text-[10px] text-gray-500 font-medium truncate max-w-[170px] sm:max-w-none"></span>
                     </div>
                 </div>
 
@@ -101,7 +86,7 @@
                         id="searchInputDesktop"
                         type="text"
                         class="search-input w-full pl-10 pr-4 py-2 rounded-xl bg-card border border-border text-sm text-white placeholder-gray-500 focus:outline-none focus:border-xbox-light transition"
-                        placeholder="Поиск игр..."
+                        placeholder="Поиск игр или BigId..."
                     >
                 </div>
 
@@ -191,7 +176,7 @@
                     id="searchInputMobile"
                     type="text"
                     class="search-input w-full pl-10 pr-4 py-2 rounded-xl bg-card border border-border text-sm text-white placeholder-gray-500 focus:outline-none focus:border-xbox-light transition"
-                    placeholder="Поиск игр..."
+                    placeholder="Поиск игр или BigId..."
                 >
             </div>
 
@@ -199,7 +184,6 @@
             <nav class="mt-3 flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-0.5" aria-label="Primary navigation">
                 <button type="button" data-tab="all" class="nav-tab px-3 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer"></button>
                 <button type="button" data-tab="deals" class="nav-tab px-3 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer"></button>
-                <button type="button" data-tab="atl" class="nav-tab px-3 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer"></button>
                 <button type="button" data-tab="gamepass" class="nav-tab px-3 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer"></button>
             </nav>
         </div>
@@ -207,7 +191,6 @@
 
     <!-- Main Content -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-4">
-        <!-- Budget Filter Chips & Sort -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div id="budgetChips" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
             <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
@@ -241,10 +224,9 @@
     <!-- Game Details Modal -->
     <div id="gameModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm items-center justify-center p-3 sm:p-6 overflow-y-auto">
         <div class="relative w-full max-w-3xl my-auto rounded-2xl bg-[#161616] border border-border shadow-2xl overflow-hidden">
-            <!-- Modal Banner Header -->
-            <div id="modalBanner" class="relative p-5 sm:p-6 min-h-[168px] flex flex-col justify-end overflow-hidden rounded-t-2xl bg-gradient-to-br from-emerald-900 to-black">
-                <img id="modalBannerImg" src="" alt="" class="hidden absolute inset-0 w-full h-full object-cover opacity-50">
-                <div class="absolute inset-0 bg-gradient-to-t from-[#161616] via-[#161616]/50 to-transparent pointer-events-none"></div>
+            <div id="modalBanner" class="relative p-5 sm:p-6 min-h-[190px] flex flex-col justify-end overflow-hidden rounded-t-2xl bg-gradient-to-br from-emerald-900 to-black">
+                <img id="modalBannerImg" src="" alt="" class="hidden absolute inset-0 w-full h-full object-cover opacity-55">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#161616] via-[#161616]/55 to-transparent pointer-events-none"></div>
 
                 <button
                     id="closeModalBtn"
@@ -262,12 +244,10 @@
                     <h2 id="modalTitle" class="text-xl sm:text-2xl font-extrabold text-white leading-tight"></h2>
                     <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                         <button id="modalFavBtn" type="button"></button>
-                        <div id="modalScores" class="flex items-center gap-2"></div>
                     </div>
                 </div>
             </div>
 
-            <!-- Modal Body -->
             <div class="p-4 sm:p-6 space-y-5">
                 <!-- Current Region Price Summary -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-2xl bg-elevated/60 border border-border">
@@ -321,7 +301,7 @@
                     </div>
                 </div>
 
-                <!-- Mobile-Safe Target Price Alert Form -->
+                <!-- Target Price Alert Form -->
                 <div class="p-4 rounded-2xl bg-[#121212] border border-border">
                     <label for="targetPriceInput" class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-gray-200 mb-2.5">
                         <svg class="w-4 h-4 text-xbox-light shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -360,23 +340,19 @@
         document.addEventListener('DOMContentLoaded', () => {
             'use strict';
 
-            // --- Strictly 5 Store Regions (Alphabetical by Russian name) ---
-            // Fallback rates are automatically overwritten by prices.json -> rates.values when loaded
             const REGIONS = [
-                { code: 'PL', flag: '🇵🇱', currency: 'PLN', symbol: 'zł', rateFromUSD: 4.00, mult: 1.00, names: { ru: 'Польша', ua: 'Польща', en: 'Poland' } },
-                { code: 'TR', flag: '🇹🇷', currency: 'TRY', symbol: '₺', rateFromUSD: 34.50, mult: 0.58, names: { ru: 'Турция', ua: 'Туреччина', en: 'Turkey' } },
-                { code: 'UA', flag: '🇺🇦', currency: 'UAH', symbol: '₴', rateFromUSD: 41.50, mult: 0.72, names: { ru: 'Украина', ua: 'Україна', en: 'Ukraine' } },
-                { code: 'KR', flag: '🇰🇷', currency: 'KRW', symbol: '₩', rateFromUSD: 1385.00, mult: 0.87, names: { ru: 'Южная Корея', ua: 'Південна Корея', en: 'South Korea' } },
-                { code: 'JP', flag: '🇯🇵', currency: 'JPY', symbol: '¥', rateFromUSD: 152.00, mult: 0.90, names: { ru: 'Япония', ua: 'Японія', en: 'Japan' } }
+                { code: 'PL', flag: '🇵🇱', currency: 'PLN', symbol: 'zł', rateFromUSD: 4.00, names: { ru: 'Польша', ua: 'Польща', en: 'Poland' } },
+                { code: 'TR', flag: '🇹🇷', currency: 'TRY', symbol: '₺', rateFromUSD: 34.50, names: { ru: 'Турция', ua: 'Туреччина', en: 'Turkey' } },
+                { code: 'UA', flag: '🇺🇦', currency: 'UAH', symbol: '₴', rateFromUSD: 41.50, names: { ru: 'Украина', ua: 'Україна', en: 'Ukraine' } },
+                { code: 'KR', flag: '🇰🇷', currency: 'KRW', symbol: '₩', rateFromUSD: 1385.00, names: { ru: 'Южная Корея', ua: 'Південна Корея', en: 'South Korea' } },
+                { code: 'JP', flag: '🇯🇵', currency: 'JPY', symbol: '¥', rateFromUSD: 152.00, names: { ru: 'Япония', ua: 'Японія', en: 'Japan' } }
             ];
 
-            // Additional display currencies supported via prices.json exchange rates
             const EXTRA_CURRENCIES = [
                 { code: 'USD', currency: 'USD', symbol: '$', rateFromUSD: 1.00 },
                 { code: 'EUR', currency: 'EUR', symbol: '€', rateFromUSD: 0.9364 }
             ];
 
-            // --- Storage Keys ---
             const KEYS = {
                 region: 'xpt_v2_region',
                 displayCurrency: 'xpt_v2_display_currency',
@@ -385,7 +361,6 @@
                 alerts: 'xpt_v2_alerts'
             };
 
-            // --- Localization Dictionary (RU / UA / EN) ---
             const I18N = {
                 ru: {
                     profile: 'Профиль',
@@ -394,8 +369,7 @@
                     langLabel: 'Язык',
                     search: 'Поиск игр или BigId...',
                     tabAll: 'Все игры',
-                    tabDeals: 'Новые скидки',
-                    tabAtl: 'Исторический минимум',
+                    tabDeals: 'Скидки',
                     tabGamePass: 'Game Pass',
                     tabWishlist: 'Избранное',
                     budgetAll: 'Любой бюджет',
@@ -403,13 +377,15 @@
                     sortDiscount: 'По скидке',
                     sortPriceAsc: 'Сначала дешёвые',
                     sortPriceDesc: 'Сначала дорогие',
-                    sortMetacritic: 'По Metacritic',
                     sortAlpha: 'По алфавиту (A-Z)',
                     resultsCount: (n) => `Найдено: ${n}`,
                     emptyTitle: 'Ничего не найдено',
                     emptyDesc: 'Попробуйте изменить фильтры, бюджет или поисковый запрос.',
-                    footerDemo: 'XB Price — цены и курсы валют временно показаны в демо-режиме (не удалось загрузить prices.json).',
-                    footerLive: (liveCount, updatedStr) => `XB Price — живые цены Microsoft Store для ${liveCount} игр (обновлено: ${updatedStr}, курсы из prices.json). Карточки с меткой DEMO пока используют примерные оценки; прямых цен Xbox Store для UA нет, поэтому UAH считается по курсу.`,
+                    loadErrorTitle: 'Не удалось загрузить каталог',
+                    loadErrorDesc: 'Проверьте, что файл prices.json опубликован в репозитории и обновите страницу.',
+                    footerLoading: 'XB Price — загрузка актуальных цен Microsoft Store…',
+                    footerError: 'XB Price — ошибка загрузки prices.json.',
+                    footerLive: (liveCount, updatedStr) => `XB Price — живые цены Microsoft Store для ${liveCount} игр (обновлено: ${updatedStr}, курсы из prices.json). Прямых цен Xbox Store для UA нет, поэтому UAH считается по курсу.`,
                     addFav: 'В избранное',
                     inFav: 'В избранном',
                     priceIn: 'Цена в регионе',
@@ -422,7 +398,7 @@
                     thConverted: 'В валюте',
                     chartTitle: 'История цен (12 мес.)',
                     chartEstNote: '(примерный график)',
-                    lowLabel: 'Мин (ATL):',
+                    lowLabel: 'Мин:',
                     highLabel: 'Макс:',
                     alertLabel: 'Уведомить при цене ниже',
                     alertPlaceholder: 'Например:',
@@ -437,7 +413,7 @@
                     bestShort: 'Лучшая:',
                     noPriceModalDesc: 'Прямой покупки Xbox Store в этом регионе нет. Ориентируйтесь на лучшую цену справа или выберите PL, TR, KR или JP.',
                     loadingStatus: 'Загрузка prices.json…',
-                    offlineStatus: 'DEMO · без prices.json',
+                    offlineStatus: 'Ошибка загрузки',
                     liveStatus: (n, dt) => `${n} LIVE · ${dt}`,
                     months: ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн', 'Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек']
                 },
@@ -448,8 +424,7 @@
                     langLabel: 'Мова',
                     search: 'Пошук ігор або BigId...',
                     tabAll: 'Усі ігри',
-                    tabDeals: 'Нові знижки',
-                    tabAtl: 'Історичний мінімум',
+                    tabDeals: 'Знижки',
                     tabGamePass: 'Game Pass',
                     tabWishlist: 'Обране',
                     budgetAll: 'Будь-який бюджет',
@@ -457,13 +432,15 @@
                     sortDiscount: 'За знижкою',
                     sortPriceAsc: 'Спочатку дешеві',
                     sortPriceDesc: 'Спочатку дорогі',
-                    sortMetacritic: 'За Metacritic',
                     sortAlpha: 'За алфавітом (A-Z)',
                     resultsCount: (n) => `Знайдено: ${n}`,
                     emptyTitle: 'Нічого не знайдено',
                     emptyDesc: 'Спробуйте змінити фільтри, бюджет або пошуковий запит.',
-                    footerDemo: 'XB Price — ціни та курси валют тимчасово показано в демо-режимі (не вдалося завантажити prices.json).',
-                    footerLive: (liveCount, updatedStr) => `XB Price — живі ціни Microsoft Store для ${liveCount} ігор (оновлено: ${updatedStr}, курси з prices.json). Картки з міткою DEMO поки використовують орієнтовні оцінки; прямих цін Xbox Store для UA немає, тому UAH рахується за курсом.`,
+                    loadErrorTitle: 'Не вдалося завантажити каталог',
+                    loadErrorDesc: 'Перевірте, що файл prices.json опубліковано в репозиторії, і оновіть сторінку.',
+                    footerLoading: 'XB Price — завантаження актуальних цін Microsoft Store…',
+                    footerError: 'XB Price — помилка завантаження prices.json.',
+                    footerLive: (liveCount, updatedStr) => `XB Price — живі ціни Microsoft Store для ${liveCount} ігор (оновлено: ${updatedStr}, курси з prices.json). Прямих цін Xbox Store для UA немає, тому UAH рахується за курсом.`,
                     addFav: 'В обране',
                     inFav: 'В обраному',
                     priceIn: 'Ціна в регіоні',
@@ -476,7 +453,7 @@
                     thConverted: 'У валюті',
                     chartTitle: 'Історія цін (12 міс.)',
                     chartEstNote: '(орієнтовний графік)',
-                    lowLabel: 'Мін (ATL):',
+                    lowLabel: 'Мін:',
                     highLabel: 'Макс:',
                     alertLabel: 'Сповістити при ціні нижче',
                     alertPlaceholder: 'Наприклад:',
@@ -491,7 +468,7 @@
                     bestShort: 'Найкраща:',
                     noPriceModalDesc: 'Прямої купівлі Xbox Store у цьому регіоні немає. Орієнтуйтеся на найкращу ціну праворуч або оберіть PL, TR, KR чи JP.',
                     loadingStatus: 'Завантаження prices.json…',
-                    offlineStatus: 'DEMO · без prices.json',
+                    offlineStatus: 'Помилка завантаження',
                     liveStatus: (n, dt) => `${n} LIVE · ${dt}`,
                     months: ['Січ', 'Лют', 'Бер', 'Кві', 'Тра', 'Чер', 'Лип', 'Сер', 'Вер', 'Жов', 'Лис', 'Гру']
                 },
@@ -502,8 +479,7 @@
                     langLabel: 'Language',
                     search: 'Search games or BigId...',
                     tabAll: 'All Games',
-                    tabDeals: 'New Deals',
-                    tabAtl: 'All-Time Low',
+                    tabDeals: 'Deals',
                     tabGamePass: 'Game Pass',
                     tabWishlist: 'Wishlist',
                     budgetAll: 'Any budget',
@@ -511,13 +487,15 @@
                     sortDiscount: 'Biggest Discount',
                     sortPriceAsc: 'Lowest Price',
                     sortPriceDesc: 'Highest Price',
-                    sortMetacritic: 'Metacritic Rating',
                     sortAlpha: 'Alphabetical (A-Z)',
                     resultsCount: (n) => `Results: ${n}`,
                     emptyTitle: 'No games found',
                     emptyDesc: 'Try adjusting your filters, budget tier, or search query.',
-                    footerDemo: 'XB Price — prices and exchange rates are temporarily in demo mode (could not load prices.json).',
-                    footerLive: (liveCount, updatedStr) => `XB Price — live Microsoft Store prices for ${liveCount} games (updated: ${updatedStr}, rates from prices.json). Cards tagged DEMO still use prototype estimates; Xbox Store has no direct UA console pricing, so UAH is converted via exchange rates.`,
+                    loadErrorTitle: 'Could not load catalog',
+                    loadErrorDesc: 'Make sure prices.json is published in the repository and refresh the page.',
+                    footerLoading: 'XB Price — loading live Microsoft Store prices…',
+                    footerError: 'XB Price — failed to load prices.json.',
+                    footerLive: (liveCount, updatedStr) => `XB Price — live Microsoft Store prices for ${liveCount} games (updated: ${updatedStr}, rates from prices.json). Xbox Store has no direct UA console pricing, so UAH is converted via exchange rates.`,
                     addFav: 'Add to Wishlist',
                     inFav: 'In Wishlist',
                     priceIn: 'Price in',
@@ -530,7 +508,7 @@
                     thConverted: 'Converted',
                     chartTitle: 'Price History (12 mo.)',
                     chartEstNote: '(estimated)',
-                    lowLabel: 'Low (ATL):',
+                    lowLabel: 'Low:',
                     highLabel: 'High:',
                     alertLabel: 'Notify when price drops below',
                     alertPlaceholder: 'Example:',
@@ -545,33 +523,11 @@
                     bestShort: 'Best:',
                     noPriceModalDesc: 'No direct Xbox Store purchase is available in this region. Check the best price on the right or switch to PL, TR, KR, or JP.',
                     loadingStatus: 'Loading prices.json…',
-                    offlineStatus: 'DEMO · no prices.json',
+                    offlineStatus: 'Load error',
                     liveStatus: (n, dt) => `${n} LIVE · ${dt}`,
                     months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
                 }
             };
-
-            // --- Default Prototype Catalog (3 entries linked via verified BigIds to prices.json) ---
-            const DEFAULT_CATALOG = [
-                { id: 'stalker-2', bigId: null, title: 'S.T.A.L.K.E.R. 2: Heart of Chornobyl', initials: 'S2', baseUSD: 59.99, discount: 25, isNewDeal: true, atl: true, gamePass: true, eaPlay: false, metacritic: 76, opencritic: 77, gradient: 'from-emerald-800 to-zinc-950', image: '' },
-                { id: 'elden-ring', bigId: '9P3J32CTXLRZ', title: 'ELDEN RING', initials: 'ER', baseUSD: 59.99, discount: 40, isNewDeal: false, atl: true, gamePass: false, eaPlay: false, metacritic: 96, opencritic: 95, gradient: 'from-amber-700 to-stone-950', image: '' },
-                { id: 'cyberpunk-2077-pl', bigId: 'BX3M8L83BBRW', title: 'Cyberpunk 2077', initials: 'CP', baseUSD: 49.99, discount: 50, isNewDeal: true, atl: true, gamePass: false, eaPlay: false, metacritic: 89, opencritic: 88, gradient: 'from-yellow-600 to-cyan-950', image: '' },
-                { id: 'forza-horizon-5', bigId: '9NKX70BBCDRN', title: 'Forza Horizon 5 (Standard)', initials: 'FH5', baseUSD: 59.99, discount: 50, isNewDeal: false, atl: false, gamePass: true, eaPlay: false, metacritic: 92, opencritic: 92, gradient: 'from-pink-600 to-orange-800', image: '' },
-                { id: 'rdr-2', bigId: null, title: 'Red Dead Redemption 2', initials: 'RDR2', baseUSD: 59.99, discount: 67, isNewDeal: true, atl: true, gamePass: false, eaPlay: false, metacritic: 97, opencritic: 96, gradient: 'from-red-700 to-stone-950', image: '' },
-                { id: 'baldurs-gate-3', bigId: null, title: "Baldur's Gate 3", initials: 'BG3', baseUSD: 69.99, discount: 20, isNewDeal: true, atl: true, gamePass: false, eaPlay: false, metacritic: 96, opencritic: 96, gradient: 'from-red-800 to-zinc-950', image: '' },
-                { id: 'witcher-3', bigId: null, title: 'The Witcher 3: Wild Hunt', initials: 'W3', baseUSD: 39.99, discount: 75, isNewDeal: true, atl: true, gamePass: false, eaPlay: false, metacritic: 93, opencritic: 92, gradient: 'from-slate-700 to-red-950', image: '' },
-                { id: 'halo-infinite', bigId: null, title: 'Halo Infinite', initials: 'HI', baseUSD: 59.99, discount: 60, isNewDeal: false, atl: false, gamePass: true, eaPlay: false, metacritic: 87, opencritic: 85, gradient: 'from-sky-700 to-slate-950', image: '' },
-                { id: 'hogwarts-legacy', bigId: null, title: 'Hogwarts Legacy', initials: 'HL', baseUSD: 69.99, discount: 70, isNewDeal: true, atl: true, gamePass: false, eaPlay: false, metacritic: 84, opencritic: 84, gradient: 'from-indigo-700 to-amber-950', image: '' },
-                { id: 'cod-bo6', bigId: null, title: 'Call of Duty: Black Ops 6', initials: 'BO6', baseUSD: 69.99, discount: 30, isNewDeal: true, atl: false, gamePass: true, eaPlay: false, metacritic: 82, opencritic: 81, gradient: 'from-orange-700 to-neutral-950', image: '' },
-                { id: 'ea-fc-25', bigId: null, title: 'EA Sports FC 25', initials: 'FC25', baseUSD: 69.99, discount: 60, isNewDeal: true, atl: true, gamePass: false, eaPlay: true, metacritic: 76, opencritic: 75, gradient: 'from-green-700 to-slate-950', image: '' },
-                { id: 'resident-evil-4', bigId: null, title: 'Resident Evil 4', initials: 'RE4', baseUSD: 39.99, discount: 50, isNewDeal: false, atl: true, gamePass: false, eaPlay: false, metacritic: 93, opencritic: 92, gradient: 'from-zinc-700 to-red-950', image: '' },
-                { id: 'indiana-jones', bigId: null, title: 'Indiana Jones and the Great Circle', initials: 'IJ', baseUSD: 69.99, discount: 20, isNewDeal: true, atl: false, gamePass: true, eaPlay: false, metacritic: 86, opencritic: 86, gradient: 'from-amber-800 to-stone-950', image: '' },
-                { id: 'starfield', bigId: null, title: 'Starfield', initials: 'SF', baseUSD: 69.99, discount: 40, isNewDeal: false, atl: false, gamePass: true, eaPlay: false, metacritic: 83, opencritic: 84, gradient: 'from-blue-800 to-indigo-950', image: '' },
-                { id: 'alan-wake-2', bigId: null, title: 'Alan Wake 2', initials: 'AW2', baseUSD: 59.99, discount: 50, isNewDeal: true, atl: true, gamePass: false, eaPlay: false, metacritic: 89, opencritic: 89, gradient: 'from-teal-800 to-zinc-950', image: '' },
-                { id: 'tekken-8', bigId: null, title: 'Tekken 8', initials: 'T8', baseUSD: 69.99, discount: 43, isNewDeal: false, atl: false, gamePass: false, eaPlay: false, metacritic: 90, opencritic: 89, gradient: 'from-orange-600 to-red-950', image: '' },
-                { id: 'diablo-4', bigId: null, title: 'Diablo IV', initials: 'D4', baseUSD: 49.99, discount: 45, isNewDeal: false, atl: false, gamePass: true, eaPlay: false, metacritic: 86, opencritic: 87, gradient: 'from-red-900 to-black', image: '' },
-                { id: 'gta-5', bigId: null, title: 'Grand Theft Auto V', initials: 'GTA5', baseUSD: 29.99, discount: 50, isNewDeal: false, atl: true, gamePass: false, eaPlay: false, metacritic: 97, opencritic: 95, gradient: 'from-emerald-700 to-slate-950', image: '' }
-            ];
 
             const FALLBACK_GRADIENTS = [
                 'from-emerald-800 to-zinc-950',
@@ -582,7 +538,6 @@
                 'from-teal-800 to-slate-950'
             ];
 
-            // --- Budget Tiers (Defined in PLN eq., auto-converted to selected currency) ---
             const BUDGET_TIERS_PLN = [
                 { id: 'all', pln: null },
                 { id: '50', pln: 50 },
@@ -590,7 +545,6 @@
                 { id: '200', pln: 200 }
             ];
 
-            // --- Safe JSON Parse Helper ---
             function safeJSON(raw, fallback) {
                 try {
                     const parsed = JSON.parse(raw);
@@ -604,7 +558,6 @@
                 return [...REGIONS, ...EXTRA_CURRENCIES];
             }
 
-            // --- Application State (Safe localStorage Fallback to PL) ---
             const savedRegion = localStorage.getItem(KEYS.region);
             const savedDisplayCurrency = localStorage.getItem(KEYS.displayCurrency);
             const savedLang = localStorage.getItem(KEYS.lang);
@@ -626,10 +579,9 @@
                 liveRates: {}
             };
 
-            let gamesList = DEFAULT_CATALOG.map(g => ({ ...g, isLive: false, livePrices: null }));
+            let gamesList = [];
             let chartInstance = null;
 
-            // --- Helpers ---
             function t(key) {
                 return (I18N[state.lang] && I18N[state.lang][key]) || I18N.ru[key] || key;
             }
@@ -658,9 +610,7 @@
             }
 
             function getRateForCurrency(code) {
-                if (state.liveRates[code] && state.liveRates[code] > 0) {
-                    return state.liveRates[code];
-                }
+                if (state.liveRates[code] && state.liveRates[code] > 0) return state.liveRates[code];
                 const obj = getAllDisplayCurrencies().find(c => c.currency === code);
                 return obj ? obj.rateFromUSD : null;
             }
@@ -693,10 +643,7 @@
                 const d = parseUpdatedDate(raw);
                 if (!d) return String(raw || '');
                 return new Intl.DateTimeFormat(state.lang === 'en' ? 'en-GB' : 'ru-RU', {
-                    day: '2-digit',
-                    month: '2-digit',
-                    hour: '2-digit',
-                    minute: '2-digit'
+                    day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'
                 }).format(d);
             }
 
@@ -704,67 +651,38 @@
                 const d = parseUpdatedDate(raw);
                 if (!d) return String(raw || '');
                 return new Intl.DateTimeFormat(state.lang === 'en' ? 'en-GB' : 'ru-RU', {
-                    day: '2-digit',
-                    month: '2-digit',
-                    year: 'numeric',
-                    hour: '2-digit',
-                    minute: '2-digit'
+                    day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
                 }).format(d);
             }
 
             function getGamePriceInRegion(game, regionObj) {
-                if (game.isLive) {
-                    const liveEntry = game.livePrices && game.livePrices[regionObj.code];
-                    if (liveEntry && Number(liveEntry.price) > 0) {
-                        const currCode = liveEntry.currency || regionObj.currency;
-                        const currObj = getCurrencyObj(currCode);
-                        const rate = getRateForCurrency(currCode);
-                        const localCurrent = Number(liveEntry.price);
-                        const localOriginal = Number(liveEntry.msrp) > 0 ? Number(liveEntry.msrp) : localCurrent;
-                        const discount = localOriginal > localCurrent
-                            ? Math.round((1 - localCurrent / localOriginal) * 100)
-                            : 0;
-                        const usdCurrent = rate ? localCurrent / rate : null;
-                        const usdOriginal = rate ? localOriginal / rate : null;
-
-                        return {
-                            available: true,
-                            isLive: true,
-                            discount,
-                            localOriginal,
-                            localCurrent,
-                            usdOriginal,
-                            usdCurrent,
-                            currencyObj: currObj
-                        };
-                    }
-
+                const liveEntry = game.livePrices && game.livePrices[regionObj.code];
+                if (liveEntry && Number(liveEntry.price) > 0) {
+                    const currCode = liveEntry.currency || regionObj.currency;
+                    const currObj = getCurrencyObj(currCode);
+                    const rate = getRateForCurrency(currCode);
+                    const localCurrent = Number(liveEntry.price);
+                    const localOriginal = Number(liveEntry.msrp) > 0 ? Number(liveEntry.msrp) : localCurrent;
+                    const discount = localOriginal > localCurrent
+                        ? Math.round((1 - localCurrent / localOriginal) * 100)
+                        : 0;
                     return {
-                        available: false,
-                        isLive: true,
-                        discount: 0,
-                        localOriginal: null,
-                        localCurrent: null,
-                        usdOriginal: null,
-                        usdCurrent: null,
-                        currencyObj: regionObj
+                        available: true,
+                        discount,
+                        localOriginal,
+                        localCurrent,
+                        usdOriginal: rate ? localOriginal / rate : null,
+                        usdCurrent: rate ? localCurrent / rate : null,
+                        currencyObj: currObj
                     };
                 }
-
-                // Demo prototype fallback calculation (uses live rates once loaded)
-                const usdOriginal = game.baseUSD * regionObj.mult;
-                const regionalDiscountOffset = regionObj.code === 'TR' ? 5 : regionObj.code === 'UA' ? 3 : 0;
-                const effectiveDiscount = game.discount > 0 ? Math.min(90, game.discount + regionalDiscountOffset) : 0;
-                const effectiveUsd = usdOriginal * (1 - effectiveDiscount / 100);
-
                 return {
-                    available: true,
-                    isLive: false,
-                    discount: effectiveDiscount,
-                    localOriginal: usdOriginal * regionObj.rateFromUSD,
-                    localCurrent: effectiveUsd * regionObj.rateFromUSD,
-                    usdOriginal,
-                    usdCurrent: effectiveUsd,
+                    available: false,
+                    discount: 0,
+                    localOriginal: null,
+                    localCurrent: null,
+                    usdOriginal: null,
+                    usdCurrent: null,
                     currencyObj: regionObj
                 };
             }
@@ -819,21 +737,18 @@
             function updateStatusUI() {
                 const statusEl = document.getElementById('liveStatusText');
                 const footerEl = document.getElementById('footerText');
-                const liveCount = gamesList.filter(g => g.isLive).length;
-
                 if (state.liveLoaded) {
-                    statusEl.innerHTML = `<span class="inline-block w-1.5 h-1.5 rounded-full bg-xbox-light mr-1 align-middle"></span>${escapeHtml(t('liveStatus')(liveCount, formatUpdatedShort(state.updatedAt)))}`;
-                    footerEl.textContent = t('footerLive')(liveCount, formatUpdatedFull(state.updatedAt));
+                    statusEl.innerHTML = `<span class="inline-block w-1.5 h-1.5 rounded-full bg-xbox-light mr-1 align-middle"></span>${escapeHtml(t('liveStatus')(gamesList.length, formatUpdatedShort(state.updatedAt)))}`;
+                    footerEl.textContent = t('footerLive')(gamesList.length, formatUpdatedFull(state.updatedAt));
                 } else if (state.liveLoadFailed) {
-                    statusEl.innerHTML = `<span class="inline-block w-1.5 h-1.5 rounded-full bg-amber-400 mr-1 align-middle"></span>${escapeHtml(t('offlineStatus'))}`;
-                    footerEl.textContent = t('footerDemo');
+                    statusEl.innerHTML = `<span class="inline-block w-1.5 h-1.5 rounded-full bg-red-400 mr-1 align-middle"></span>${escapeHtml(t('offlineStatus'))}`;
+                    footerEl.textContent = t('footerError');
                 } else {
                     statusEl.textContent = t('loadingStatus');
-                    footerEl.textContent = t('footerDemo');
+                    footerEl.textContent = t('footerLoading');
                 }
             }
 
-            // --- Render Header Controls ---
             function renderRegionSelect() {
                 const sel = document.getElementById('regionSelect');
                 sel.innerHTML = REGIONS.map(r =>
@@ -854,7 +769,6 @@
                     <option value="discount" class="bg-[#161616]" ${state.sort === 'discount' ? 'selected' : ''}>${t('sortDiscount')}</option>
                     <option value="priceAsc" class="bg-[#161616]" ${state.sort === 'priceAsc' ? 'selected' : ''}>${t('sortPriceAsc')}</option>
                     <option value="priceDesc" class="bg-[#161616]" ${state.sort === 'priceDesc' ? 'selected' : ''}>${t('sortPriceDesc')}</option>
-                    <option value="metacritic" class="bg-[#161616]" ${state.sort === 'metacritic' ? 'selected' : ''}>${t('sortMetacritic')}</option>
                     <option value="alpha" class="bg-[#161616]" ${state.sort === 'alpha' ? 'selected' : ''}>${t('sortAlpha')}</option>
                 `;
             }
@@ -866,13 +780,11 @@
                 const map = {
                     all: t('tabAll'),
                     deals: t('tabDeals'),
-                    atl: t('tabAtl'),
-                    gamepass: t('tabGamePass'),
-                    wishlist: `${t('tabWishlist')} <span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold ${state.tab === 'wishlist' ? 'bg-black/30 text-white' : 'bg-elevated text-gray-300'}">${count}</span>`
+                    gamepass: t('tabGamePass')
                 };
                 document.querySelectorAll('.nav-tab').forEach(btn => {
                     const key = btn.dataset.tab;
-                    btn.innerHTML = map[key];
+                    btn.innerHTML = map[key] || '';
                     if (key === state.tab) {
                         btn.className = 'nav-tab px-3 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer inline-flex items-center gap-1.5 bg-xbox text-white shadow-md shadow-xbox/25';
                     } else {
@@ -910,11 +822,7 @@
                 document.getElementById('profileCurrencyLabel').textContent = t('currencyLabel');
                 document.getElementById('profileLangLabel').textContent = t('langLabel');
                 document.getElementById('profileWishlistLabel').textContent = t('tabWishlist');
-                document.querySelectorAll('.search-input').forEach(inp => {
-                    inp.placeholder = t('search');
-                });
-                document.getElementById('emptyTitle').textContent = t('emptyTitle');
-                document.getElementById('emptyDesc').textContent = t('emptyDesc');
+                document.querySelectorAll('.search-input').forEach(inp => { inp.placeholder = t('search'); });
                 document.getElementById('thRegion').textContent = t('thRegion');
                 document.getElementById('thDiscount').textContent = t('thDiscount');
                 document.getElementById('thLocal').textContent = t('thLocal');
@@ -929,22 +837,31 @@
                 renderBudgetChips();
             }
 
-            // --- Render Games Grid ---
             function renderGames() {
                 const grid = document.getElementById('gamesGrid');
                 const empty = document.getElementById('emptyState');
                 const regionObj = getRegion(state.region);
                 const displayObj = getDisplayCurrencyObj();
 
+                if (state.liveLoadFailed) {
+                    document.getElementById('emptyTitle').textContent = t('loadErrorTitle');
+                    document.getElementById('emptyDesc').textContent = t('loadErrorDesc');
+                    document.getElementById('resultCounter').textContent = t('resultsCount')(0);
+                    grid.innerHTML = '';
+                    empty.classList.remove('hidden');
+                    empty.classList.add('flex');
+                    return;
+                }
+
+                document.getElementById('emptyTitle').textContent = t('emptyTitle');
+                document.getElementById('emptyDesc').textContent = t('emptyDesc');
+
                 let items = [...gamesList];
 
-                // Tab filter
                 if (state.tab === 'deals') items = items.filter(g => g.isNewDeal);
-                else if (state.tab === 'atl') items = items.filter(g => g.atl);
                 else if (state.tab === 'gamepass') items = items.filter(g => g.gamePass);
                 else if (state.tab === 'wishlist') items = items.filter(g => state.wishlist.includes(g.id));
 
-                // Search filter (title or BigId)
                 const q = state.search.trim().toLowerCase();
                 if (q) {
                     items = items.filter(g =>
@@ -953,7 +870,6 @@
                     );
                 }
 
-                // Budget filter (PLN eq. auto-converted; falls back to best available region if unavailable in UA)
                 if (state.budget !== 'all') {
                     const tier = BUDGET_TIERS_PLN.find(b => b.id === state.budget);
                     if (tier && tier.pln !== null) {
@@ -967,7 +883,6 @@
                     }
                 }
 
-                // Sort
                 if (state.sort === 'discount') {
                     items.sort((a, b) => {
                         const pa = getGamePriceInRegion(a, regionObj);
@@ -975,26 +890,24 @@
                         const da = pa.available ? pa.discount : (getBestAvailablePrice(a)?.discount ?? -1);
                         const db = pb.available ? pb.discount : (getBestAvailablePrice(b)?.discount ?? -1);
                         if (db !== da) return db - da;
-                        return (b.isLive ? 1 : 0) - (a.isLive ? 1 : 0);
+                        return a.title.localeCompare(b.title);
                     });
                 } else if (state.sort === 'priceAsc') {
                     items.sort((a, b) => {
                         const pa = getGamePriceInRegion(a, regionObj);
                         const pb = getGamePriceInRegion(b, regionObj);
-                        const va = pa.available && pa.usdCurrent != null ? pa.usdCurrent : Infinity;
-                        const vb = pb.available && pb.usdCurrent != null ? pb.usdCurrent : Infinity;
+                        const va = (pa.available ? pa.usdCurrent : getBestAvailablePrice(a)?.usdCurrent) ?? Infinity;
+                        const vb = (pb.available ? pb.usdCurrent : getBestAvailablePrice(b)?.usdCurrent) ?? Infinity;
                         return va - vb;
                     });
                 } else if (state.sort === 'priceDesc') {
                     items.sort((a, b) => {
                         const pa = getGamePriceInRegion(a, regionObj);
                         const pb = getGamePriceInRegion(b, regionObj);
-                        const va = pa.available && pa.usdCurrent != null ? pa.usdCurrent : -Infinity;
-                        const vb = pb.available && pb.usdCurrent != null ? pb.usdCurrent : -Infinity;
+                        const va = (pa.available ? pa.usdCurrent : getBestAvailablePrice(a)?.usdCurrent) ?? -Infinity;
+                        const vb = (pb.available ? pb.usdCurrent : getBestAvailablePrice(b)?.usdCurrent) ?? -Infinity;
                         return vb - va;
                     });
-                } else if (state.sort === 'metacritic') {
-                    items.sort((a, b) => (b.metacritic ?? -1) - (a.metacritic ?? -1));
                 } else if (state.sort === 'alpha') {
                     items.sort((a, b) => a.title.localeCompare(b.title));
                 }
@@ -1003,8 +916,13 @@
 
                 if (items.length === 0) {
                     grid.innerHTML = '';
-                    empty.classList.remove('hidden');
-                    empty.classList.add('flex');
+                    if (state.liveLoaded) {
+                        empty.classList.remove('hidden');
+                        empty.classList.add('flex');
+                    } else {
+                        empty.classList.add('hidden');
+                        empty.classList.remove('flex');
+                    }
                     return;
                 }
 
@@ -1019,20 +937,8 @@
                     const isFav = state.wishlist.includes(game.id);
                     const badgeDiscount = p.available ? p.discount : (best ? best.discount : 0);
 
-                    const scoreHtml = game.metacritic != null
-                        ? `<span class="px-1.5 py-0.5 rounded border text-[10px] font-bold leading-none ${
-                            game.metacritic >= 85
-                                ? 'bg-xbox-light/20 text-xbox-light border-xbox-light/30'
-                                : 'bg-amber-500/15 text-amber-400 border-amber-500/30'
-                        }">${game.metacritic}</span>`
-                        : '';
-
-                    const sourceBadge = game.isLive
-                        ? `<span class="px-1.5 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[9px] font-extrabold leading-none tracking-wide">LIVE</span>`
-                        : `<span class="px-1.5 py-0.5 rounded-md bg-black/55 border border-white/15 text-gray-300 text-[9px] font-bold leading-none tracking-wide">DEMO</span>`;
-
                     const imgTag = game.image
-                        ? `<img src="${escapeHtml(game.image)}" alt="${escapeHtml(game.title)}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.style.display='none';">`
+                        ? `<img src="${escapeHtml(game.image)}" alt="${escapeHtml(game.title)}" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.style.display='none';">`
                         : '';
 
                     let priceBlockHtml = '';
@@ -1062,20 +968,15 @@
                             data-id="${escapeHtml(game.id)}"
                             class="game-card group bg-card hover:bg-elevated border border-border hover:border-xbox-light/60 rounded-2xl overflow-hidden flex flex-col transition-all duration-200 cursor-pointer"
                         >
-                            <!-- Cover Art -->
                             <div class="relative aspect-[3/4] sm:aspect-[4/5] bg-gradient-to-br ${escapeHtml(game.gradient)} flex items-center justify-center overflow-hidden">
-                                ${imgTag}
                                 <span class="text-3xl sm:text-4xl font-black text-white/15 tracking-tighter select-none">${escapeHtml(game.initials)}</span>
-                                <div class="absolute inset-0 bg-gradient-to-t from-[#161616]/90 via-transparent to-black/30 pointer-events-none"></div>
+                                ${imgTag}
+                                <div class="absolute inset-0 bg-gradient-to-t from-[#161616]/85 via-transparent to-black/25 pointer-events-none"></div>
 
-                                <!-- Top-left Badges -->
                                 <div class="absolute top-2 left-2 z-10 flex flex-col items-start gap-1">
                                     ${badgeDiscount > 0 ? `<span class="px-1.5 py-0.5 rounded-md bg-xbox-light text-white text-[11px] font-extrabold leading-none shadow">-${badgeDiscount}%</span>` : ''}
-                                    ${game.atl ? `<span class="px-1.5 py-0.5 rounded-md bg-atl text-black text-[10px] font-extrabold leading-none tracking-wide shadow">ATL</span>` : ''}
-                                    ${sourceBadge}
                                 </div>
 
-                                <!-- Top-right Wishlist Heart -->
                                 <button
                                     type="button"
                                     data-fav="${escapeHtml(game.id)}"
@@ -1087,17 +988,12 @@
                                     </svg>
                                 </button>
 
-                                <!-- Bottom Cover Badges -->
-                                <div class="absolute bottom-2 left-2 right-2 z-10 flex items-center justify-between gap-1">
-                                    <div class="flex flex-wrap gap-1">
-                                        ${game.gamePass ? `<span class="px-1.5 py-0.5 rounded bg-xbox text-white text-[9px] font-bold uppercase tracking-wider">Game Pass</span>` : ''}
-                                        ${game.eaPlay ? `<span class="px-1.5 py-0.5 rounded bg-blue-600 text-white text-[9px] font-bold uppercase tracking-wider">EA Play</span>` : ''}
-                                    </div>
-                                    ${scoreHtml}
-                                </div>
+                                ${game.gamePass ? `
+                                <div class="absolute bottom-2 left-2 z-10">
+                                    <span class="px-1.5 py-0.5 rounded bg-xbox text-white text-[9px] font-bold uppercase tracking-wider shadow">Game Pass</span>
+                                </div>` : ''}
                             </div>
 
-                            <!-- Card Info -->
                             <div class="p-2.5 sm:p-3 flex-1 flex flex-col justify-between gap-2">
                                 <h3 class="text-xs sm:text-sm font-bold text-white line-clamp-2 leading-snug">${escapeHtml(game.title)}</h3>
                                 <div class="pt-1.5 border-t border-border/60">
@@ -1109,7 +1005,6 @@
                 }).join('');
             }
 
-            // --- Modal Logic ---
             function openModal(gameId) {
                 const game = gamesList.find(g => g.id === gameId);
                 if (!game) return;
@@ -1123,45 +1018,34 @@
                 const displayOriginal = p.available ? convertUsdToCurrency(p.usdOriginal, displayObj) : null;
                 const isFav = state.wishlist.includes(game.id);
 
-                // Banner
                 const banner = document.getElementById('modalBanner');
-                banner.className = `relative p-5 sm:p-6 min-h-[168px] flex flex-col justify-end overflow-hidden rounded-t-2xl bg-gradient-to-br ${game.gradient}`;
+                banner.className = `relative p-5 sm:p-6 min-h-[190px] flex flex-col justify-end overflow-hidden rounded-t-2xl bg-gradient-to-br ${game.gradient}`;
                 const img = document.getElementById('modalBannerImg');
-                if (game.image) {
-                    img.src = game.image;
+                const bannerUrl = game.banner || game.image;
+                if (bannerUrl) {
+                    img.src = bannerUrl;
                     img.alt = game.title;
                     img.classList.remove('hidden');
-                    img.onerror = () => img.classList.add('hidden');
+                    img.onerror = () => {
+                        if (game.image && img.src !== game.image) {
+                            img.src = game.image;
+                        } else {
+                            img.classList.add('hidden');
+                        }
+                    };
                 } else {
                     img.classList.add('hidden');
                 }
 
-                // Badges
                 document.getElementById('modalBadges').innerHTML = `
-                    ${game.isLive
-                        ? `<span class="px-2 py-0.5 rounded-md bg-emerald-500/25 border border-emerald-400/40 text-emerald-300 text-[11px] font-extrabold">LIVE</span>`
-                        : `<span class="px-2 py-0.5 rounded-md bg-black/55 border border-white/15 text-gray-300 text-[11px] font-bold">DEMO</span>`
-                    }
-                    ${game.bigId ? `<span class="px-2 py-0.5 rounded-md bg-black/55 border border-white/15 text-gray-300 text-[11px] font-mono">${escapeHtml(game.bigId)}</span>` : ''}
-                    ${game.atl ? `<span class="px-2 py-0.5 rounded-md bg-atl text-black text-[11px] font-extrabold">ATL</span>` : ''}
+                    <span class="px-2 py-0.5 rounded-md bg-black/55 border border-white/15 text-gray-300 text-[11px] font-mono">${escapeHtml(game.bigId)}</span>
+                    ${game.category ? `<span class="px-2 py-0.5 rounded-md bg-black/55 border border-white/15 text-gray-200 text-[11px] font-semibold">${escapeHtml(game.category)}</span>` : ''}
                     ${game.gamePass ? `<span class="px-2 py-0.5 rounded-md bg-xbox text-white text-[11px] font-bold uppercase">Game Pass</span>` : ''}
-                    ${game.eaPlay ? `<span class="px-2 py-0.5 rounded-md bg-blue-600 text-white text-[11px] font-bold uppercase">EA Play</span>` : ''}
                 `;
 
                 document.getElementById('modalTitle').textContent = game.title;
                 updateModalFavBtn(isFav);
 
-                // Scores
-                const scoresParts = [];
-                if (game.metacritic != null) {
-                    scoresParts.push(`<span class="px-2.5 py-1.5 rounded-xl bg-black/60 border border-white/15 text-xs font-bold text-white">MC <span class="text-xbox-light ml-1">${game.metacritic}</span></span>`);
-                }
-                if (game.opencritic != null) {
-                    scoresParts.push(`<span class="px-2.5 py-1.5 rounded-xl bg-black/60 border border-white/15 text-xs font-bold text-white">OC <span class="text-amber-400 ml-1">${game.opencritic}</span></span>`);
-                }
-                document.getElementById('modalScores').innerHTML = scoresParts.join('');
-
-                // Current region prices
                 document.getElementById('modalPriceRegionLabel').textContent = `${t('priceIn')} ${regionObj.flag} ${regionObj.names[state.lang]}`;
                 const currEl = document.getElementById('modalCurrentPrice');
                 const oldEl = document.getElementById('modalOldPrice');
@@ -1195,7 +1079,6 @@
                     localHintEl.classList.remove('hidden');
                 }
 
-                // 5-Region Comparison Table
                 document.getElementById('modalCompareTitle').textContent = t('compareTitle');
                 const allRows = REGIONS.map(r => {
                     const rp = getGamePriceInRegion(game, r);
@@ -1245,11 +1128,8 @@
                     `;
                 }).join('');
 
-                // 12-Month Price History Chart (fallback to best available region if selected region is UA)
-                const chartSource = p.available ? p : bestAvailable;
-                renderChart(game, chartSource, displayObj);
+                renderChart(p.available ? p : bestAvailable, displayObj, game.title.length);
 
-                // Alert form
                 const suggestionBase = p.available
                     ? displayCurrent
                     : (bestAvailable ? convertUsdToCurrency(bestAvailable.usdCurrent, displayObj) : 100);
@@ -1270,7 +1150,7 @@
                 const modal = document.getElementById('gameModal');
                 modal.classList.add('hidden');
                 modal.classList.remove('flex');
-               document.body.classList.remove('overflow-hidden');
+                document.body.classList.remove('overflow-hidden');
                 state.selectedGameId = null;
             }
 
@@ -1298,17 +1178,15 @@
                 }
             }
 
-            function renderChart(game, priceSource, displayObj) {
+            function renderChart(priceSource, displayObj, seed) {
                 const canvas = document.getElementById('priceHistoryChart');
                 if (!canvas || typeof Chart === 'undefined') return;
-
                 if (chartInstance) {
                     chartInstance.destroy();
                     chartInstance = null;
                 }
-
                 document.getElementById('modalChartTitle').textContent = t('chartTitle');
-                document.getElementById('modalChartNote').textContent = game.isLive ? t('chartEstNote') : '';
+                document.getElementById('modalChartNote').textContent = t('chartEstNote');
 
                 if (!priceSource || priceSource.usdCurrent == null) {
                     document.getElementById('statLow').textContent = '';
@@ -1318,8 +1196,6 @@
 
                 const full = convertUsdToCurrency(priceSource.usdOriginal, displayObj);
                 const curr = convertUsdToCurrency(priceSource.usdCurrent, displayObj);
-                const seed = game.title.length;
-
                 const series = [
                     full,
                     full,
@@ -1333,11 +1209,10 @@
                     full,
                     full * 0.80,
                     curr
-                ].map(v => Number(Math.max(curr * (game.atl ? 1 : 0.92), v).toFixed(2)));
+                ].map(v => Number(Math.max(curr * 0.92, v).toFixed(2)));
 
                 const minPrice = Math.min(...series);
                 const maxPrice = Math.max(...series);
-
                 document.getElementById('statLow').textContent = `${t('lowLabel')} ${formatMoney(minPrice, displayObj)}`;
                 document.getElementById('statHigh').textContent = `${t('highLabel')} ${formatMoney(maxPrice, displayObj)}`;
 
@@ -1369,9 +1244,7 @@
                                 borderWidth: 1,
                                 titleColor: '#FFFFFF',
                                 bodyColor: '#16A34A',
-                                callbacks: {
-                                    label: ctx => formatMoney(ctx.parsed.y, displayObj)
-                                }
+                                callbacks: { label: ctx => formatMoney(ctx.parsed.y, displayObj) }
                             }
                         },
                         scales: {
@@ -1392,71 +1265,50 @@
                 });
             }
 
-            // --- Live Data Loader (prices.json) ---
             async function loadPricesJson() {
                 try {
                     const resp = await fetch(`./prices.json?t=${Date.now()}`, { cache: 'no-store' });
                     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
                     const data = await resp.json();
 
-                    // Update exchange rates from prices.json
                     const ratesValues = data && data.rates && data.rates.values;
                     if (ratesValues && typeof ratesValues === 'object') {
                         state.liveRates = { ...ratesValues };
                         for (const c of getAllDisplayCurrencies()) {
                             const val = Number(ratesValues[c.currency]);
-                            if (Number.isFinite(val) && val > 0) {
-                                c.rateFromUSD = val;
-                            }
+                            if (Number.isFinite(val) && val > 0) c.rateFromUSD = val;
                         }
                     }
 
-                    // Merge live games into catalog (and auto-append any newly added BigIds)
-                    const merged = DEFAULT_CATALOG.map(g => ({ ...g, isLive: false, livePrices: null }));
                     const liveGames = (data && data.games) || {};
-
-                    for (const [bigId, liveInfo] of Object.entries(liveGames)) {
-                        const upperId = bigId.toUpperCase();
-                        const prices = (liveInfo && liveInfo.prices) || {};
+                    const parsed = [];
+                    for (const [bigId, info] of Object.entries(liveGames)) {
+                        const prices = (info && info.prices) || {};
                         const hasAnyDiscount = Object.values(prices).some(
-                            info => info && Number(info.msrp) > Number(info.price) && Number(info.price) > 0
+                            entry => entry && Number(entry.msrp) > Number(entry.price) && Number(entry.price) > 0
                         );
-                        const existing = merged.find(g => g.bigId && g.bigId.toUpperCase() === upperId);
-
-                        if (existing) {
-                            existing.isLive = true;
-                            existing.livePrices = prices;
-                            if (liveInfo && liveInfo.name) existing.title = liveInfo.name;
-                            existing.isNewDeal = hasAnyDiscount;
-                            existing.atl = false;
-                        } else {
-                            const gameName = (liveInfo && liveInfo.name) || bigId;
-                            merged.push({
-                                id: bigId.toLowerCase(),
-                                bigId,
-                                title: gameName,
-                                initials: makeInitials(gameName),
-                                baseUSD: 0,
-                                discount: 0,
-                                isNewDeal: hasAnyDiscount,
-                                atl: false,
-                                gamePass: false,
-                                eaPlay: false,
-                                metacritic: null,
-                                opencritic: null,
-                                gradient: pickGradient(bigId),
-                                image: '',
-                                isLive: true,
-                                livePrices: prices
-                            });
-                        }
+                        const title = (info && info.name) || bigId;
+                        parsed.push({
+                            id: bigId.toLowerCase(),
+                            bigId,
+                            title,
+                            initials: makeInitials(title),
+                            image: (info && info.image) || '',
+                            banner: (info && (info.banner || info.image)) || '',
+                            category: (info && info.category) || '',
+                            gamePass: Boolean(info && info.gamePass),
+                            isNewDeal: hasAnyDiscount,
+                            gradient: pickGradient(bigId),
+                            livePrices: prices
+                        });
                     }
 
-                    gamesList = merged;
+                    gamesList = parsed;
                     state.liveLoaded = true;
                     state.liveLoadFailed = false;
                     state.updatedAt = data.updated_at || null;
                 } catch {
+                    gamesList = [];
                     state.liveLoaded = false;
                     state.liveLoadFailed = true;
                 }
@@ -1467,7 +1319,6 @@
                 if (state.selectedGameId) openModal(state.selectedGameId);
             }
 
-            // --- Wishlist Toggle ---
             function toggleWishlist(gameId) {
                 const idx = state.wishlist.indexOf(gameId);
                 if (idx >= 0) state.wishlist.splice(idx, 1);
@@ -1480,7 +1331,6 @@
                 }
             }
 
-            // --- Profile Dropdown Logic ---
             const profileMenuBtn = document.getElementById('profileMenuBtn');
             const profileDropdown = document.getElementById('profileDropdown');
             const profileMenuWrapper = document.getElementById('profileMenuWrapper');
@@ -1509,7 +1359,6 @@
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             });
 
-            // --- Event Listeners ---
             document.getElementById('logoHomeBtn').addEventListener('click', () => {
                 state.tab = 'all';
                 state.budget = 'all';
@@ -1621,7 +1470,6 @@
                 showToast(t('alertRemoved'));
             });
 
-            // --- Initial Boot ---
             applyTranslations();
             renderGames();
             loadPricesJson();
