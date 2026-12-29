@@ -1037,8 +1037,8 @@
                     img.classList.add('hidden');
                 }
 
+                // Без плашки с ID товара из Microsoft Store
                 document.getElementById('modalBadges').innerHTML = `
-                    <span class="px-2 py-0.5 rounded-md bg-black/55 border border-white/15 text-gray-300 text-[11px] font-mono">${escapeHtml(game.bigId)}</span>
                     ${game.category ? `<span class="px-2 py-0.5 rounded-md bg-black/55 border border-white/15 text-gray-200 text-[11px] font-semibold">${escapeHtml(game.category)}</span>` : ''}
                     ${game.gamePass ? `<span class="px-2 py-0.5 rounded-md bg-xbox text-white text-[11px] font-bold uppercase">Game Pass</span>` : ''}
                 `;
