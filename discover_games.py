@@ -5,149 +5,243 @@ import urllib.request
 from datetime import datetime, timezone
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-    "Accept": "application/json",
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/131.0.0.0 Safari/537.36"
+    ),
+    "Accept": "application/json, text/html;q=0.9, */*;q=0.8",
+    "Accept-Language": "pl-PL,pl;q=0.9,en-US;q=0.8,en;q=0.7",
 }
 
 MARKET = "PL"
 LANG = "pl-PL"
-BATCH_SIZE = 20
-MAX_VALIDATE = 40
+KNOWN_IDS = ["9NKX70BBCDRN", "9P3J32CTXLRZ", "BX3M8L83BBRW"]
+MAX_NEW_VALIDATE = 20
 BIG_ID_RE = re.compile(r"^[A-Z0-9]{12}$")
 
-# Кандидатні неофіційні адреси вітрин та пошуку Microsoft Store для живої перевірки
-SOURCES = [
+STORE_LINK_RE = re.compile(
+    r"/games/store/[^\"'<>\s/?#]+/([A-Za-z0-9]{12})",
+    re.IGNORECASE,
+)
+JSON_ID_RE = re.compile(
+    r'"(?:bigId|productId|BigId|ProductId)"\s*:\s*"([A-Za-z0-9]{12})"',
+)
+
+# 1. Тест вариантов поиска / autosuggest (неофициальные и кандидатные адреса)
+SEARCH_SOURCES = [
     {
-        "name": "Deals (знижки PL, Xbox)",
-        "kind": "list",
+        "name": "displaycatalog autosuggest (PL, без productFamilyNames)",
+        "kind": "json",
         "url": (
-            f"https://reco-public.rec.mp.microsoft.com/channels/Reco/V8.0/Lists/Computed/Deal"
-            f"?Market={MARKET}&Language={LANG}&ItemTypes=Game&deviceFamily=Windows.Xbox&count=50&skipitems=0"
+            "https://displaycatalog.mp.microsoft.com/v7.0/productFamilies/autosuggest"
+            "?market=PL&languages=pl-PL&query=witcher"
         ),
     },
     {
-        "name": "TopPaid (топ платних PL, Xbox)",
-        "kind": "list",
+        "name": "displaycatalog autosuggest (US, Games)",
+        "kind": "json",
         "url": (
-            f"https://reco-public.rec.mp.microsoft.com/channels/Reco/V8.0/Lists/Computed/TopPaid"
-            f"?Market={MARKET}&Language={LANG}&ItemTypes=Game&deviceFamily=Windows.Xbox&count=50&skipitems=0"
+            "https://displaycatalog.mp.microsoft.com/v7.0/productFamilies/autosuggest"
+            "?market=US&languages=en-US&productFamilyNames=Games&query=witcher"
         ),
     },
     {
-        "name": "New (новинки PL, Xbox)",
-        "kind": "list",
+        "name": "displaycatalog autosuggest (US, без productFamilyNames)",
+        "kind": "json",
         "url": (
-            f"https://reco-public.rec.mp.microsoft.com/channels/Reco/V8.0/Lists/Computed/New"
-            f"?Market={MARKET}&Language={LANG}&ItemTypes=Game&deviceFamily=Windows.Xbox&count=50&skipitems=0"
+            "https://displaycatalog.mp.microsoft.com/v7.0/productFamilies/autosuggest"
+            "?market=US&languages=en-US&query=witcher"
         ),
     },
     {
-        "name": "Autosuggest (тест пошуку 'witcher')",
-        "kind": "suggest",
+        "name": "storeedgefd autosuggest (PL, Xbox) [кандидат]",
+        "kind": "json",
         "url": (
-            f"https://displaycatalog.mp.microsoft.com/v7.0/productFamilies/autosuggest"
-            f"?market={MARKET}&languages={LANG}&productFamilyNames=Games&query=witcher"
+            "https://storeedgefd.dsx.mp.microsoft.com/v9.0/autosuggest"
+            "?market=PL&locale=pl-PL&deviceFamily=Windows.Xbox&query=witcher"
+        ),
+    },
+    {
+        "name": "msstoreapiprod autosuggest (PL) [кандидат]",
+        "kind": "json",
+        "url": (
+            "https://www.microsoft.com/msstoreapiprod/api/autosuggest"
+            "?market=pl-pl&language=pl&query=witcher"
         ),
     },
 ]
 
-PREFERRED_IMAGE_PURPOSES = ("BoxArt", "Poster", "FeaturePromotionalSquareArt", "TitledHeroArt")
+# 2. Альтернативные списки каталогов и веб-страницы xbox.com [кандидаты]
+LIST_SOURCES = [
+    {
+        "name": "Game Pass SIGL #1 (US, кандидат Console)",
+        "kind": "json",
+        "url": (
+            "https://catalog.gamepass.com/sigls/v2"
+            "?id=f6f1f99f-9b49-4ccd-b3bf-4d9767a77f5e&language=en-us&market=US"
+        ),
+    },
+    {
+        "name": "Game Pass SIGL #2 (PL, кандидат All/Ultimate)",
+        "kind": "json",
+        "url": (
+            "https://catalog.gamepass.com/sigls/v2"
+            "?id=29a81209-df6f-41fd-a528-2ae6b91f719c&language=pl-pl&market=PL"
+        ),
+    },
+    {
+        "name": "storeedgefd Deal (PL, кандидат)",
+        "kind": "json",
+        "url": (
+            "https://storeedgefd.dsx.mp.microsoft.com/v9.0/recommendations/collections/Computed/Deal"
+            "?market=PL&locale=pl-PL&mediaType=Games&deviceFamily=Windows.Xbox&count=25"
+        ),
+    },
+    {
+        "name": "xbox.com sales page HTML (PL)",
+        "kind": "html",
+        "url": "https://www.xbox.com/pl-pl/promotions/sales/sales-and-specials",
+    },
+    {
+        "name": "xbox.com all-games console HTML (PL)",
+        "kind": "html",
+        "url": "https://www.xbox.com/pl-pl/games/all-games/console",
+    },
+]
+
+IMAGE_PRIORITY = ("Poster", "BoxArt", "FeaturePromotionalSquareArt", "TitledHeroArt")
 
 
-def fetch_json(url):
+def fetch_raw(url, timeout=15):
     req = urllib.request.Request(url, headers=HEADERS)
     try:
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            raw = resp.read().decode("utf-8", errors="replace")
-            return resp.status, json.loads(raw), None
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            text = resp.read().decode("utf-8", errors="replace")
+            return resp.status, text, None
     except urllib.error.HTTPError as e:
-        body = e.read().decode("utf-8", errors="replace")[:250].replace("\n", " ")
-        return e.code, None, f"HTTP {e.code}: {body}"
+        body = e.read().decode("utf-8", errors="replace")[:200].replace("\n", " ")
+        return e.code, "", f"HTTP {e.code}: {body}"
     except Exception as e:
-        return None, None, str(e)
+        return None, "", str(e)
 
 
-def extract_ids(data, kind):
-    raw_ids = []
-    if not isinstance(data, dict):
-        return raw_ids
+def dedupe_ids(raw_ids):
+    out = []
+    seen = set()
+    for val in raw_ids:
+        code = str(val).strip().upper()
+        if BIG_ID_RE.match(code) and code not in seen:
+            seen.add(code)
+            out.append(code)
+    return out
 
-    if kind == "list":
+
+def extract_ids_from_json(data):
+    found = []
+
+    def handle_obj(obj):
+        if not isinstance(obj, dict):
+            return
+        for key in ("ProductId", "productId", "BigId", "bigId", "Id", "id"):
+            val = obj.get(key)
+            if isinstance(val, str) and BIG_ID_RE.match(val.strip().upper()):
+                found.append(val)
+        metas = obj.get("Metas")
+        if isinstance(metas, list):
+            for meta in metas:
+                if isinstance(meta, dict) and meta.get("Key") in ("BigCatalogId", "ProductId"):
+                    val = meta.get("Value")
+                    if isinstance(val, str) and BIG_ID_RE.match(val.strip().upper()):
+                        found.append(val)
+
+    if isinstance(data, list):
+        for item in data:
+            handle_obj(item)
+    elif isinstance(data, dict):
         items = data.get("Items")
         if isinstance(items, list):
             for item in items:
-                if isinstance(item, dict) and item.get("Id"):
-                    raw_ids.append(item["Id"])
-    elif kind == "suggest":
+                handle_obj(item)
+
         results = data.get("Results")
         if isinstance(results, list):
             for group in results:
                 if not isinstance(group, dict):
                     continue
                 for prod in group.get("Products") or []:
-                    if isinstance(prod, dict) and prod.get("ProductId"):
-                        raw_ids.append(prod["ProductId"])
+                    handle_obj(prod)
 
-    valid = []
-    seen = set()
-    for rid in raw_ids:
-        code = str(rid).strip().upper()
-        if BIG_ID_RE.match(code) and code not in seen:
-            seen.add(code)
-            valid.append(code)
-    return valid
+        result_sets = data.get("ResultSets")
+        if isinstance(result_sets, list):
+            for rset in result_sets:
+                if not isinstance(rset, dict):
+                    continue
+                for sug in rset.get("Suggests") or []:
+                    handle_obj(sug)
+
+        payload = data.get("Payload")
+        if isinstance(payload, dict):
+            for key in ("SearchResults", "Cards", "Products"):
+                arr = payload.get(key)
+                if isinstance(arr, list):
+                    for item in arr:
+                        handle_obj(item)
+
+    return dedupe_ids(found)
 
 
-def load_existing_ids():
-    try:
-        with open("prices.json", "r", encoding="utf-8") as f:
-            data = json.load(f)
-        return {k.upper() for k in (data.get("games") or {}).keys()}
-    except Exception:
-        return set()
+def extract_ids_from_html(text):
+    link_ids = dedupe_ids(STORE_LINK_RE.findall(text))
+    json_ids = dedupe_ids(JSON_ID_RE.findall(text))
+    merged = dedupe_ids(link_ids + json_ids)
+    return merged, len(link_ids), len(json_ids)
 
 
-def pick_sample_image(images):
-    purposes = sorted(
-        {img.get("ImagePurpose", "?") for img in images if isinstance(img, dict)}
-    )
-    sample_url = None
-    sample_purpose = None
+def summarize_images(images):
+    by_purpose = {}
+    for img in images:
+        if not isinstance(img, dict):
+            continue
+        uri = img.get("Uri")
+        if not uri:
+            continue
+        if uri.startswith("//"):
+            uri = "https:" + uri
+        purpose = str(img.get("ImagePurpose") or "?")
+        w = int(img.get("Width") or 0)
+        h = int(img.get("Height") or 0)
+        area = w * h
+        prev = by_purpose.get(purpose)
+        if prev is None or area > prev["area"]:
+            by_purpose[purpose] = {"purpose": purpose, "w": w, "h": h, "area": area, "url": uri}
 
-    for target in PREFERRED_IMAGE_PURPOSES:
-        for img in images:
-            if isinstance(img, dict) and img.get("ImagePurpose") == target and img.get("Uri"):
-                sample_url = img["Uri"]
-                sample_purpose = target
-                break
-        if sample_url:
+    selected = None
+    for target in IMAGE_PRIORITY:
+        if target in by_purpose:
+            selected = by_purpose[target]
             break
 
-    if not sample_url:
-        for img in images:
-            if isinstance(img, dict) and img.get("Uri"):
-                sample_url = img["Uri"]
-                sample_purpose = img.get("ImagePurpose", "?")
-                break
-
-    if sample_url and sample_url.startswith("//"):
-        sample_url = "https:" + sample_url
-
-    return purposes, sample_purpose, sample_url
+    return by_purpose, selected
 
 
 def fetch_batch(big_ids):
     url = (
-        f"https://displaycatalog.mp.microsoft.com/v7.0/products"
+        "https://displaycatalog.mp.microsoft.com/v7.0/products"
         f"?bigIds={','.join(big_ids)}&market={MARKET}&languages={LANG}"
     )
-    status, data, err = fetch_json(url)
-    if err or not isinstance(data, dict):
-        print(f"  [BATCH ERROR] {err or 'порожня відповідь'}")
+    status, text, err = fetch_raw(url, timeout=20)
+    if err:
+        print(f"  [BATCH ERROR] {err}")
+        return []
+    try:
+        data = json.loads(text)
+    except ValueError as e:
+        print(f"  [BATCH JSON ERROR] {e}")
         return []
 
     products = data.get("Products") or []
-    print(f"  [BATCH OK] HTTP {status}: запитано {len(big_ids)}, отримано {len(products)}")
+    print(f"  [BATCH OK] HTTP {status}: запрошено {len(big_ids)}, получено {len(products)}")
 
     parsed = []
     for product in products:
@@ -157,8 +251,8 @@ def fetch_batch(big_ids):
         category = str(props.get("Category") or "?")
         loc_list = product.get("LocalizedProperties") or []
         loc = loc_list[0] if loc_list else {}
-        title = loc.get("ProductTitle") or "?"
-        purposes, img_purpose, img_url = pick_sample_image(loc.get("Images") or [])
+        title = str(loc.get("ProductTitle") or "?")
+        by_purpose, best_img = summarize_images(loc.get("Images") or [])
 
         best_offer = None
         for sku_block in product.get("DisplaySkuAvailabilities") or []:
@@ -184,100 +278,109 @@ def fetch_batch(big_ids):
             "kind": pkind,
             "category": category,
             "offer": best_offer,
-            "image_purposes": purposes,
-            "sample_img_purpose": img_purpose,
-            "sample_img_url": img_url,
+            "images_by_purpose": by_purpose,
+            "best_img": best_img,
         })
 
     return parsed
 
 
+def run_probe_group(title, sources, pool, pool_seen):
+    print(f"\n--- {title} ---")
+    for src in sources:
+        print(f"\n[{src['name']}]")
+        status, text, err = fetch_raw(src["url"], timeout=15)
+        if err:
+            print(f"  ОШИБКА: {err}")
+            continue
+
+        if src["kind"] == "html":
+            ids, link_cnt, json_cnt = extract_ids_from_html(text)
+            print(
+                f"  HTTP {status} | {len(text)} симв. | BigId: {len(ids)} "
+                f"(ссылки={link_cnt}, JSON={json_cnt})"
+            )
+            if ids:
+                print(f"  Примеры: {ids[:6]}")
+            else:
+                has_store = "/games/store/" in text.lower()
+                print(f"  Упоминание '/games/store/' в HTML: {has_store}")
+        else:
+            try:
+                data = json.loads(text)
+            except ValueError:
+                print(f"  HTTP {status} | НЕ JSON | фрагмент: {text[:160].replace(chr(10), ' ')}")
+                continue
+            ids = extract_ids_from_json(data)
+            meta = f"keys={list(data.keys())[:8]}" if isinstance(data, dict) else f"list[{len(data)}]"
+            print(f"  HTTP {status} | {meta} | BigId: {len(ids)}")
+            if ids:
+                print(f"  Примеры: {ids[:6]}")
+            else:
+                snippet = json.dumps(data, ensure_ascii=False)[:240]
+                print(f"  Зразок/фрагмент: {snippet}")
+
+        for cid in ids:
+            if cid not in pool_seen:
+                pool_seen.add(cid)
+                pool.append(cid)
+
+
 def main():
     now_utc = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    print(f"=== DRY-RUN АВТОЗБІРЩИКА XB PRICE ({now_utc}) ===")
-    print("Режим: тільки перевірка (жодні файли не змінюються)\n")
-
-    existing_ids = load_existing_ids()
-    print(f"Уже є в prices.json: {len(existing_ids)} ID ({sorted(existing_ids)})\n")
+    print(f"=== DRY-RUN V2 АВТОСБОРЩИКА XB PRICE ({now_utc}) ===")
+    print("Режим: только проверка (никакие файлы не изменяются)")
 
     pool = []
     pool_seen = set()
 
-    print("--- 1. ПЕРЕВІРКА ДЖЕРЕЛ ---")
-    for src in SOURCES:
-        print(f"\n[{src['name']}]")
-        status, data, err = fetch_json(src["url"])
-        if err:
-            print(f"  ПОМИЛКА: {err}")
-            continue
+    run_probe_group("1. ПОИСК И AUTOSUGGEST", SEARCH_SOURCES, pool, pool_seen)
+    run_probe_group("2. СПИСКИ КАТАЛОГОВ И СТРАНИЦЫ XBOX.COM", LIST_SOURCES, pool, pool_seen)
 
-        keys = list(data.keys()) if isinstance(data, dict) else [type(data).__name__]
-        ids = extract_ids(data, src["kind"])
-        print(f"  HTTP {status} | keys={keys[:10]} | знайдено BigId: {len(ids)}")
-
-        if ids:
-            print(f"  Перші 5 ID: {ids[:5]}")
-            for cid in ids:
-                if cid not in pool_seen:
-                    pool_seen.add(cid)
-                    pool.append(cid)
-        else:
-            snippet = json.dumps(data, ensure_ascii=False)[:280]
-            print(f"  Зразок відповіді: {snippet}")
-
-    print(f"\n--- 2. ПАКЕТНА ПЕРЕВІРКА В DISPLAYCATALOG (ліміт: {MAX_VALIDATE}) ---")
-    print(f"Унікальних кандидатів зібрано: {len(pool)}")
-    if not pool:
-        print("Жодного BigId не отримано — потрібно скоригувати адреси або формат розбору.")
-        return
-
-    to_check = pool[:MAX_VALIDATE]
-    details = []
-    for i in range(0, len(to_check), BATCH_SIZE):
-        chunk = to_check[i:i + BATCH_SIZE]
-        details.extend(fetch_batch(chunk))
-
-    buyable = [d for d in details if d["offer"] is not None]
-    skipped = [d for d in details if d["offer"] is None]
-    new_buyable = [d for d in buyable if d["id"] not in existing_ids]
-
-    kinds_count = {}
-    for d in details:
-        k = f"{d['kind']} / {d['category']}"
-        kinds_count[k] = kinds_count.get(k, 0) + 1
-
-    print(f"\n--- 3. ПІДСУМКИ ---")
-    print(f"Перевірено товарів: {len(details)}")
-    print(f"Із ціною покупки (>0): {len(buyable)} (нових: {len(new_buyable)})")
-    print(f"Без ціни покупки: {len(skipped)}")
-    print(f"Розподіл типів/категорій: {kinds_count}")
-
-    print("\nПерші 15 товарів із ціною покупки:")
-    for d in buyable[:15]:
+    print("\n--- 3. ПАКЕТНАЯ ПРОВЕРКА + ОБЛОЖКИ (3 ИЗВЕСТНЫХ ID) ---")
+    known_details = fetch_batch(KNOWN_IDS)
+    for d in known_details:
         o = d["offer"]
-        disc = round((1 - o["price"] / o["msrp"]) * 100) if o["msrp"] > o["price"] else 0
-        tag = "ВЖЕ Є" if d["id"] in existing_ids else "НОВИЙ"
-        disc_str = f" (-{disc}%)" if disc > 0 else ""
-        print(
-            f"  [{tag}] {d['id']} | {d['title']} | {d['kind']} | "
-            f"{o['price']} / {o['msrp']} {o['currency']}{disc_str}"
+        if o:
+            disc = round((1 - o["price"] / o["msrp"]) * 100) if o["msrp"] > o["price"] else 0
+            disc_str = f" (-{disc}%)" if disc > 0 else ""
+            price_str = f"{o['price']} / {o['msrp']} {o['currency']}{disc_str}"
+        else:
+            price_str = "нет Purchase > 0"
+        print(f"  {d['id']} | {d['title']} | {d['kind']} / {d['category']} | {price_str}")
+
+        purposes = d["images_by_purpose"]
+        sizes = ", ".join(
+            f"{k}:{v['w']}x{v['h']}" for k, v in sorted(purposes.items())
         )
+        print(f"    Типы картинок: {sizes or 'нет'}")
+        for key in ("Poster", "BoxArt"):
+            if key in purposes:
+                print(f"    {key} URL: {purposes[key]['url']}")
 
-    if skipped:
-        print("\nПерші 5 пропущених (немає Purchase > 0):")
-        for d in skipped[:5]:
-            print(f"  [SKIP] {d['id']} | {d['title']} | {d['kind']} / {d['category']}")
+    known_set = set(KNOWN_IDS)
+    new_pool = [cid for cid in pool if cid not in known_set]
 
-    img_sample = next((d for d in buyable if d["sample_img_url"]), None)
-    print("\n--- 4. ПЕРЕВІРКА ОБКЛАДИНОК ---")
-    if img_sample:
-        print(f"  Приклад ({img_sample['title']}): типи={img_sample['image_purposes']}")
-        print(f"  Обраний тип: {img_sample['sample_img_purpose']}")
-        print(f"  URL: {img_sample['sample_img_url']}")
+    print(f"\n--- 4. ПАКЕТНАЯ ПРОВЕРКА НОВЫХ КАНДИДАТОВ (всего={len(new_pool)}, лимит={MAX_NEW_VALIDATE}) ---")
+    if not new_pool:
+        print("  Новых BigId из источников 1–2 пока не получено.")
     else:
-        print("  Посилань на обкладинки у вибірці не знайдено.")
+        details = fetch_batch(new_pool[:MAX_NEW_VALIDATE])
+        buyable = [d for d in details if d["offer"] is not None]
+        skipped = [d for d in details if d["offer"] is None]
+        kinds = {}
+        for d in details:
+            key = f"{d['kind']} / {d['category']}"
+            kinds[key] = kinds.get(key, 0) + 1
+        print(f"  С ценой покупки (>0): {len(buyable)} | Пропущено: {len(skipped)}")
+        print(f"  Типы/категории: {kinds}")
+        for d in buyable[:10]:
+            o = d["offer"]
+            disc = round((1 - o["price"] / o["msrp"]) * 100) if o["msrp"] > o["price"] else 0
+            disc_str = f" (-{disc}%)" if disc > 0 else ""
+            print(f"  [НОВЫЙ] {d['id']} | {d['title']} | {d['kind']} | {o['price']} / {o['msrp']} {o['currency']}{disc_str}")
 
-    print("\n=== КІНЕЦЬ DRY-RUN (переконайся, що в логу видно цей рядок) ===")
+    print("\n=== КОНЕЦ DRY-RUN V2 (убедись, что в логе видно эту строку) ===")
 
 
 if __name__ == "__main__":
