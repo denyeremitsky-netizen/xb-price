@@ -1,0 +1,22 @@
+name: Discover Games (Test)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  discover-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Скачати код репозиторію
+        uses: actions/checkout@v4
+
+      - name: Налаштувати Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Запустити тестовий автозбірщик (dry-run)
+        run: python -u discover_games.py
