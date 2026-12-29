@@ -11,12 +11,13 @@ REGIONS = {
     "JP": {"currency": "JPY", "market": "JP", "lang": "ja-JP"},
 }
 
-# Список игр (здесь можно добавлять новые Xbox Store BigId)
+# Список игр (ID берётся из конца ссылки игры на xbox.com)
 GAMES = [
-    {"id": "9N87N4068P3L", "name": "Cyberpunk 2077"},
+    {"id": "BX3M8L83BBRW", "name": "Cyberpunk 2077"},
     {"id": "9NNX1VVR3KNQ", "name": "Forza Horizon 5"},
     {"id": "9NBLGGH537C2", "name": "Elden Ring"},
 ]
+
 
 def fetch_xbox_price(product_id, market, lang):
     url = (
@@ -29,22 +30,46 @@ def fetch_xbox_price(product_id, market, lang):
             data = json.loads(resp.read().decode("utf-8"))
             products = data.get("Products", [])
             if not products:
+                print(f"Товар не найден: {product_id} ({market})")
                 return None
-            sku = products[0]["DisplaySkuAvailabilities"][0]["Availabilities"][0]
-            price_info = sku["OrderManagementData"]["Price"]
-            return {
-                "price": price_info.get("ListPrice", 0),
-                "msrp": price_info.get("MSRP", 0),
-                "currency": price_info.get("CurrencyCode", ""),
-            }
+
+            best_offer = None
+
+            # Перебираем все SKU и все варианты доступности
+            for sku_block in products[0].get("DisplaySkuAvailabilities", []):
+                for av in sku_block.get("Availabilities", []):
+                    actions = av.get("Actions", [])
+                    price_info = av.get("OrderManagementData", {}).get("Price", {})
+                    list_price = price_info.get("ListPrice", 0) or 0
+                    msrp = price_info.get("MSRP", 0) or 0
+                    currency = price_info.get("CurrencyCode", "")
+
+                    # Ищем именно вариант покупки с ценой > 0
+                    if "Purchase" in actions and list_price > 0:
+                        offer = {
+                            "price": list_price,
+                            "msrp": msrp if msrp > 0 else list_price,
+                            "currency": currency,
+                        }
+                        # Если предложений несколько, берём самую выгодную цену
+                        if best_offer is None or offer["price"] < best_offer["price"]:
+                            best_offer = offer
+
+            if best_offer:
+                print(f"OK {product_id} ({market}): {best_offer['price']} {best_offer['currency']}")
+            else:
+                print(f"Нет цены покупки для {product_id} ({market})")
+
+            return best_offer
     except Exception as e:
         print(f"Ошибка для {product_id} ({market}): {e}")
         return None
 
+
 def main():
     result = {
         "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-        "games": {}
+        "games": {},
     }
 
     for game in GAMES:
@@ -59,6 +84,7 @@ def main():
         json.dump(result, f, ensure_ascii=False, indent=2)
 
     print("Файл prices.json успешно обновлён:", result["updated_at"])
+
 
 if __name__ == "__main__":
     main()
