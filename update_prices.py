@@ -1,9 +1,10 @@
 import json
 import os
+import re
 import time
 import urllib.error
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 HEADERS = {
     "User-Agent": (
@@ -17,8 +18,10 @@ HEADERS = {
 
 GAMES_FILE = "games.json"
 PRICES_FILE = "prices.json"
+HISTORY_FILE = "history.json"
 BATCH_SIZE = 20
 REQUEST_DELAY = 0.2
+MAX_HISTORY_POINTS = 120
 
 REGIONS = [
     ("PL", "PL", "pl-PL", "PLN"),
@@ -114,7 +117,25 @@ def fetch_products_batch(big_ids, market, lang):
     return out, True
 
 
-def extract_best_offer(product, default_currency):
+def parse_sale_end(raw_end, now_dt):
+    if not raw_end:
+        return None
+    try:
+        clean = re.sub(r"\.\d+", "", str(raw_end).strip()).replace("Z", "+00:00")
+        dt = datetime.fromisoformat(clean)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        dt = dt.astimezone(timezone.utc)
+    except Exception:
+        return None
+
+    # Отсеиваем прошедшие даты и фиктивные заглушки Microsoft (например, 9998-12-30)
+    if dt <= now_dt or dt.year >= 2090 or dt > now_dt + timedelta(days=400):
+        return None
+    return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def extract_best_offer(product, default_currency, now_dt):
     best = None
     for sku_block in product.get("DisplaySkuAvailabilities") or []:
         for av in sku_block.get("Availabilities") or []:
@@ -131,7 +152,15 @@ def extract_best_offer(product, default_currency):
                     "msrp": round(msrp, 2),
                     "currency": currency,
                 }
-                if best is None or offer["price"] < best["price"]:
+                if offer["price"] < offer["msrp"]:
+                    end_iso = parse_sale_end((av.get("Conditions") or {}).get("EndDate"), now_dt)
+                    if end_iso:
+                        offer["end"] = end_iso
+                if (
+                    best is None
+                    or offer["price"] < best["price"]
+                    or (offer["price"] == best["price"] and "end" in offer and "end" not in best)
+                ):
                     best = offer
     return best
 
@@ -209,8 +238,78 @@ def fetch_english_metadata(big_ids):
     return meta
 
 
+def update_history_file(games_out, now_dt):
+    now_utc = now_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+    today_str = now_dt.strftime("%Y-%m-%d")
+
+    existed = os.path.exists(HISTORY_FILE)
+    prev_hist = load_json_file(HISTORY_FILE, {})
+    if not isinstance(prev_hist, dict):
+        prev_hist = {}
+
+    hist_games = prev_hist.get("games")
+    if not isinstance(hist_games, dict):
+        hist_games = {}
+
+    started_at = prev_hist.get("started_at") or now_utc
+    new_points = 0
+
+    for bid, ginfo in games_out.items():
+        prices = ginfo.get("prices") or {}
+        if not prices:
+            continue
+        game_hist = hist_games.get(bid)
+        if not isinstance(game_hist, dict):
+            game_hist = {}
+            hist_games[bid] = game_hist
+
+        for region_code, offer in prices.items():
+            try:
+                price = round(float(offer["price"]), 2)
+                msrp = round(float(offer["msrp"]), 2)
+            except (KeyError, TypeError, ValueError):
+                continue
+            if price <= 0:
+                continue
+
+            points = game_hist.get(region_code)
+            if not isinstance(points, list):
+                points = []
+                game_hist[region_code] = points
+
+            if not points:
+                points.append([today_str, price, msrp])
+                new_points += 1
+            else:
+                last = points[-1]
+                last_price = float(last[1])
+                last_msrp = float(last[2])
+                if abs(last_price - price) > 0.001 or abs(last_msrp - msrp) > 0.001:
+                    if last[0] == today_str:
+                        points[-1] = [today_str, price, msrp]
+                    else:
+                        points.append([today_str, price, msrp])
+                        if len(points) > MAX_HISTORY_POINTS:
+                            del points[:-MAX_HISTORY_POINTS]
+                    new_points += 1
+
+    if not existed or new_points > 0:
+        history_out = {
+            "started_at": started_at,
+            "updated_at": now_utc,
+            "games": hist_games,
+        }
+        with open(HISTORY_FILE, "w", encoding="utf-8") as f:
+            json.dump(history_out, f, ensure_ascii=False, separators=(",", ":"))
+        h_size = os.path.getsize(HISTORY_FILE) / 1024
+        print(f"История обновлена: {HISTORY_FILE} ({h_size:.1f} KB) | новых/обновлённых точек: {new_points}")
+    else:
+        print(f"История без изменений: {HISTORY_FILE} (цены не менялись)")
+
+
 def main():
-    now_utc = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    now_dt = datetime.now(timezone.utc)
+    now_utc = now_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
     print(f"=== UPDATE PRICES ({now_utc}) ===")
 
     prev_data = load_json_file(PRICES_FILE, {})
@@ -229,7 +328,6 @@ def main():
     rates = fetch_fx_rates(prev_rates)
     print(f"Курсы валют ({rates['source']}): {rates['values']}")
 
-    # Строго английские названия и свежие чистые обложки (без старого кэша из games.json)
     en_meta = fetch_english_metadata(big_ids)
 
     games_out = {}
@@ -245,10 +343,11 @@ def main():
             "prices": {},
         }
 
-    # Региональные цены (пакетами по 20 ID)
     region_counts = {}
+    end_date_counts = {}
     for region_code, market, lang, default_curr in REGIONS:
         found = 0
+        with_end = 0
         for i in range(0, len(big_ids), BATCH_SIZE):
             chunk = big_ids[i:i + BATCH_SIZE]
             batch, ok = fetch_products_batch(chunk, market, lang)
@@ -259,20 +358,25 @@ def main():
                     if prev_entry:
                         games_out[bid]["prices"][region_code] = prev_entry
                         found += 1
+                        if prev_entry.get("end"):
+                            with_end += 1
                     continue
                 prod = batch.get(bid)
                 if not prod:
                     continue
-                offer = extract_best_offer(prod, default_curr)
+                offer = extract_best_offer(prod, default_curr, now_dt)
                 if offer:
                     games_out[bid]["prices"][region_code] = offer
                     found += 1
+                    if offer.get("end"):
+                        with_end += 1
                 if region_code == "PL" and (not games_out[bid]["image"] or not games_out[bid]["banner"]):
                     c_img, b_img = extract_images(prod)
                     games_out[bid]["image"] = games_out[bid]["image"] or c_img
                     games_out[bid]["banner"] = games_out[bid]["banner"] or b_img
         region_counts[region_code] = found
-        print(f"  {region_code}: получено цен {found}/{len(big_ids)}")
+        end_date_counts[region_code] = with_end
+        print(f"  {region_code}: получено цен {found}/{len(big_ids)} (с датой окончания скидки: {with_end})")
 
     output = {
         "updated_at": now_utc,
@@ -282,9 +386,11 @@ def main():
     with open(PRICES_FILE, "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, separators=(",", ":"))
 
+    update_history_file(games_out, now_dt)
+
     size_kb = os.path.getsize(PRICES_FILE) / 1024
     with_img = sum(1 for g in games_out.values() if g["image"])
-    print(f"\nГотово: {PRICES_FILE} ({size_kb:.1f} KB) | игр: {len(games_out)} | с обложками: {with_img} | цены: {region_counts}")
+    print(f"\nГотово: {PRICES_FILE} ({size_kb:.1f} KB) | игр: {len(games_out)} | с обложками: {with_img} | цены: {region_counts} | даты скидок: {end_date_counts}")
 
 
 if __name__ == "__main__":
