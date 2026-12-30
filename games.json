@@ -1,9 +1,51 @@
 {
-  "updated_at": "2026-12-30T06:59:32Z",
+  "updated_at": "2026-12-30T08:33:35Z",
   "max_games": 200,
   "base_count": 200,
-  "count": 381,
+  "count": 383,
   "games": [
+    {
+      "bigId": "9NP019G7NZXT",
+      "name": "Grand Theft Auto VI",
+      "category": "Action & adventure",
+      "image": "https://store-images.s-microsoft.com/image/apps.47529.14542422611289128.2df5f2de-8c5b-4180-adca-60031b66133a.38261ecb-5ee5-4e30-8586-070dd6251f17",
+      "banner": "https://store-images.s-microsoft.com/image/apps.10970.14542422611289128.2df5f2de-8c5b-4180-adca-60031b66133a.93ecce0f-760d-4053-a23e-0e34f779e4c7",
+      "gamePass": false,
+      "type": "game",
+      "group": "grand-theft-auto-vi",
+      "groupTitle": "Grand Theft Auto VI",
+      "edition": "Standard",
+      "parentBigId": "",
+      "pinned": true
+    },
+    {
+      "bigId": "9PN8DW2WTFF8",
+      "name": "Grand Theft Auto VI: Ultimate Edition",
+      "category": "Action & adventure",
+      "image": "https://store-images.s-microsoft.com/image/apps.23248.13733243493197803.a3412f95-9af3-40d3-b286-9282abd1d7a8.c6ebb25e-9167-4ffc-a84a-b95bfc7b820c",
+      "banner": "https://store-images.s-microsoft.com/image/apps.55282.13733243493197803.a3412f95-9af3-40d3-b286-9282abd1d7a8.3a19d8f7-3aba-4ddf-9f39-128a3c11c2f0",
+      "gamePass": false,
+      "type": "edition",
+      "group": "grand-theft-auto-vi",
+      "groupTitle": "Grand Theft Auto VI",
+      "edition": "Ultimate",
+      "parentBigId": "9NP019G7NZXT",
+      "pinned": true
+    },
+    {
+      "bigId": "9NXVC0482QS5",
+      "name": "It Takes Two - Digital Version",
+      "category": "Action & adventure",
+      "image": "https://store-images.s-microsoft.com/image/apps.1758.14488339386131194.84ca8b8a-582e-4d34-904e-8f1e60f71000.21ae50f4-b3e8-491b-b7f9-a78676a40b42",
+      "banner": "https://store-images.s-microsoft.com/image/apps.58708.14488339386131194.84ca8b8a-582e-4d34-904e-8f1e60f71000.b5e1857c-b913-403c-932a-18c30b7fed5e",
+      "gamePass": true,
+      "type": "game",
+      "group": "it-takes-two-digital-version",
+      "groupTitle": "It Takes Two - Digital Version",
+      "edition": "Standard",
+      "parentBigId": "",
+      "pinned": true
+    },
     {
       "bigId": "9NKX70BBCDRN",
       "name": "Forza Horizon 5 Standard Edition",
@@ -3589,20 +3631,6 @@
       "pinned": false
     },
     {
-      "bigId": "9NXVC0482QS5",
-      "name": "It Takes Two - Digital Version",
-      "category": "Action & adventure",
-      "image": "https://store-images.s-microsoft.com/image/apps.1758.14488339386131194.84ca8b8a-582e-4d34-904e-8f1e60f71000.21ae50f4-b3e8-491b-b7f9-a78676a40b42",
-      "banner": "https://store-images.s-microsoft.com/image/apps.58708.14488339386131194.84ca8b8a-582e-4d34-904e-8f1e60f71000.b5e1857c-b913-403c-932a-18c30b7fed5e",
-      "gamePass": true,
-      "type": "game",
-      "group": "it-takes-two-digital-version",
-      "groupTitle": "It Takes Two - Digital Version",
-      "edition": "Standard",
-      "parentBigId": "",
-      "pinned": false
-    },
-    {
       "bigId": "9N51FH42VQDS",
       "name": "NINJA GAIDEN 2 Black",
       "category": "Action & adventure",
@@ -3995,20 +4023,6 @@
       "pinned": false
     },
     {
-      "bigId": "9NL3468NRPBG",
-      "name": "Goat Simulator 3: Xbox One Edition",
-      "category": "Simulation",
-      "image": "https://store-images.s-microsoft.com/image/apps.38438.13719917860433649.8239cf63-0e5a-4cc1-afde-9d04991920d2.732ea8ec-a2fe-4a7f-95f9-bc23006a6258",
-      "banner": "https://store-images.s-microsoft.com/image/apps.4126.13719917860433649.8239cf63-0e5a-4cc1-afde-9d04991920d2.4c3b1517-9440-4ee1-bdd6-843ab4d5fcb4",
-      "gamePass": true,
-      "type": "game",
-      "group": "goat-simulator-3",
-      "groupTitle": "Goat Simulator 3",
-      "edition": "Standard",
-      "parentBigId": "",
-      "pinned": false
-    },
-    {
       "bigId": "C2CXR3JMHJL9",
       "name": "Tom Clancy’s Ghost Recon® Breakpoint Year 1 Pass",
       "category": "Shooter",
@@ -4244,6 +4258,20 @@
       "groupTitle": "Alan Wake 2",
       "edition": "Deluxe Upgrade",
       "parentBigId": "9PNZH065X7PV",
+      "pinned": false
+    },
+    {
+      "bigId": "9PN4LLBR8RCH",
+      "name": "Grand Theft Auto VI: Ultimate Edition Upgrade",
+      "category": "Action & adventure",
+      "image": "https://store-images.s-microsoft.com/image/apps.47153.14351159405378754.8c3dc6c5-2488-4dad-b972-ea064a4910ad.05401c20-d873-460c-b1a0-f992978f510b",
+      "banner": "https://store-images.s-microsoft.com/image/apps.45815.14351159405378754.8c3dc6c5-2488-4dad-b972-ea064a4910ad.d6304995-c909-4211-9fca-1ed440db4526",
+      "gamePass": false,
+      "type": "dlc",
+      "group": "grand-theft-auto-vi",
+      "groupTitle": "Grand Theft Auto VI",
+      "edition": "Ultimate Edition Upgrade",
+      "parentBigId": "9NP019G7NZXT",
       "pinned": false
     },
     {
