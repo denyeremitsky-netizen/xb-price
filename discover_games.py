@@ -236,7 +236,7 @@ CARD_IMAGE_PRIORITY = ("Poster", "BoxArt", "FeaturePromotionalSquareArt")
 BANNER_IMAGE_PRIORITY = ("TitledHeroArt", "SuperHeroArt", "Screenshot", "Poster", "BoxArt")
 
 BIG_ID_RE = re.compile(r"^[A-Z0-9]{12}$")
-STORE_LINK_RE = re.compile(r"/games/store/[^"'<>\s/?#]+/([A-Za-z0-9]{12})", re.IGNORECASE)
+STORE_LINK_RE = re.compile(r"/games/store/[^\"'<>\s/?#]+/([A-Za-z0-9]{12})", re.IGNORECASE)
 JSON_ID_RE = re.compile(r'"(?:bigId|productId|BigId|ProductId)"\s*:\s*"([A-Za-z0-9]{12})"')
 
 SKIP_BASE_TITLE_RE = re.compile(
