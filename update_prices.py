@@ -45,7 +45,6 @@ DEFAULT_RATES = {
     "JPY": 152.0,
 }
 
-# Только чистые обложки без зелёных плашек Xbox / Series X|S / One / 360
 CARD_IMAGE_PRIORITY = ("Poster", "BoxArt", "FeaturePromotionalSquareArt")
 BANNER_IMAGE_PRIORITY = ("TitledHeroArt", "SuperHeroArt", "Screenshot", "Poster", "BoxArt")
 
@@ -55,16 +54,114 @@ FALLBACK_GAMES = [
     {"bigId": "BX3M8L83BBRW", "name": "Cyberpunk 2077", "image": "", "banner": "", "gamePass": False, "category": "Role playing"},
 ]
 
+BUNDLE_TITLE_RE = re.compile(
+    r"\b(trilogy|anthology|double pack|triple pack|playoff bundle|franchise bundle|"
+    r"saga bundle|collection)\b",
+    re.IGNORECASE,
+)
 
-def fetch_json(url, timeout=25):
-    req = urllib.request.Request(url, headers=HEADERS)
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            return json.loads(resp.read().decode("utf-8", errors="replace")), None
-    except urllib.error.HTTPError as e:
-        return None, f"HTTP {e.code}"
-    except Exception as e:
-        return None, str(e)
+PLATFORM_SUFFIX_RE = re.compile(
+    r"\s*(?:"
+    r"\((?:for\s+)?(?:xbox(?:\s+one|\s+series\s+x\|s|\s+360|\s+one\s*&\s*xbox\s+series\s+x\|s)?|windows(?:\s+10|\s+11)?|pc)\)"
+    r"|[-–—:]?\s*\bfor\s+(?:pc|windows(?:\s+10|\s+11)?|xbox(?:\s+one|\s+series\s+x\|s|\s+360)?)\b"
+    r"|[-–—:]?\s*\bxbox\s+one\s*(?:&|and|/)\s*xbox\s+series\s+x\|s\b"
+    r"|[-–—:]?\s*\bxbox\s+series\s+x\|s(?:\s+edition)?\b"
+    r"|[-–—:]?\s*\bxbox\s+one(?:\s+edition)?\b"
+    r")\s*$",
+    re.IGNORECASE,
+)
+
+EDITION_RULES = [
+    (re.compile(r"(?:\s*[-–—:]\s*|\s+)premium\s+deluxe\s+edition$", re.I), "Premium Deluxe"),
+    (re.compile(r"(?:\s*[-–—:]\s*|\s+)digital\s+deluxe\s+edition$", re.I), "Digital Deluxe"),
+    (re.compile(r"(?:\s*[-–—:]\s*|\s+)deluxe\s+collection$", re.I), "Deluxe"),
+    (re.compile(r"(?:\s*[-–—:]\s*|\s+)deluxe\s+edition$", re.I), "Deluxe"),
+    (re.compile(r"(?:\s*[-–—:]\s*|\s+)ultimate\s+survivor\s+edition$", re.I), "Ultimate"),
+    (re.compile(r"(?:\s*[-–—:]\s*|\s+)ultimate\s+collection$", re.I), "Ultimate"),
+    (re.compile(r"(?:\s*[-–—:]\s*|\s+)ultimate\s+edition$", re.I), "Ultimate"),
+    (re.compile(r"(?:\s*[-–—:]\s*|\s+)premium\s+edition$", re.I), "Premium"),
+    (re.compile(r"(?:\s*[-–—:]\s*|\s+)gold\s+edition$", re.I), "Gold"),
+    (re.compile(r"(?:\s*[-–—:]\s*|\s+)standard\s+edition$", re.I), "Standard"),
+    (re.compile(r"(?:\s*[-–—:]\s*|\s+)complete\s+edition$", re.I), "Complete"),
+    (re.compile(r"(?:\s*[-–—:]\s*|\s+)game\s+of\s+the\s+year\s+edition$", re.I), "GOTY"),
+    (re.compile(r"(?:\s*[-–—:]\s*|\s+)goty\s+edition$", re.I), "GOTY"),
+    (re.compile(r"(?:\s*[-–—:]\s*|\s+)definitive\s+edition$", re.I), "Definitive"),
+    (re.compile(r"(?:\s*[-–—:]\s*|\s+)anniversary\s+edition$", re.I), "Anniversary"),
+    (re.compile(r"(?:\s*[-–—:]\s*|\s+)enhanced\s+edition$", re.I), "Enhanced"),
+    (re.compile(r"(?:\s*[-–—:]\s*|\s+)reloaded\s+edition$", re.I), "Reloaded"),
+    (re.compile(r"(?:\s*[-–—:]\s*|\s+)vault\s+edition$", re.I), "Vault"),
+    (re.compile(r"(?:\s*[-–—:]\s*|\s+)collector'?s\s+edition$", re.I), "Collector's"),
+    (re.compile(r"(?:\s*[-–—:]\s*|\s+)legacy\s+edition$", re.I), "Legacy"),
+    (re.compile(r"(?:\s*[-–—:]\s*|\s+)director'?s\s+cut$", re.I), "Director's Cut"),
+    (re.compile(r"(?:\s*[-–—:]\s*|\s+)cross-gen\s+(?:bundle|edition)$", re.I), "Cross-Gen"),
+    (re.compile(r"(?:\s*[-–—:]\s*|\s+)launch\s+edition$", re.I), "Launch"),
+    (re.compile(r"(?:\s*[-–—:]\s*|\s+)remastered$", re.I), "Remastered"),
+    (re.compile(r"(?:\s*[-–—:]\s*|\s+)(202\d\s+edition)$", re.I), None),
+    (re.compile(r"(?:\s*[-–—:]\s*|\s+)base\s+game$", re.I), "Standard"),
+    (re.compile(r"\s*[-–—:]\s+(standard|deluxe|ultimate|premium|gold)$", re.I), None),
+]
+
+
+def clean_display_title(raw_title):
+    s = re.sub(r"[®™©]", "", str(raw_title or ""))
+    s = s.replace("–", "-").replace("—", "-")
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def slugify(text):
+    s = re.sub(r"[®™©]", "", str(text or ""))
+    s = re.sub(r"(?<=\b[A-Za-z])\.(?=[A-Za-z]\b)", "", s)
+    s = re.sub(r"[^a-zA-Z0-9]+", "-", s.lower()).strip("-")
+    return s or "game"
+
+
+def classify_title(raw_title):
+    cleaned = clean_display_title(raw_title)
+    cleaned = re.sub(r"\s*\(game preview\)\s*$", "", cleaned, flags=re.I).strip()
+    for _ in range(3):
+        stripped = PLATFORM_SUFFIX_RE.sub("", cleaned).strip(" -:")
+        if stripped == cleaned or not stripped:
+            break
+        cleaned = stripped
+
+    base, edition, matched_edition = cleaned, "", False
+    for pat, label in EDITION_RULES:
+        m = pat.search(base)
+        if m:
+            candidate = base[:m.start()].strip(" -:")
+            if len(candidate) >= 2:
+                base = candidate
+                edition = label if label is not None else m.group(1).strip().title()
+                matched_edition = True
+                break
+
+    is_bundle = bool(BUNDLE_TITLE_RE.search(cleaned)) and not (
+        matched_edition and "deluxe" in edition.lower()
+    )
+    if is_bundle:
+        return {"group": slugify(cleaned), "groupTitle": cleaned, "edition": "", "isBundle": True}
+    return {"group": slugify(base), "groupTitle": base, "edition": edition or "Standard", "isBundle": False}
+
+
+def fetch_json(url, timeout=25, retries=2):
+    last_err = ""
+    for attempt in range(retries + 1):
+        req = urllib.request.Request(url, headers=HEADERS)
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return json.loads(resp.read().decode("utf-8", errors="replace")), None
+        except urllib.error.HTTPError as e:
+            last_err = f"HTTP {e.code}"
+            if e.code in (429, 500, 502, 503, 504) and attempt < retries:
+                time.sleep(0.8 * (attempt + 1))
+                continue
+            return None, last_err
+        except Exception as e:
+            last_err = str(e)
+            if attempt < retries:
+                time.sleep(0.8 * (attempt + 1))
+                continue
+    return None, last_err
 
 
 def load_json_file(path, default):
@@ -82,7 +179,7 @@ def normalize_token(val):
 
 
 def fetch_fx_rates(prev_rates):
-    data, err = fetch_json("https://open.er-api.com/v6/latest/USD", timeout=15)
+    data, err = fetch_json("https://open.er-api.com/v6/latest/USD", timeout=15, retries=1)
     raw = data.get("rates") if isinstance(data, dict) else None
     source = "open.er-api.com"
     if err or not isinstance(raw, dict):
@@ -102,7 +199,6 @@ def fetch_fx_rates(prev_rates):
             values[code] = round(num, 6) if num > 0 else DEFAULT_RATES[code]
         except (TypeError, ValueError):
             values[code] = DEFAULT_RATES[code]
-
     values["USD"] = 1.0
     return {"base": "USD", "source": source, "values": values}
 
@@ -114,7 +210,7 @@ def fetch_products_batch(big_ids, market, lang):
         "https://displaycatalog.mp.microsoft.com/v7.0/products"
         f"?bigIds={','.join(big_ids)}&market={market}&languages={lang}"
     )
-    data, err = fetch_json(url, timeout=25)
+    data, err = fetch_json(url, timeout=25, retries=2)
     if err or not isinstance(data, dict):
         print(f"  [ERROR] {market}/{lang} batch ({len(big_ids)}): {err or 'empty'}")
         return {}, False
@@ -139,7 +235,6 @@ def parse_sale_end(raw_end, now_dt):
     except Exception:
         return None
 
-    # Отсеиваем прошедшие даты и фиктивные заглушки Microsoft (например, 9998-12-30)
     if dt <= now_dt or dt.year >= 2090 or dt > now_dt + timedelta(days=400):
         return None
     return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -151,8 +246,11 @@ def extract_best_offer(product, default_currency, now_dt):
         for av in sku_block.get("Availabilities") or []:
             actions = av.get("Actions") or []
             price_info = (av.get("OrderManagementData") or {}).get("Price") or {}
-            list_price = float(price_info.get("ListPrice") or 0)
-            msrp = float(price_info.get("MSRP") or 0)
+            try:
+                list_price = float(price_info.get("ListPrice") or 0)
+                msrp = float(price_info.get("MSRP") or 0)
+            except (TypeError, ValueError):
+                continue
             currency = price_info.get("CurrencyCode") or default_currency
             if "Purchase" in actions and list_price > 0:
                 if msrp < list_price:
@@ -176,8 +274,7 @@ def extract_best_offer(product, default_currency, now_dt):
 
 
 def extract_images(product):
-    loc_list = product.get("LocalizedProperties") or []
-    loc = loc_list[0] if loc_list else {}
+    loc = (product.get("LocalizedProperties") or [{}])[0]
     by_purpose = {}
     for img in loc.get("Images") or []:
         if not isinstance(img, dict):
@@ -193,18 +290,8 @@ def extract_images(product):
         if prev is None or area > prev[0]:
             by_purpose[purpose] = (area, uri)
 
-    card_img = ""
-    for p in CARD_IMAGE_PRIORITY:
-        if p in by_purpose:
-            card_img = by_purpose[p][1]
-            break
-
-    banner_img = ""
-    for p in BANNER_IMAGE_PRIORITY:
-        if p in by_purpose:
-            banner_img = by_purpose[p][1]
-            break
-
+    card_img = next((by_purpose[p][1] for p in CARD_IMAGE_PRIORITY if p in by_purpose), "")
+    banner_img = next((by_purpose[p][1] for p in BANNER_IMAGE_PRIORITY if p in by_purpose), "")
     return card_img, banner_img or card_img
 
 
@@ -222,6 +309,7 @@ def extract_platform_meta(product):
     if attrs & {"xpa", "xboxplayanywhere", "playanywhere"}:
         is_xpa = True
 
+    install_platforms = set()
     purchase_platforms = set()
     any_platforms = set()
     pkg_platforms = set()
@@ -248,17 +336,19 @@ def extract_platform_meta(product):
                     pkg_platforms.add(str(dep["PlatformName"]).strip().lower())
 
         for av in sku_block.get("Availabilities") or []:
-            actions = av.get("Actions") or []
+            actions = set(av.get("Actions") or [])
             allowed = ((av.get("Conditions") or {}).get("ClientConditions") or {}).get("AllowedPlatforms") or []
-            is_buy_or_install = "Purchase" in actions or "Install" in actions
+            is_install = bool(actions & {"Install", "Launch", "Fulfill"})
+            is_purchase = "Purchase" in actions
             for plat in allowed:
                 if isinstance(plat, dict) and plat.get("PlatformName"):
                     pname = str(plat["PlatformName"]).strip().lower()
                     any_platforms.add(pname)
-                    if is_buy_or_install:
+                    if is_install:
+                        install_platforms.add(pname)
+                    if is_purchase:
                         purchase_platforms.add(pname)
 
-    # Поколения консолей: XS, One, 360, OG
     consoles = set()
     gen_tokens = []
     for key in ("XboxConsoleGenCompatible", "XboxConsoleGenOptimized"):
@@ -294,39 +384,21 @@ def extract_platform_meta(product):
         consoles.add("OG")
 
     for alt in product.get("AlternateIds") or []:
-        if not isinstance(alt, dict):
-            continue
-        id_type = normalize_token(alt.get("IdType"))
-        if "xbox360" in id_type:
-            consoles.add("360")
-        if "xboxoriginal" in id_type or "originalxbox" in id_type:
-            consoles.add("OG")
-
-    # ПК / Консоль / ПК и Консоль
-    active_platforms = purchase_platforms or any_platforms
-    has_console = (
-        "windows.xbox" in active_platforms
-        or "windows.xbox" in pkg_platforms
-        or bool(consoles)
-        or is_xpa
-    )
-    has_pc = (
-        "windows.desktop" in active_platforms
-        or "windows.desktop" in pkg_platforms
-        or is_xpa
-    )
-    if not has_pc and not has_console:
-        if "windows.universal" in active_platforms or "windows.universal" in pkg_platforms:
-            has_pc = True
+        if isinstance(alt, dict):
+            id_type = normalize_token(alt.get("IdType"))
+            if "xbox360" in id_type:
+                consoles.add("360")
+            if "xboxoriginal" in id_type or "originalxbox" in id_type:
+                consoles.add("OG")
 
     return {
         "playAnywhere": is_xpa,
         "consoles": [c for c in CONSOLE_ORDER if c in consoles],
-        "hasPc": has_pc,
-        "hasConsole": has_console,
-        "_debug_gen": props.get("XboxConsoleGenCompatible"),
-        "_debug_opt": props.get("XboxConsoleGenOptimized"),
-        "_debug_attrs": sorted(list(attrs))[:8],
+        "pkgPlatforms": pkg_platforms,
+        "installPlatforms": install_platforms,
+        "purchasePlatforms": purchase_platforms,
+        "anyPlatforms": any_platforms,
+        "productKind": str(product.get("ProductKind") or ""),
     }
 
 
@@ -335,10 +407,39 @@ def merge_platform_meta(entry, pm):
         entry["playAnywhere"] = True
     merged_consoles = set(entry.get("consoles") or []) | set(pm.get("consoles") or [])
     entry["consoles"] = [c for c in CONSOLE_ORDER if c in merged_consoles]
-    if pm.get("hasPc") or entry.get("playAnywhere"):
-        entry["_hasPc"] = True
-    if pm.get("hasConsole") or entry.get("consoles") or entry.get("playAnywhere"):
-        entry["_hasConsole"] = True
+    entry["_pkgPlatforms"].update(pm.get("pkgPlatforms") or set())
+    entry["_installPlatforms"].update(pm.get("installPlatforms") or set())
+    entry["_purchasePlatforms"].update(pm.get("purchasePlatforms") or set())
+    entry["_anyPlatforms"].update(pm.get("anyPlatforms") or set())
+    if not entry.get("_productKind") and pm.get("productKind"):
+        entry["_productKind"] = pm["productKind"]
+
+
+def resolve_platforms_flag(entry):
+    if entry["playAnywhere"]:
+        return "both"
+    pkg = entry.get("_pkgPlatforms") or set()
+    inst = entry.get("_installPlatforms") or set()
+    purch = entry.get("_purchasePlatforms") or set()
+    any_p = entry.get("_anyPlatforms") or set()
+    consoles = entry.get("consoles") or []
+
+    # В приоритете реальные пакеты и действия Install/Launch (не Purchase в браузере!)
+    if pkg or inst:
+        has_pc = bool(pkg & {"windows.desktop", "windows.universal"}) or ("windows.desktop" in inst)
+        has_console = ("windows.xbox" in pkg) or ("windows.xbox" in inst) or bool(consoles)
+    else:
+        active = purch or any_p
+        has_console = ("windows.xbox" in active) or bool(consoles)
+        has_pc = ("windows.desktop" in active) and not consoles
+
+    if has_pc and has_console:
+        return "both"
+    if has_pc:
+        return "pc"
+    if has_console:
+        return "console"
+    return ""
 
 
 def fetch_english_metadata(big_ids):
@@ -359,10 +460,13 @@ def fetch_english_metadata(big_ids):
                 "banner": banner_img,
                 "playAnywhere": pm["playAnywhere"],
                 "consoles": pm["consoles"],
-                "_hasPc": pm["hasPc"],
-                "_hasConsole": pm["hasConsole"],
+                "_pkgPlatforms": set(pm["pkgPlatforms"]),
+                "_installPlatforms": set(pm["installPlatforms"]),
+                "_purchasePlatforms": set(pm["purchasePlatforms"]),
+                "_anyPlatforms": set(pm["anyPlatforms"]),
+                "_productKind": pm["productKind"],
             }
-            if len(samples) < 2:
+            if len(samples) < 3:
                 samples.append((pid, meta[pid]["name"], pm))
         time.sleep(REQUEST_DELAY)
 
@@ -385,8 +489,11 @@ def fetch_english_metadata(big_ids):
                 "banner": "",
                 "playAnywhere": False,
                 "consoles": [],
-                "_hasPc": False,
-                "_hasConsole": False,
+                "_pkgPlatforms": set(),
+                "_installPlatforms": set(),
+                "_purchasePlatforms": set(),
+                "_anyPlatforms": set(),
+                "_productKind": "",
             })
             prev["name"] = prev["name"] or str(loc.get("ProductTitle") or "").strip()
             prev["category"] = prev["category"] or str(props.get("Category") or "").strip()
@@ -398,10 +505,10 @@ def fetch_english_metadata(big_ids):
 
     for pid, name, pm in samples:
         print(
-            f"  [SAMPLE] {pid} | {name} | XPA={pm['playAnywhere']} | "
-            f"consoles={pm['consoles']} | gen={pm['_debug_gen']} | opt={pm['_debug_opt']} | attrs={pm['_debug_attrs']}"
+            f"  [SAMPLE] {pid} | {name} | kind={pm['productKind']} | XPA={pm['playAnywhere']} | "
+            f"consoles={pm['consoles']} | pkg={sorted(pm['pkgPlatforms'])} | "
+            f"inst={sorted(pm['installPlatforms'])} | purch={sorted(pm['purchasePlatforms'])}"
         )
-
     return meta
 
 
@@ -413,7 +520,6 @@ def update_history_file(games_out, now_dt):
     prev_hist = load_json_file(HISTORY_FILE, {})
     if not isinstance(prev_hist, dict):
         prev_hist = {}
-
     hist_games = prev_hist.get("games")
     if not isinstance(hist_games, dict):
         hist_games = {}
@@ -425,11 +531,7 @@ def update_history_file(games_out, now_dt):
         prices = ginfo.get("prices") or {}
         if not prices:
             continue
-        game_hist = hist_games.get(bid)
-        if not isinstance(game_hist, dict):
-            game_hist = {}
-            hist_games[bid] = game_hist
-
+        game_hist = hist_games.setdefault(bid, {})
         for region_code, offer in prices.items():
             try:
                 price = round(float(offer["price"]), 2)
@@ -439,19 +541,13 @@ def update_history_file(games_out, now_dt):
             if price <= 0:
                 continue
 
-            points = game_hist.get(region_code)
-            if not isinstance(points, list):
-                points = []
-                game_hist[region_code] = points
-
+            points = game_hist.setdefault(region_code, [])
             if not points:
                 points.append([today_str, price, msrp])
                 new_points += 1
             else:
                 last = points[-1]
-                last_price = float(last[1])
-                last_msrp = float(last[2])
-                if abs(last_price - price) > 0.001 or abs(last_msrp - msrp) > 0.001:
+                if abs(float(last[1]) - price) > 0.001 or abs(float(last[2]) - msrp) > 0.001:
                     if last[0] == today_str:
                         points[-1] = [today_str, price, msrp]
                     else:
@@ -490,7 +586,7 @@ def main():
         catalog = FALLBACK_GAMES
 
     big_ids = [str(g["bigId"]).strip().upper() for g in catalog if g.get("bigId")]
-    print(f"Игр в каталоге: {len(big_ids)}")
+    print(f"Позиций в каталоге: {len(big_ids)}")
 
     rates = fetch_fx_rates(prev_rates)
     print(f"Курсы валют ({rates['source']}): {rates['values']}")
@@ -498,33 +594,63 @@ def main():
     en_meta = fetch_english_metadata(big_ids)
 
     games_out = {}
+    parent_map = {}
     for g in catalog:
         bid = str(g["bigId"]).strip().upper()
         em = en_meta.get(bid, {})
-        games_out[bid] = {
-            "name": em.get("name") or g.get("name") or bid,
-            "image": em.get("image") or "",
-            "banner": em.get("banner") or em.get("image") or "",
+        name = em.get("name") or g.get("name") or bid
+        cls = classify_title(name)
+        g_type = str(g.get("type") or "").strip().lower()
+        if not g_type:
+            if em.get("_productKind") == "Durable":
+                g_type = "dlc"
+            elif cls["isBundle"]:
+                g_type = "bundle"
+            else:
+                g_type = "game"
+
+        parent_bid = str(g.get("parentBigId") or "").strip().upper()
+        if parent_bid:
+            parent_map[bid] = parent_bid
+
+        entry = {
+            "name": name,
+            "image": em.get("image") or g.get("image") or "",
+            "banner": em.get("banner") or g.get("banner") or em.get("image") or "",
             "gamePass": bool(g.get("gamePass")),
             "category": em.get("category") or g.get("category") or "",
+            "type": g_type,
+            "group": str(g.get("group") or cls["group"]),
+            "groupTitle": str(g.get("groupTitle") or cls["groupTitle"]),
+            "edition": str(g.get("edition") if g.get("edition") is not None else cls["edition"]),
             "playAnywhere": bool(em.get("playAnywhere")),
             "consoles": list(em.get("consoles") or []),
-            "_hasPc": bool(em.get("_hasPc")),
-            "_hasConsole": bool(em.get("_hasConsole")),
+            "_pkgPlatforms": set(em.get("_pkgPlatforms") or set()),
+            "_installPlatforms": set(em.get("_installPlatforms") or set()),
+            "_purchasePlatforms": set(em.get("_purchasePlatforms") or set()),
+            "_anyPlatforms": set(em.get("_anyPlatforms") or set()),
+            "_productKind": em.get("_productKind") or "",
             "prices": {},
         }
+        if parent_bid and g_type in ("dlc", "edition"):
+            entry["parentBigId"] = parent_bid
+        games_out[bid] = entry
 
     region_counts = {}
     end_date_counts = {}
 
     for region_code, market, lang, default_curr in REGIONS:
         if region_code == "UA":
-            # Для Украины запрашиваем цены только у игр Xbox Play Anywhere
-            target_ids = [bid for bid in big_ids if games_out[bid]["playAnywhere"]]
+            # Запрашиваем UA для Play Anywhere игр и DLC к ним
+            target_ids = [
+                bid for bid in big_ids
+                if games_out[bid]["playAnywhere"]
+                or (bid in parent_map and games_out.get(parent_map[bid], {}).get("playAnywhere"))
+            ]
             if not target_ids:
                 region_counts["UA"] = 0
                 end_date_counts["UA"] = 0
-                print("  UA: игр Xbox Play Anywhere пока 0 (запрос пропущен)")
+                print("  UA: позиций Xbox Play Anywhere пока 0 (запрос пропущен)")
                 continue
         else:
             target_ids = big_ids
@@ -563,36 +689,24 @@ def main():
         end_date_counts[region_code] = with_end
         print(f"  {region_code}: получено цен {found}/{len(target_ids)} (с датой окончания скидки: {with_end})")
 
-    # Сводим внутренние флаги в поле platforms: "both" | "pc" | "console" | ""
     plat_stats = {"both": 0, "pc": 0, "console": 0, "none": 0}
+    type_stats = {"game": 0, "edition": 0, "bundle": 0, "dlc": 0}
     console_stats = {c: 0 for c in CONSOLE_ORDER}
     xpa_count = 0
 
     for g in games_out.values():
-        has_pc = bool(g.pop("_hasPc", False))
-        has_console = bool(g.pop("_hasConsole", False))
+        g["platforms"] = resolve_platforms_flag(g)
+        for key in ("_pkgPlatforms", "_installPlatforms", "_purchasePlatforms", "_anyPlatforms", "_productKind"):
+            g.pop(key, None)
+
         if g["playAnywhere"]:
             xpa_count += 1
-            has_pc = True
-            has_console = True
-        if g["consoles"]:
-            has_console = True
-            for c in g["consoles"]:
-                if c in console_stats:
-                    console_stats[c] += 1
-
-        if has_pc and has_console:
-            g["platforms"] = "both"
-            plat_stats["both"] += 1
-        elif has_pc:
-            g["platforms"] = "pc"
-            plat_stats["pc"] += 1
-        elif has_console:
-            g["platforms"] = "console"
-            plat_stats["console"] += 1
-        else:
-            g["platforms"] = ""
-            plat_stats["none"] += 1
+        for c in g["consoles"]:
+            if c in console_stats:
+                console_stats[c] += 1
+        plat_stats[g["platforms"] or "none"] += 1
+        if g["type"] in type_stats:
+            type_stats[g["type"]] += 1
 
     output = {
         "updated_at": now_utc,
@@ -606,8 +720,12 @@ def main():
 
     size_kb = os.path.getsize(PRICES_FILE) / 1024
     with_img = sum(1 for g in games_out.values() if g["image"])
-    print(f"\nСовместимость: XPA={xpa_count} | консоли={console_stats} | платформы={plat_stats}")
-    print(f"Готово: {PRICES_FILE} ({size_kb:.1f} KB) | игр: {len(games_out)} | с обложками: {with_img} | цены: {region_counts} | даты скидок: {end_date_counts}")
+    print(f"\nТипы: {type_stats}")
+    print(f"Совместимость: XPA={xpa_count} | консоли={console_stats} | платформы={plat_stats}")
+    print(
+        f"Готово: {PRICES_FILE} ({size_kb:.1f} KB) | позиций: {len(games_out)} | "
+        f"с обложками: {with_img} | цены: {region_counts} | даты скидок: {end_date_counts}"
+    )
 
 
 if __name__ == "__main__":
