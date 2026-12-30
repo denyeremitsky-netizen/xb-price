@@ -15,9 +15,9 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
-      - name: Скачать код репозиторію
+      - name: Скачать код репозитория
         uses: actions/checkout@v4
 
       - name: Настроить Python
@@ -25,7 +25,7 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Пополнить games.json (до 200 базовых игр + издания и DLC)
+      - name: Пополнить games.json (до 600 базовых игр + издания и DLC)
         run: python -u discover_games.py
 
       - name: Обновить цены, обложки и history.json
