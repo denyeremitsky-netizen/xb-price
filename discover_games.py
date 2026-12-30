@@ -61,6 +61,9 @@ ROUGH_USD_MULT = {
 
 # Проверенные ID (всегда в каталоге, без фильтра по оценкам)
 PINNED_BIG_IDS = [
+    "9NP019G7NZXT",  # Grand Theft Auto VI
+    "9PN8DW2WTFF8",  # Grand Theft Auto VI Ultimate Edition
+    "9NXVC0482QS5",  # It Takes Two
     "9NKX70BBCDRN",  # Forza Horizon 5 Standard Edition
     "9P3J32CTXLRZ",  # ELDEN RING
     "BX3M8L83BBRW",  # Cyberpunk 2077
@@ -105,7 +108,6 @@ PINNED_BIG_IDS = [
 
 # Названия популярных хитов для автопоиска (если ещё не в PINNED_BIG_IDS)
 PINNED_TITLES = [
-    "Grand Theft Auto VI",
     "S.T.A.L.K.E.R. 2: Heart of Chornobyl",
     "Baldur's Gate 3",
     "Starfield",
@@ -119,7 +121,6 @@ PINNED_TITLES = [
     "Hollow Knight: Silksong",
     "Tom Clancy's Ghost Recon Breakpoint",
     "State of Decay 2",
-    "It Takes Two",
     "Split Fiction",
 ]
 
