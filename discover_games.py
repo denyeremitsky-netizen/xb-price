@@ -28,12 +28,12 @@ BATCH_SIZE = 20
 REQUEST_DELAY = 0.2
 
 # Пороги качества по UsageData (AllTime / 30Days / 7Days, приоритет у US)
-MIN_RATING_COUNT_BEST = 50
-MIN_AVG_RATING_BEST = 3.7
+MIN_RATING_COUNT_SALES = 50
+MIN_AVG_RATING_SALES = 3.3
 MIN_RATING_COUNT_GENERAL = 80
 MIN_AVG_RATING_GENERAL = 3.3
-MIN_RATING_COUNT_FALLBACK = 150
-MIN_AVG_RATING_FALLBACK = 3.5
+MIN_RATING_COUNT_SIGL = 150
+MIN_AVG_RATING_SIGL = 3.5
 
 # Минимальная ПОЛНАЯ цена (MSRP), чтобы отсеивать скины/мелочёвку, но не терять DLC на скидке
 MIN_DLC_PRICES = {
@@ -47,7 +47,19 @@ MIN_DLC_PRICES = {
     "JPY": 900.0,
 }
 
-# Проверенные ID из текущего games.json (всегда в каталоге, без фильтра по оценкам)
+# Грубые коэффициенты для единого ранжирования DLC при смешении PL/US офферов
+ROUGH_USD_MULT = {
+    "USD": 1.0,
+    "EUR": 1.08,
+    "GBP": 1.25,
+    "PLN": 0.24,
+    "TRY": 0.02,
+    "UAH": 0.022,
+    "KRW": 0.00075,
+    "JPY": 0.0062,
+}
+
+# Проверенные ID (всегда в каталоге, без фильтра по оценкам)
 PINNED_BIG_IDS = [
     "9NKX70BBCDRN",  # Forza Horizon 5 Standard Edition
     "9P3J32CTXLRZ",  # ELDEN RING
@@ -88,6 +100,7 @@ PINNED_BIG_IDS = [
     "9P4NJFH17MRT",  # Assassin's Creed Valhalla
     "9NR13RF1V2WV",  # The Outlast Trials
     "9NG07QJNK38J",  # Among Us
+    "9N8117TM8JL3",  # Diablo IV Standard Edition
 ]
 
 # Названия популярных хитов для автопоиска (если ещё не в PINNED_BIG_IDS)
@@ -96,7 +109,6 @@ PINNED_TITLES = [
     "S.T.A.L.K.E.R. 2: Heart of Chornobyl",
     "Baldur's Gate 3",
     "Starfield",
-    "Diablo IV",
     "DOOM: The Dark Ages",
     "Indiana Jones and the Great Circle",
     "Kingdom Come: Deliverance II",
@@ -111,25 +123,12 @@ PINNED_TITLES = [
     "Split Fiction",
 ]
 
-# Приоритетные списки популярности из Microsoft Store Reco API
-RECO_SOURCES = [
-    # (метка, tier, list_name, market, device_family, count)
-    ("TopPaid US Console", 1, "TopPaid", "US", "Windows.Xbox", 100),
-    ("TopPaid PL Console", 1, "TopPaid", "PL", "Windows.Xbox", 100),
-    ("MostPlayed US Console", 1, "MostPlayed", "US", "Windows.Xbox", 100),
-    ("MostPlayed PL Console", 1, "MostPlayed", "PL", "Windows.Xbox", 80),
-    ("TopPaid US PC", 1, "TopPaid", "US", "Windows.Desktop", 60),
-    ("BestRated US Console", 2, "BestRated", "US", "Windows.Xbox", 80),
-    ("BestRated PL Console", 2, "BestRated", "PL", "Windows.Xbox", 60),
-    ("New US Console", 3, "New", "US", "Windows.Xbox", 50),
-    ("ComingSoon US Console", 3, "ComingSoon", "US", "Windows.Xbox", 40),
-    ("Deal PL Console", 3, "Deal", "PL", "Windows.Xbox", 80),
-    ("Deal US Console", 3, "Deal", "US", "Windows.Xbox", 80),
-]
-
+# Рабочие HTML-витрины xbox.com: (метка, tier, url)
 HTML_SOURCES = [
-    ("xbox.com sales (PL)", "https://www.xbox.com/pl-pl/promotions/sales/sales-and-specials"),
-    ("xbox.com all-games (PL)", "https://www.xbox.com/pl-pl/games/all-games/console"),
+    ("xbox.com sales (PL)", 2, "https://www.xbox.com/pl-pl/promotions/sales/sales-and-specials"),
+    ("xbox.com sales (US)", 2, "https://www.xbox.com/en-us/promotions/sales/sales-and-specials"),
+    ("xbox.com all-games (PL)", 3, "https://www.xbox.com/pl-pl/games/all-games/console"),
+    ("xbox.com all-games (US)", 3, "https://www.xbox.com/en-us/games/all-games/console"),
 ]
 
 SIGL_SOURCES = [
@@ -167,9 +166,10 @@ SKIP_DLC_TITLE_RE = re.compile(
 )
 
 IMPORTANT_DLC_RE = re.compile(
-    r"\b(expansion|story|dlc|season pass|expansion pass|phantom liberty|"
-    r"shadow of the erdtree|chapter|episode|campaign|car pass|year \d+ pass|"
-    r"upgrade|liberty|blood and wine|hearts of stone|shattered space|vessel of hatred)\b",
+    r"\b(expansion|story|dlc|season pass|expansion pass|add-ons?\s+bundle|"
+    r"phantom liberty|shadow of the erdtree|chapter|episode|campaign|car pass|"
+    r"year \d+ pass|upgrade|blood and wine|hearts of stone|shattered space|"
+    r"vessel of hatred)\b",
     re.IGNORECASE,
 )
 
@@ -230,6 +230,7 @@ ALLOWED_REL_TYPES = {
     "bundledwith",
     "upgradesto",
     "includedwith",
+    "extends",
     "addon",
     "add-on",
     "downloadablecontent",
@@ -265,8 +266,7 @@ def edition_rank(edition_name):
 def clean_display_title(raw_title):
     s = re.sub(r"[®™©]", "", str(raw_title or ""))
     s = s.replace("–", "-").replace("—", "-")
-    s = re.sub(r"\s+", " ", s).strip()
-    return s
+    return re.sub(r"\s+", " ", s).strip()
 
 
 def slugify(text):
@@ -326,15 +326,14 @@ def classify_title(raw_title):
 
 def extract_dlc_subtitle(dlc_title, parent_group_title):
     d_clean = clean_display_title(dlc_title)
-    p_norm = normalize_compare(parent_group_title)
-    # Пробуем аккуратно убрать имя базовой игры из начала названия дополнения
-    if p_norm and normalize_compare(d_clean).startswith(p_norm):
-        parts = re.split(r"[:\-]\s*", d_clean, maxsplit=1)
-        if len(parts) == 2 and parts[1].strip():
-            return parts[1].strip()
-        pattern = re.escape(parent_group_title).replace(r"\ ", r"\s+")
-        trimmed = re.sub(rf"^{pattern}\s*[:\-]?\s*", "", d_clean, flags=re.I).strip()
+    p_clean = clean_display_title(parent_group_title)
+    if p_clean:
+        pattern = re.escape(p_clean).replace(r"\ ", r"\s+")
+        trimmed = re.sub(rf"^{pattern}\s*[:\-]\s*", "", d_clean, flags=re.I).strip()
         if trimmed and trimmed != d_clean:
+            return trimmed
+        trimmed = re.sub(rf"^{pattern}\s+", "", d_clean, flags=re.I).strip()
+        if trimmed and trimmed != d_clean and len(trimmed) < len(d_clean):
             return trimmed
     return d_clean
 
@@ -393,29 +392,6 @@ def extract_ids_from_sigl(data):
     )
 
 
-def fetch_reco_list(list_name, market, device_family, count):
-    url = (
-        f"https://reco-public.rec.mp.microsoft.com/channels/Reco/V8.0/Lists/Computed/{list_name}"
-        f"?Market={market}&Language=en-us&ItemTypes=Game&deviceFamily={device_family}"
-        f"&count={count}&skipitems=0"
-    )
-    _, text, err = fetch_raw(url, timeout=20, retries=1)
-    if err:
-        return [], err
-    try:
-        data = json.loads(text)
-    except ValueError as e:
-        return [], f"JSON error: {e}"
-
-    raw_ids = []
-    for item in data.get("Items") or []:
-        if isinstance(item, dict):
-            pid = item.get("Id") or item.get("id") or item.get("ProductId")
-            if pid:
-                raw_ids.append(pid)
-    return dedupe_ids(raw_ids), None
-
-
 def autosuggest_products(query, market="US", lang="en-US"):
     q = urllib.parse.quote(query)
     url = (
@@ -445,10 +421,13 @@ def resolve_pinned_titles(titles, already_ids):
     for query in titles:
         q_norm = normalize_compare(query)
         found = []
+        raw_preview = []
         for market in ("US", "PL"):
             items = autosuggest_products(query, market=market, lang="en-US")
             if not items:
                 continue
+            if not raw_preview:
+                raw_preview = items[:3]
             exact, edition_matches = [], []
             for pid, title in items:
                 if pid in seen or SKIP_BASE_TITLE_RE.search(title):
@@ -474,8 +453,11 @@ def resolve_pinned_titles(titles, already_ids):
             resolved.append(pid)
             seen.add(pid)
             print(f"  [PIN MATCH] {query} -> {pid} ({title})")
+        elif raw_preview:
+            preview = ", ".join(f"{pid} ({title})" for pid, title in raw_preview)
+            print(f"  [PIN MISS] {query} -> нет точного совпадения (варианты: {preview})")
         else:
-            print(f"  [PIN MISS] {query} (не найдено точного совпадения)")
+            print(f"  [PIN MISS] {query} -> пустой ответ Autosuggest")
         time.sleep(0.15)
     return resolved
 
@@ -658,27 +640,24 @@ def extract_related_candidates(product, rel_types_seen):
 
 
 def passes_popularity_gate(tier, rating, rating_count):
-    if tier in (0, 1):
-        # Закреплённые и хиты из TopPaid / MostPlayed
+    if tier == 0:
         return True
     if tier == 2:
-        # BestRated: отсекаем игры с парой случайных пятёрок
-        return rating_count >= MIN_RATING_COUNT_BEST and rating >= MIN_AVG_RATING_BEST
-    if tier == 3:
-        # New / ComingSoon / Deal
+        # Актуальные распродажи xbox.com: допускаем свежие релизы с 0 оценок или проверенные игры
         return rating_count == 0 or (
-            rating_count >= MIN_RATING_COUNT_GENERAL and rating >= MIN_AVG_RATING_GENERAL
+            rating_count >= MIN_RATING_COUNT_SALES and rating >= MIN_AVG_RATING_SALES
         )
-    if tier in (4, 5):
-        # HTML-источники и не-закреплённые игры из старого games.json
+    if tier in (3, 4):
+        # Витрина all-games и не-закреплённые игры из прошлого games.json
         return rating_count >= MIN_RATING_COUNT_GENERAL and rating >= MIN_AVG_RATING_GENERAL
-    # Резервный добор из SIGL (только проверенные хиты)
-    return rating_count >= MIN_RATING_COUNT_FALLBACK and rating >= MIN_AVG_RATING_FALLBACK
+    # Game Pass SIGL: строгий фильтр + последующее ранжирование по популярности A-Z
+    return rating_count >= MIN_RATING_COUNT_SIGL and rating >= MIN_AVG_RATING_SIGL
 
 
-def dlc_priority_score(title, msrp):
+def dlc_priority_score(title, msrp, currency):
+    usd_est = msrp * ROUGH_USD_MULT.get(currency, 1.0)
     bonus = 10000.0 if IMPORTANT_DLC_RE.search(title) else 0.0
-    return bonus + msrp
+    return bonus + usd_est
 
 
 def main():
@@ -695,7 +674,7 @@ def main():
         existing_games = []
     existing_ids = dedupe_ids(g.get("bigId") for g in existing_games if isinstance(g, dict))
 
-    # 1. Метки Game Pass из SIGL
+    # 1. Метки Game Pass и общий пул из SIGL
     gamepass_ids = set()
     sigl_ordered = []
     for name, url in SIGL_SOURCES:
@@ -716,9 +695,13 @@ def main():
     pinned_from_titles = resolve_pinned_titles(PINNED_TITLES, pinned_ids)
     pinned_ids = dedupe_ids(pinned_ids + pinned_from_titles)
     pinned_set = set(pinned_ids)
-    print(f"Закреплённых хитов всего: {len(pinned_ids)} (ID: {len(PINNED_BIG_IDS)}, автопоиск: {len(pinned_from_titles)})")
+    pinned_order = {pid: idx for idx, pid in enumerate(pinned_ids)}
+    print(
+        f"Закреплённых хитов всего: {len(pinned_ids)} "
+        f"(ID: {len(PINNED_BIG_IDS)}, автопоиск: {len(pinned_from_titles)})"
+    )
 
-    # 3. Кандидаты по приоритету (tier)
+    # 3. Сбор всех кандидатов с приоритетом источника (tier)
     candidate_tier = {}
 
     def register(ids, tier):
@@ -728,46 +711,35 @@ def main():
 
     register(pinned_ids, 0)
 
-    reco_total = 0
-    for label, tier, list_name, market, device, count in RECO_SOURCES:
-        ids, err = fetch_reco_list(list_name, market, device, count)
-        if err:
-            print(f"  [WARN] Reco {label}: {err}")
-            continue
-        print(f"  [RECO] {label}: {len(ids)} ID")
-        reco_total += len(ids)
-        register(ids, tier)
-
-    for label, url in HTML_SOURCES:
+    for label, tier, url in HTML_SOURCES:
         _, text, err = fetch_raw(url, timeout=20, retries=1)
         if err:
             print(f"  [WARN] {label}: {err}")
             continue
         ids = extract_ids_from_html(text)
         print(f"  [HTML] {label}: {len(ids)} ID")
-        register(ids, 4)
+        register(ids, tier)
 
-    register(existing_ids, 5)
-    # Резерв из Game Pass, только если Reco + HTML не добрали 200 популярных игр
-    if reco_total < 40:
-        register(sigl_ordered, 6)
+    register(existing_ids, 4)
+    register(sigl_ordered, 5)
 
     ordered_candidates = sorted(candidate_tier.keys(), key=lambda cid: candidate_tier[cid])
-    print(f"Уникальных кандидатов для проверки: {len(ordered_candidates)}")
+    print(f"Уникальных кандидатов для полной оценки: {len(ordered_candidates)}")
 
-    # 4. Отбор до MAX_BASE_GAMES уникальных базовых групп
-    selected_groups = {}      # group -> {"base_bid": bid, "editions": {ed_norm: bid}}
-    edition_pool = {}         # group -> [(bid, cls)]
-    entry_meta = {}           # bid -> metadata dict
+    # 4. Оцениваем ВСЕХ кандидатов (устраняет алфавитный срез A-B)
+    all_groups = {}          # group -> {"base_bid", "base_order", "base_key", "pinned", "best_tier", "rating", "rating_count"}
+    edition_pool = {}        # group -> [(bid, cls)]
+    entry_meta = {}          # bid -> metadata dict
+    pinned_drop_reasons = {} # bid -> reason
     rel_types_seen = set()
 
     for i in range(0, len(ordered_candidates), BATCH_SIZE):
-        if len(selected_groups) >= MAX_BASE_GAMES:
-            # Добираем только закреплённые, если вдруг они шли позже (не должны)
-            break
         chunk = ordered_candidates[i:i + BATCH_SIZE]
         pl_map, ok = fetch_products_cached(chunk, "PL", "pl-PL", cache)
         if not ok and not pl_map:
+            for cid in chunk:
+                if cid in pinned_set:
+                    pinned_drop_reasons[cid] = "ошибка запроса PL"
             continue
         us_map, _ = fetch_products_cached(chunk, "US", "en-US", cache)
 
@@ -776,14 +748,21 @@ def main():
             pl_prod = pl_map.get(cid)
             us_prod = us_map.get(cid)
             primary = pl_prod or us_prod
+            is_pinned = cid in pinned_set
             if not primary:
+                if is_pinned:
+                    pinned_drop_reasons[cid] = "не найден в PL/US"
                 continue
-            if str(primary.get("ProductKind") or "") != "Game":
+            kind = str(primary.get("ProductKind") or "")
+            if kind != "Game":
+                if is_pinned:
+                    pinned_drop_reasons[cid] = f"ProductKind={kind}"
                 continue
-            # Должна быть цена (в PL или хотя бы в US для предзаказов/недоступных в PL)
             if extract_best_offer(pl_prod or {}) is None and (
-                cid not in pinned_set or extract_best_offer(us_prod or {}) is None
+                not is_pinned or extract_best_offer(us_prod or {}) is None
             ):
+                if is_pinned:
+                    pinned_drop_reasons[cid] = "нет активного оффера Purchase (PL/US)"
                 continue
             valid_ids.append(cid)
 
@@ -792,66 +771,118 @@ def main():
 
         en_meta = build_english_meta(valid_ids, cache)
         for cid in valid_ids:
+            is_pinned = cid in pinned_set
             info = en_meta.get(cid)
             if not info or not info["name"]:
+                if is_pinned:
+                    pinned_drop_reasons[cid] = "пустое название"
                 continue
             if SKIP_BASE_TITLE_RE.search(info["name"]):
+                if is_pinned:
+                    pinned_drop_reasons[cid] = f"отфильтровано по названию ({info['name']})"
                 continue
 
             tier = candidate_tier[cid]
             us_rating, us_count = extract_usage_stats(us_map.get(cid))
             pl_rating, pl_count = extract_usage_stats(pl_map.get(cid))
             rating, count = (us_rating, us_count) if us_count >= pl_count else (pl_rating, pl_count)
-            # Для ComingSoon (tier 3) допускаем нулевые оценки
-            if tier == 3 and count == 0 and cid in pinned_set:
-                pass
-            elif not passes_popularity_gate(tier, rating, count):
+            if not is_pinned and not passes_popularity_gate(tier, rating, count):
                 continue
 
             cls = classify_title(info["name"])
             group = cls["group"]
-            ed_norm = cls["edition"].lower()
-            entry_meta[cid] = {**info, **cls, "pinned": cid in pinned_set, "ratingCount": count}
-
-            if group in selected_groups:
-                edition_pool.setdefault(group, []).append((cid, cls))
-                # Если в базовом слоте лежало Premium/Deluxe, а нашёлся Standard — делаем его главным
-                cur_base = selected_groups[group]["base_bid"]
-                cur_ed = entry_meta[cur_base]["edition"]
-                if not cls["isBundle"] and edition_rank(cls["edition"]) < edition_rank(cur_ed):
-                    selected_groups[group]["base_bid"] = cid
-                continue
-
-            if len(selected_groups) >= MAX_BASE_GAMES:
-                continue
-
-            selected_groups[group] = {"base_bid": cid}
+            entry_meta[cid] = {
+                **info,
+                **cls,
+                "pinned": is_pinned,
+                "rating": rating,
+                "ratingCount": count,
+            }
             edition_pool.setdefault(group, []).append((cid, cls))
 
-    print(f"Отобрано базовых групп: {len(selected_groups)}/{MAX_BASE_GAMES}")
+            order_idx = pinned_order.get(cid, 100000)
+            base_key = (bool(cls["isBundle"]), edition_rank(cls["edition"]), 0 if is_pinned else 1, cid)
+
+            if group not in all_groups:
+                all_groups[group] = {
+                    "base_bid": cid,
+                    "base_order": order_idx,
+                    "base_key": base_key,
+                    "pinned": is_pinned,
+                    "best_tier": tier,
+                    "rating": rating,
+                    "rating_count": count,
+                }
+            else:
+                g = all_groups[group]
+                if is_pinned:
+                    g["pinned"] = True
+                    if order_idx < g["base_order"]:
+                        g["base_order"] = order_idx
+                if tier < g["best_tier"]:
+                    g["best_tier"] = tier
+                if count > g["rating_count"] or (count == g["rating_count"] and rating > g["rating"]):
+                    g["rating_count"] = count
+                    g["rating"] = rating
+                if base_key < g["base_key"]:
+                    g["base_bid"] = cid
+                    g["base_key"] = base_key
+
+    for pid in pinned_ids:
+        if pid not in entry_meta:
+            print(f"  [PIN DROPPED] {pid} -> {pinned_drop_reasons.get(pid, 'не прошёл отбор')}")
+
+    # Глобальное ранжирование: сначала закреплённые, затем топ по качеству и количеству оценок
+    def group_sort_key(item):
+        group, g = item
+        if g["pinned"]:
+            return (0, g["base_order"], group)
+        source_bonus = 1000.0 if g["best_tier"] <= 2 else (300.0 if g["best_tier"] <= 3 else 0.0)
+        quality_factor = max(0.5, min(1.0, g["rating"] / 5.0)) if g["rating"] > 0 else 0.65
+        score = g["rating_count"] * quality_factor + source_bonus
+        return (1, -score, group)
+
+    ranked_groups = sorted(all_groups.items(), key=group_sort_key)
+    selected_groups = dict(ranked_groups[:MAX_BASE_GAMES])
+    pinned_selected_count = sum(1 for g in selected_groups.values() if g["pinned"])
+
+    print(
+        f"Отобрано базовых групп: {len(selected_groups)}/{MAX_BASE_GAMES} "
+        f"(всего подходящих: {len(all_groups)}, закреплённых групп: {pinned_selected_count})"
+    )
+
+    non_pinned_preview = [
+        (g["base_bid"], g["rating"], g["rating_count"], g["best_tier"])
+        for g in selected_groups.values()
+        if not g["pinned"]
+    ][:10]
+    if non_pinned_preview:
+        print("Топ-10 не-закреплённых групп по рейтингу/оценкам:")
+        for bid, rt, cnt, tier in non_pinned_preview:
+            print(f"  - {entry_meta[bid]['groupTitle']} | {rt:.1f}* ({cnt} оц.) | tier={tier}")
 
     # 5. Расширяем издания и собираем кандидаты DLC из RelatedProducts / BundledSkus
-    base_bids = [g["base_bid"] for g in selected_groups.values()]
     related_map = {}  # rid -> (parent_bid, group, groupTitle, rel_type)
 
-    # Сначала проверяем уже существующие в games.json и в selected_groups
-    for g_dict in selected_groups.values():
+    for group, g_dict in selected_groups.items():
         parent_bid = g_dict["base_bid"]
         p_info = entry_meta[parent_bid]
-        for source_prod in (
-            cache.get(("US", "en-US"), {}).get(parent_bid),
-            cache.get(("PL", "pl-PL"), {}).get(parent_bid),
-        ):
-            if not source_prod:
-                continue
-            for rid, rtype in extract_related_candidates(source_prod, rel_types_seen):
-                if rid not in entry_meta and rid not in related_map:
-                    related_map[rid] = (parent_bid, p_info["group"], p_info["groupTitle"], rtype)
+        source_bids = dedupe_ids([parent_bid] + [bid for bid, _ in edition_pool.get(group, [])])
+        for sbid in source_bids:
+            for source_prod in (
+                cache.get(("US", "en-US"), {}).get(sbid),
+                cache.get(("PL", "pl-PL"), {}).get(sbid),
+            ):
+                if not source_prod:
+                    continue
+                for rid, rtype in extract_related_candidates(source_prod, rel_types_seen):
+                    if rid not in entry_meta and rid not in related_map:
+                        related_map[rid] = (parent_bid, group, p_info["groupTitle"], rtype)
 
-    # Для закреплённых игр дополнительно ищем недостающие издания через Autosuggest
+    # Для всех закреплённых групп дополнительно ищем недостающие издания через Autosuggest
     if AUTO_SEARCH_PINNED_EDITIONS:
-        pinned_bases = [b for b in base_bids if entry_meta[b].get("pinned")]
-        print(f"Поиск изданий через Autosuggest для {len(pinned_bases)} закреплённых игр...")
+        pinned_bases = [g["base_bid"] for g in selected_groups.values() if g["pinned"]]
+        print(f"Поиск изданий через Autosuggest для {len(pinned_bases)} закреплённых групп...")
         for parent_bid in pinned_bases:
             p_info = entry_meta[parent_bid]
             q_norm = normalize_compare(p_info["groupTitle"])
@@ -894,7 +925,6 @@ def main():
                 if not offer:
                     continue
                 cls = classify_title(info["name"])
-                # Принимаем как издание только при совпадении группы (не тянем чужие игры)
                 if cls["isBundle"] or cls["group"] != p_group:
                     continue
                 entry_meta[rid] = {**info, **cls, "pinned": False}
@@ -920,11 +950,10 @@ def main():
                     "group": p_group,
                     "groupTitle": p_group_title,
                     "edition": subtitle if subtitle != clean_display_title(info["name"]) else "",
-                    "parentBigId": parent_bid,
                     "isBundle": False,
                     "pinned": False,
                 }
-                score = dlc_priority_score(info["name"], offer["msrp"])
+                score = dlc_priority_score(info["name"], offer["msrp"], offer["currency"])
                 dlc_candidates.setdefault(p_group, []).append((score, rid, dlc_info))
 
     # 6. Финальная сборка списка games.json
@@ -951,16 +980,16 @@ def main():
             "groupTitle": base_info["groupTitle"],
             "edition": base_info["edition"],
             "parentBigId": "",
-            "pinned": bool(base_info.get("pinned")),
+            "pinned": bool(g_dict["pinned"]),
         })
         seen_final.add(base_bid)
 
-        # Отбираем уникальные издания в пределах MAX_EDITIONS_PER_GROUP
+        # Сначала сохраняем закреплённые издания, затем остальные по возрастанию edition_rank
         extras = []
         used_editions = {base_info["edition"].lower()}
         for bid, cls in sorted(
             edition_pool.get(group, []),
-            key=lambda x: (edition_rank(x[1]["edition"]), x[0]),
+            key=lambda x: (0 if entry_meta.get(x[0], {}).get("pinned") else 1, edition_rank(x[1]["edition"]), x[0]),
         ):
             if bid in seen_final or bid not in entry_meta:
                 continue
@@ -1013,6 +1042,7 @@ def main():
     for _, bid, d_info in all_dlc_picked[:MAX_TOTAL_DLC]:
         if bid in seen_final:
             continue
+        final_parent = selected_groups[d_info["group"]]["base_bid"]
         final_games.append({
             "bigId": bid,
             "name": d_info["name"],
@@ -1024,7 +1054,7 @@ def main():
             "group": d_info["group"],
             "groupTitle": d_info["groupTitle"],
             "edition": d_info["edition"],
-            "parentBigId": d_info["parentBigId"],
+            "parentBigId": final_parent,
             "pinned": False,
         })
         seen_final.add(bid)
@@ -1043,8 +1073,8 @@ def main():
     gp_count = sum(1 for g in final_games if g["gamePass"])
     print(
         f"\nСохранено в {GAMES_FILE}: всего {len(final_games)} "
-        f"(базовых групп: {len(selected_groups)}, бандлов: {bundle_count}, "
-        f"доп. изданий: {edition_count}, DLC: {dlc_count}, Game Pass: {gp_count})"
+        f"(базовых групп: {len(selected_groups)}, закреплённых: {pinned_selected_count}, "
+        f"бандлов: {bundle_count}, доп. изданий: {edition_count}, DLC: {dlc_count}, Game Pass: {gp_count})"
     )
 
 
