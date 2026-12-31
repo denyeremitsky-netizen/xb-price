@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-31T06:51:48Z",
+  "updated_at": "2026-12-31T18:35:31Z",
   "max_games": 1500,
-  "base_count": 514,
-  "count": 836,
+  "base_count": 516,
+  "count": 839,
   "games": [
     {
       "bigId": "9NP019G7NZXT",
@@ -5756,6 +5756,20 @@
       "pinned": false
     },
     {
+      "bigId": "9PJRSMJ5PSD1",
+      "name": "LEGO® Star Wars™:The Skywalker Saga Deluxe Edition",
+      "category": "Action & adventure",
+      "image": "https://store-images.s-microsoft.com/image/apps.44507.14276796497039318.d693449b-3af3-430b-9a1d-70b1d96fbcbc.5b1138de-e1d5-4146-99ff-68aead44c7ad",
+      "banner": "https://store-images.s-microsoft.com/image/apps.50727.14276796497039318.d693449b-3af3-430b-9a1d-70b1d96fbcbc.f582acfa-629a-44fd-9ca0-5b8d79968ca8",
+      "gamePass": false,
+      "type": "game",
+      "group": "lego-star-wars-the-skywalker-saga",
+      "groupTitle": "LEGO Star Wars:The Skywalker Saga",
+      "edition": "Deluxe",
+      "parentBigId": "",
+      "pinned": false
+    },
+    {
       "bigId": "C521HDXRTS7F",
       "name": "Wasteland 2: Director's Cut",
       "category": "Action & adventure",
@@ -6332,6 +6346,20 @@
       "type": "game",
       "group": "doom-doom-ii",
       "groupTitle": "DOOM + DOOM II",
+      "edition": "Standard",
+      "parentBigId": "",
+      "pinned": false
+    },
+    {
+      "bigId": "9NN82NH949D5",
+      "name": "HITMAN World of Assassination Part One",
+      "category": "Action & adventure",
+      "image": "https://store-images.s-microsoft.com/image/apps.44368.14019164979756853.69766f42-12d3-454c-8721-1313c9da7890.22573c3a-6d52-4208-8866-67e72c570144",
+      "banner": "https://store-images.s-microsoft.com/image/apps.8670.14019164979756853.69766f42-12d3-454c-8721-1313c9da7890.12f8adde-6a9a-4dc9-a57d-2d48ef13922a",
+      "gamePass": false,
+      "type": "game",
+      "group": "hitman-world-of-assassination-part-one",
+      "groupTitle": "HITMAN World of Assassination Part One",
       "edition": "Standard",
       "parentBigId": "",
       "pinned": false
@@ -7494,21 +7522,6 @@
       "edition": "Standard",
       "parentBigId": "",
       "pinned": false
-    },
-    {
-      "bigId": "9NRBW3FJSJWT",
-      "name": "TANUKI: Pon's Summer",
-      "category": "Action & adventure",
-      "image": "https://store-images.s-microsoft.com/image/apps.55068.14390224744653316.b8cfc87d-5763-4e3b-9506-f6dc3b4f7735.9e7b7cab-1918-46f7-a5a7-258279566820",
-      "banner": "https://store-images.s-microsoft.com/image/apps.27416.14390224744653316.b8cfc87d-5763-4e3b-9506-f6dc3b4f7735.8b41019f-a717-4f11-8b79-ae5de920d42d",
-      "gamePass": true,
-      "type": "game",
-      "group": "tanuki-pon-s-summer",
-      "groupTitle": "TANUKI: Pon's Summer",
-      "edition": "Standard",
-      "parentBigId": "",
-      "pinned": false,
-      "preorder": true
     },
     {
       "bigId": "BNBLC4ZGFNKB",
@@ -8857,20 +8870,6 @@
       "pinned": false
     },
     {
-      "bigId": "BR74RLMH966K",
-      "name": "Costume Quest",
-      "category": "Action & adventure",
-      "image": "https://store-images.s-microsoft.com/image/apps.52332.69532389726997442.230b98e2-1f17-47ab-9d5a-06afb771f0de.83800212-b8d8-4d22-a17f-dde97d3977b9",
-      "banner": "https://store-images.s-microsoft.com/image/apps.47121.69532389726997442.230b98e2-1f17-47ab-9d5a-06afb771f0de.a4b185ec-6d05-4391-9919-046299c7651b",
-      "gamePass": true,
-      "type": "game",
-      "group": "costume-quest",
-      "groupTitle": "Costume Quest",
-      "edition": "Standard",
-      "parentBigId": "",
-      "pinned": false
-    },
-    {
       "bigId": "9MZZWGTF7V65",
       "name": "Warhammer Survivors",
       "category": "Action & adventure",
@@ -8884,6 +8883,20 @@
       "parentBigId": "",
       "pinned": false,
       "preorder": true
+    },
+    {
+      "bigId": "BR74RLMH966K",
+      "name": "Costume Quest",
+      "category": "Action & adventure",
+      "image": "https://store-images.s-microsoft.com/image/apps.52332.69532389726997442.230b98e2-1f17-47ab-9d5a-06afb771f0de.83800212-b8d8-4d22-a17f-dde97d3977b9",
+      "banner": "https://store-images.s-microsoft.com/image/apps.47121.69532389726997442.230b98e2-1f17-47ab-9d5a-06afb771f0de.a4b185ec-6d05-4391-9919-046299c7651b",
+      "gamePass": true,
+      "type": "game",
+      "group": "costume-quest",
+      "groupTitle": "Costume Quest",
+      "edition": "Standard",
+      "parentBigId": "",
+      "pinned": false
     },
     {
       "bigId": "C0SWGV4560W1",
@@ -8900,20 +8913,6 @@
       "pinned": false
     },
     {
-      "bigId": "BNN7BPDZ6GQB",
-      "name": "Crysis",
-      "category": "Shooter",
-      "image": "https://store-images.s-microsoft.com/image/apps.19066.68016281092455761.8c631f2d-2803-4c39-b29c-715c90617345.e7a300d0-d00f-43ea-a73d-a493cca4ff24",
-      "banner": "https://store-images.s-microsoft.com/image/apps.45843.68016281092455761.8c631f2d-2803-4c39-b29c-715c90617345.84ec06a6-8d62-45b4-b9bf-9f2881a05165",
-      "gamePass": true,
-      "type": "game",
-      "group": "crysis",
-      "groupTitle": "Crysis",
-      "edition": "Standard",
-      "parentBigId": "",
-      "pinned": false
-    },
-    {
       "bigId": "9NJC29JG70LM",
       "name": "Monster Train 2",
       "category": "Card & board",
@@ -8923,6 +8922,20 @@
       "type": "game",
       "group": "monster-train-2",
       "groupTitle": "Monster Train 2",
+      "edition": "Standard",
+      "parentBigId": "",
+      "pinned": false
+    },
+    {
+      "bigId": "BNN7BPDZ6GQB",
+      "name": "Crysis",
+      "category": "Shooter",
+      "image": "https://store-images.s-microsoft.com/image/apps.19066.68016281092455761.8c631f2d-2803-4c39-b29c-715c90617345.e7a300d0-d00f-43ea-a73d-a493cca4ff24",
+      "banner": "https://store-images.s-microsoft.com/image/apps.45843.68016281092455761.8c631f2d-2803-4c39-b29c-715c90617345.84ec06a6-8d62-45b4-b9bf-9f2881a05165",
+      "gamePass": true,
+      "type": "game",
+      "group": "crysis",
+      "groupTitle": "Crysis",
       "edition": "Standard",
       "parentBigId": "",
       "pinned": false
@@ -9464,6 +9477,20 @@
       "preorder": true
     },
     {
+      "bigId": "9NMBDPRKK1XF",
+      "name": "Hela: of Mice & Magic",
+      "category": "Action & adventure",
+      "image": "https://store-images.s-microsoft.com/image/apps.37680.13695455777746470.b5065f12-4f24-419f-8748-b2862b4eb30c.3be8773f-10df-4d40-a088-e321a9b99f87",
+      "banner": "https://store-images.s-microsoft.com/image/apps.15909.13695455777746470.b5065f12-4f24-419f-8748-b2862b4eb30c.b120e59b-3102-4c9c-af22-55fb71830f1c",
+      "gamePass": true,
+      "type": "game",
+      "group": "hela-of-mice-magic",
+      "groupTitle": "Hela: of Mice & Magic",
+      "edition": "Standard",
+      "parentBigId": "",
+      "pinned": false
+    },
+    {
       "bigId": "BR9MPWXFBCRC",
       "name": "Zuma's Revenge!",
       "category": "Action & adventure",
@@ -9487,20 +9514,6 @@
       "type": "game",
       "group": "stacking",
       "groupTitle": "Stacking",
-      "edition": "Standard",
-      "parentBigId": "",
-      "pinned": false
-    },
-    {
-      "bigId": "9NMBDPRKK1XF",
-      "name": "Hela: of Mice & Magic",
-      "category": "Action & adventure",
-      "image": "https://store-images.s-microsoft.com/image/apps.37680.13695455777746470.b5065f12-4f24-419f-8748-b2862b4eb30c.3be8773f-10df-4d40-a088-e321a9b99f87",
-      "banner": "https://store-images.s-microsoft.com/image/apps.15909.13695455777746470.b5065f12-4f24-419f-8748-b2862b4eb30c.b120e59b-3102-4c9c-af22-55fb71830f1c",
-      "gamePass": true,
-      "type": "game",
-      "group": "hela-of-mice-magic",
-      "groupTitle": "Hela: of Mice & Magic",
       "edition": "Standard",
       "parentBigId": "",
       "pinned": false
@@ -9603,6 +9616,21 @@
       "edition": "Standard",
       "parentBigId": "",
       "pinned": false
+    },
+    {
+      "bigId": "9NRBW3FJSJWT",
+      "name": "TANUKI: Pon's Summer",
+      "category": "Action & adventure",
+      "image": "https://store-images.s-microsoft.com/image/apps.55068.14390224744653316.b8cfc87d-5763-4e3b-9506-f6dc3b4f7735.9e7b7cab-1918-46f7-a5a7-258279566820",
+      "banner": "https://store-images.s-microsoft.com/image/apps.27416.14390224744653316.b8cfc87d-5763-4e3b-9506-f6dc3b4f7735.8b41019f-a717-4f11-8b79-ae5de920d42d",
+      "gamePass": true,
+      "type": "game",
+      "group": "tanuki-pon-s-summer",
+      "groupTitle": "TANUKI: Pon's Summer",
+      "edition": "Standard",
+      "parentBigId": "",
+      "pinned": false,
+      "preorder": true
     },
     {
       "bigId": "9P66MC9GR6F0",
@@ -10527,6 +10555,20 @@
       "groupTitle": "Like a Dragon: Infinite Wealth",
       "edition": "Sujimon & Resort Bundle",
       "parentBigId": "9P00SVGWDJCP",
+      "pinned": false
+    },
+    {
+      "bigId": "9NNSD6LB97WJ",
+      "name": "LEGO® Star Wars™: The Skywalker Saga Character Collection 1",
+      "category": "Action & adventure",
+      "image": "https://store-images.s-microsoft.com/image/apps.6552.13732570191039369.d1122651-547d-410d-84b1-9a071a6f2c1f.90781f7b-0398-499a-9ed3-ff4e2314608d",
+      "banner": "https://store-images.s-microsoft.com/image/apps.35476.13732570191039369.d1122651-547d-410d-84b1-9a071a6f2c1f.9c199419-b67e-4349-aa44-afc1b01020a3",
+      "gamePass": false,
+      "type": "dlc",
+      "group": "lego-star-wars-the-skywalker-saga",
+      "groupTitle": "LEGO Star Wars:The Skywalker Saga",
+      "edition": "",
+      "parentBigId": "9PJRSMJ5PSD1",
       "pinned": false
     },
     {
