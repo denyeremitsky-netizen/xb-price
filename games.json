@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T21:18:10Z",
+  "updated_at": "2026-12-31T06:51:48Z",
   "max_games": 1500,
   "base_count": 514,
   "count": 836,
@@ -8278,6 +8278,20 @@
       "pinned": false
     },
     {
+      "bigId": "9NJ383M4K6ZL",
+      "name": "Schedule I (Game Preview)",
+      "category": "Action & adventure",
+      "image": "https://store-images.s-microsoft.com/image/apps.64823.13684501202546767.ce050213-3a58-445d-abb8-2fc2d6a80480.acb89106-dfb4-485e-844b-bf5c8ad4692f",
+      "banner": "https://store-images.s-microsoft.com/image/apps.739.13684501202546767.ce050213-3a58-445d-abb8-2fc2d6a80480.62bb8813-d6fc-4e09-8f96-0363aa3006d8",
+      "gamePass": true,
+      "type": "game",
+      "group": "schedule-i",
+      "groupTitle": "Schedule I",
+      "edition": "Standard",
+      "parentBigId": "",
+      "pinned": false
+    },
+    {
       "bigId": "BWHFZNSL0PB5",
       "name": "Spyro™ Reignited Trilogy",
       "category": "Action & adventure",
@@ -8320,20 +8334,6 @@
       "parentBigId": "",
       "pinned": false,
       "preorder": true
-    },
-    {
-      "bigId": "9NJ383M4K6ZL",
-      "name": "Schedule I (Game Preview)",
-      "category": "Action & adventure",
-      "image": "https://store-images.s-microsoft.com/image/apps.64823.13684501202546767.ce050213-3a58-445d-abb8-2fc2d6a80480.acb89106-dfb4-485e-844b-bf5c8ad4692f",
-      "banner": "https://store-images.s-microsoft.com/image/apps.739.13684501202546767.ce050213-3a58-445d-abb8-2fc2d6a80480.62bb8813-d6fc-4e09-8f96-0363aa3006d8",
-      "gamePass": true,
-      "type": "game",
-      "group": "schedule-i",
-      "groupTitle": "Schedule I",
-      "edition": "Standard",
-      "parentBigId": "",
-      "pinned": false
     },
     {
       "bigId": "BVFB8CBS75R6",
@@ -9013,6 +9013,20 @@
       "pinned": false
     },
     {
+      "bigId": "9N9K5QP9G3GL",
+      "name": "VOID/BREAKER",
+      "category": "Shooter",
+      "image": "https://store-images.s-microsoft.com/image/apps.8077.13536036111571877.6e9314d2-c36f-4ec9-ad65-425453b390bd.43f1c606-e026-4cd5-8eab-759d0b1b550e",
+      "banner": "https://store-images.s-microsoft.com/image/apps.35788.13536036111571877.6e9314d2-c36f-4ec9-ad65-425453b390bd.1881d5b2-6403-44a1-b8c0-a69741bf665a",
+      "gamePass": true,
+      "type": "game",
+      "group": "void-breaker",
+      "groupTitle": "VOID/BREAKER",
+      "edition": "Standard",
+      "parentBigId": "",
+      "pinned": false
+    },
+    {
       "bigId": "BSXDD75Q561F",
       "name": "Wolfenstein 3D",
       "category": "Action & adventure",
@@ -9055,20 +9069,6 @@
       "pinned": false
     },
     {
-      "bigId": "9N9K5QP9G3GL",
-      "name": "VOID/BREAKER",
-      "category": "Shooter",
-      "image": "https://store-images.s-microsoft.com/image/apps.8077.13536036111571877.6e9314d2-c36f-4ec9-ad65-425453b390bd.43f1c606-e026-4cd5-8eab-759d0b1b550e",
-      "banner": "https://store-images.s-microsoft.com/image/apps.35788.13536036111571877.6e9314d2-c36f-4ec9-ad65-425453b390bd.1881d5b2-6403-44a1-b8c0-a69741bf665a",
-      "gamePass": true,
-      "type": "game",
-      "group": "void-breaker",
-      "groupTitle": "VOID/BREAKER",
-      "edition": "Standard",
-      "parentBigId": "",
-      "pinned": false
-    },
-    {
       "bigId": "BP6V6QZBMFP0",
       "name": "Trials® Rising",
       "category": "Racing & flying",
@@ -9082,6 +9082,20 @@
       "parentBigId": "",
       "pinned": false,
       "preorder": true
+    },
+    {
+      "bigId": "9NJ67TQQ51Z0",
+      "name": "Super Meat Boy 3D",
+      "category": "Platformer",
+      "image": "https://store-images.s-microsoft.com/image/apps.45499.13682468967165125.f6cc8af7-98b7-44e0-b9cb-cf7be3ecd662.04945db8-f776-4bce-aaa1-1d4b163639dd",
+      "banner": "https://store-images.s-microsoft.com/image/apps.57314.13682468967165125.e38b8bbe-9724-4ea5-8f48-5172e5e42591.7f91f6aa-1dcc-47d6-ab99-1c7e71744b56",
+      "gamePass": true,
+      "type": "game",
+      "group": "super-meat-boy-3d",
+      "groupTitle": "Super Meat Boy 3D",
+      "edition": "Standard",
+      "parentBigId": "",
+      "pinned": false
     },
     {
       "bigId": "9N7P8GVMF6SS",
@@ -9110,20 +9124,6 @@
       "groupTitle": "The Talos Principle 2",
       "edition": "Deluxe",
       "parentBigId": "9N7P8GVMF6SS",
-      "pinned": false
-    },
-    {
-      "bigId": "9NJ67TQQ51Z0",
-      "name": "Super Meat Boy 3D",
-      "category": "Platformer",
-      "image": "https://store-images.s-microsoft.com/image/apps.45499.13682468967165125.f6cc8af7-98b7-44e0-b9cb-cf7be3ecd662.04945db8-f776-4bce-aaa1-1d4b163639dd",
-      "banner": "https://store-images.s-microsoft.com/image/apps.57314.13682468967165125.e38b8bbe-9724-4ea5-8f48-5172e5e42591.7f91f6aa-1dcc-47d6-ab99-1c7e71744b56",
-      "gamePass": true,
-      "type": "game",
-      "group": "super-meat-boy-3d",
-      "groupTitle": "Super Meat Boy 3D",
-      "edition": "Standard",
-      "parentBigId": "",
       "pinned": false
     },
     {
