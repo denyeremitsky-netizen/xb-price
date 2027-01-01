@@ -23,7 +23,6 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
     const url = new URL(event.request.url);
     if (url.hostname === 'supabase.co' || url.hostname.endsWith('.supabase.co')) {
-        event.respondWith(fetch(new Request(event.request, { cache: 'no-store' })));
         return;
     }
 

@@ -556,6 +556,7 @@
                 <input id="profileNameInput" type="text" maxlength="80" autocomplete="name" class="mt-1 w-full px-3 py-2.5 rounded-xl bg-elevated border border-border text-sm text-white focus:outline-none focus:border-xbox-light">
             </label>
             <p id="profileMessage" class="hidden text-xs leading-relaxed" role="status" aria-live="polite"></p>
+            <p id="profileSyncErrorDetails" class="hidden text-xs leading-relaxed text-red-300 break-words" role="status" aria-live="polite"></p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <button id="saveProfileBtn" type="button" class="px-3 py-2.5 rounded-xl bg-xbox hover:bg-xbox-light text-sm font-semibold text-white transition cursor-pointer"></button>
                 <button id="syncProfileBtn" type="button" class="px-3 py-2.5 rounded-xl bg-elevated hover:bg-border border border-border text-sm font-semibold text-white transition cursor-pointer"></button>
@@ -1038,6 +1039,8 @@
             const savedRegion = localStorage.getItem(KEYS.region);
             const savedDisplayCurrency = localStorage.getItem(KEYS.displayCurrency);
             const savedLang = localStorage.getItem(KEYS.lang);
+            const savedWishlist = safeJSON(localStorage.getItem(KEYS.wishlist), []);
+            const savedAlerts = safeJSON(localStorage.getItem(KEYS.alerts), {});
             const VISIBLE_STEP = 60;
             const savedBestMode = localStorage.getItem(KEYS.bestMode) === '1';
 
@@ -1060,8 +1063,8 @@
                 bestMode: savedBestMode,
                 sort: 'discount',
                 visibleCount: VISIBLE_STEP,
-                wishlist: safeJSON(localStorage.getItem(KEYS.wishlist), []),
-                alerts: safeJSON(localStorage.getItem(KEYS.alerts), {}),
+                wishlist: Array.isArray(savedWishlist) ? savedWishlist : [],
+                alerts: savedAlerts && typeof savedAlerts === 'object' && !Array.isArray(savedAlerts) ? savedAlerts : {},
                 selectedGameId: null,
                 liveLoaded: false,
                 liveLoadFailed: false,
@@ -1079,6 +1082,7 @@
             let profileDisplayName = '';
             let cloudSyncTimer = null;
             let cloudSyncState = 'synced';
+            let cloudSyncErrorDetails = '';
             let authMode = 'signin';
 
             function t(key) {
@@ -1105,6 +1109,24 @@
                 el.classList.toggle('hidden', !message);
                 el.classList.toggle('text-red-300', isError);
                 el.classList.toggle('text-xbox-light', !isError);
+            }
+
+            function setProfileSyncErrorDetails(message) {
+                const el = document.getElementById('profileSyncErrorDetails');
+                el.textContent = message;
+                el.classList.toggle('hidden', !message);
+            }
+
+            function reportProfileSyncError(error) {
+                const message = error && typeof error.message === 'string' ? error.message : '';
+                const code = error && typeof error.code === 'string' ? error.code : '';
+                cloudSyncErrorDetails = [message, code && code !== message ? `(${code})` : '']
+                    .filter(Boolean)
+                    .join(' ') || String(error || 'Unknown error');
+                console.error('Supabase user_profiles sync failed:', cloudSyncErrorDetails, error);
+                setCloudSyncState('error');
+                setProfileMessage(t('profileSyncError'), true);
+                setProfileSyncErrorDetails(cloudSyncErrorDetails);
             }
 
             function renderAccountUI() {
@@ -1142,6 +1164,7 @@
             }
 
             function getProfilePayload(userId = authenticatedUser && authenticatedUser.id) {
+                state.wishlist = Array.isArray(state.wishlist) ? state.wishlist : [];
                 return {
                     id: userId,
                     display_name: profileDisplayName || null,
@@ -1149,12 +1172,14 @@
                     preferred_currency: state.displayCurrency,
                     preferred_lang: state.lang,
                     favorites: state.wishlist,
-                    alerts: state.alerts,
+                    alerts: normalizeProfileAlerts(state.alerts),
                     updated_at: new Date().toISOString()
                 };
             }
 
             function persistProfileLocally() {
+                state.wishlist = Array.isArray(state.wishlist) ? state.wishlist : [];
+                state.alerts = normalizeProfileAlerts(state.alerts);
                 localStorage.setItem(KEYS.wishlist, JSON.stringify(state.wishlist));
                 localStorage.setItem(KEYS.alerts, JSON.stringify(state.alerts));
                 localStorage.setItem(KEYS.region, state.region);
@@ -1162,20 +1187,25 @@
                 localStorage.setItem(KEYS.lang, state.lang);
             }
 
-            function mergeProfileAlerts(cloudAlerts, localAlerts) {
-                const merged = { ...cloudAlerts, ...localAlerts };
-                for (const [gameId, alert] of Object.entries(merged)) {
+            function normalizeProfileAlerts(alerts) {
+                if (!alerts || typeof alerts !== 'object' || Array.isArray(alerts)) return {};
+                const normalized = {};
+                for (const [gameId, alert] of Object.entries(alerts)) {
                     const amount = typeof alert === 'number'
                         ? alert
-                        : alert && typeof alert === 'object' && alert.amount !== null && alert.amount !== undefined
+                        : alert && typeof alert === 'object' && !Array.isArray(alert)
                             ? Number(alert.amount)
                             : NaN;
                     const currency = alert && typeof alert === 'object' && typeof alert.currency === 'string'
                         ? alert.currency
-                        : state.displayCurrency;
-                    if (Number.isFinite(amount) && currency) merged[gameId] = { amount, currency };
+                        : typeof alert === 'number' ? state.displayCurrency : '';
+                    if (Number.isFinite(amount) && currency) normalized[gameId] = { amount, currency };
                 }
-                return merged;
+                return normalized;
+            }
+
+            function mergeProfileAlerts(cloudAlerts, localAlerts) {
+                return normalizeProfileAlerts({ ...cloudAlerts, ...localAlerts });
             }
 
             async function syncProfileNow() {
@@ -1186,15 +1216,15 @@
                         .from('user_profiles')
                         .upsert(getProfilePayload(), { onConflict: 'id' });
                     if (error) {
-                        setCloudSyncState('error');
-                        setProfileMessage(t('profileSyncError'), true);
+                        reportProfileSyncError(error);
                         return false;
                     }
-                } catch {
-                    setCloudSyncState('error');
-                    setProfileMessage(t('profileSyncError'), true);
+                } catch (error) {
+                    reportProfileSyncError(error);
                     return false;
                 }
+                cloudSyncErrorDetails = '';
+                setProfileSyncErrorDetails('');
                 setCloudSyncState('synced');
                 return true;
             }
@@ -1227,7 +1257,7 @@
 
             async function loadCloudProfile(user) {
                 if (!supabaseClient) {
-                    setCloudSyncState('error');
+                    reportProfileSyncError(new Error('Supabase client unavailable'));
                     return;
                 }
                 setCloudSyncState('saving');
@@ -1236,17 +1266,17 @@
                 try {
                     const result = await supabaseClient
                         .from('user_profiles')
-                        .select('*')
+                        .select('id, display_name, preferred_region, preferred_currency, preferred_lang, favorites, alerts, updated_at')
                         .eq('id', user.id)
                         .maybeSingle();
                     profile = result.data;
                     error = result.error;
-                } catch {
-                    setCloudSyncState('error');
+                } catch (error) {
+                    reportProfileSyncError(error);
                     return;
                 }
                 if (error || authenticatedUser?.id !== user.id) {
-                    if (error) setCloudSyncState('error');
+                    if (error) reportProfileSyncError(error);
                     return;
                 }
 
@@ -1283,6 +1313,7 @@
                     authenticatedUser = null;
                     activeProfileUserId = null;
                     profileDisplayName = '';
+                    cloudSyncErrorDetails = '';
                     clearTimeout(cloudSyncTimer);
                     setCloudSyncState('synced');
                     renderAccountUI();
@@ -2935,7 +2966,9 @@
                 closeProfileMenu();
                 document.getElementById('profileEmail').textContent = authenticatedUser?.email || '';
                 document.getElementById('profileNameInput').value = profileDisplayName;
-                setProfileMessage('');
+                const hasSyncError = cloudSyncState === 'error';
+                setProfileMessage(hasSyncError ? t('profileSyncError') : '', hasSyncError);
+                setProfileSyncErrorDetails(hasSyncError ? cloudSyncErrorDetails : '');
                 setModalOpen('profileModal', true);
             });
             document.getElementById('closeAuthModalBtn').addEventListener('click', () => setModalOpen('authModal', false));
@@ -2995,6 +3028,7 @@
             document.getElementById('syncProfileBtn').addEventListener('click', async () => {
                 clearTimeout(cloudSyncTimer);
                 setProfileMessage('');
+                setProfileSyncErrorDetails('');
                 if (await syncProfileNow()) setProfileMessage(t('syncSynced'));
             });
             document.getElementById('signOutBtn').addEventListener('click', async () => {
