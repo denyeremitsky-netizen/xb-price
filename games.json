@@ -1,8 +1,8 @@
 {
-  "updated_at": "2027-01-01T04:26:24Z",
+  "updated_at": "2027-01-01T06:54:34Z",
   "max_games": 1500,
   "base_count": 1249,
-  "count": 1977,
+  "count": 2001,
   "games": [
     {
       "bigId": "9NP019G7NZXT",
@@ -1377,6 +1377,48 @@
       "pinned": false
     },
     {
+      "bigId": "BXLL06QN8HVP",
+      "name": "Back 4 Blood",
+      "category": "Shooter",
+      "image": "https://store-images.s-microsoft.com/image/apps.3334.63183727176145146.d84d29ef-df3a-4a5d-96b4-f1a7d9797aec.89ddda28-6451-409c-aa56-3a58a278e8b1",
+      "banner": "https://store-images.s-microsoft.com/image/apps.20369.63183727176145146.d84d29ef-df3a-4a5d-96b4-f1a7d9797aec.574e2d64-83b6-40cd-a226-c4120c4b1ca2",
+      "gamePass": false,
+      "type": "game",
+      "group": "back-4-blood",
+      "groupTitle": "Back 4 Blood",
+      "edition": "Standard",
+      "parentBigId": "",
+      "pinned": false
+    },
+    {
+      "bigId": "9MZ313B6R2C0",
+      "name": "Back 4 Blood: Deluxe Edition",
+      "category": "Shooter",
+      "image": "https://store-images.s-microsoft.com/image/apps.2412.13707041517025654.55cde384-7700-4948-b91f-2f75bddc6622.3591dff4-d728-463a-add9-e12cfbb93c19",
+      "banner": "https://store-images.s-microsoft.com/image/apps.42137.13707041517025654.55cde384-7700-4948-b91f-2f75bddc6622.42733d91-3080-4c3b-80c2-eb6ad44e48fa",
+      "gamePass": false,
+      "type": "edition",
+      "group": "back-4-blood",
+      "groupTitle": "Back 4 Blood",
+      "edition": "Deluxe",
+      "parentBigId": "BXLL06QN8HVP",
+      "pinned": false
+    },
+    {
+      "bigId": "9NRSBXFHS9WC",
+      "name": "Back 4 Blood: Ultimate Edition",
+      "category": "Shooter",
+      "image": "https://store-images.s-microsoft.com/image/apps.47474.14480124148444536.bd2f15db-ed11-4c8f-ba45-9fdcbf7a178b.1f432d39-17c0-4a27-8704-b060435e60f3",
+      "banner": "https://store-images.s-microsoft.com/image/apps.32777.14480124148444536.bd2f15db-ed11-4c8f-ba45-9fdcbf7a178b.fb2df388-a8a7-4d06-8aeb-a7e854b94da4",
+      "gamePass": false,
+      "type": "edition",
+      "group": "back-4-blood",
+      "groupTitle": "Back 4 Blood",
+      "edition": "Ultimate",
+      "parentBigId": "BXLL06QN8HVP",
+      "pinned": false
+    },
+    {
       "bigId": "BRW49CBS558D",
       "name": "Batman: Return to Arkham",
       "category": "Action & adventure",
@@ -1514,6 +1556,34 @@
       "groupTitle": "FIGHT NIGHT CHAMPION",
       "edition": "Standard",
       "parentBigId": "",
+      "pinned": false
+    },
+    {
+      "bigId": "BT3611GR00CQ",
+      "name": "Gotham Knights",
+      "category": "Action & adventure",
+      "image": "https://store-images.s-microsoft.com/image/apps.27843.70676690581893559.a37ccc27-65ef-4e47-856a-9fcdd0c1017f.3166464c-271b-42c6-b052-0f1aa9432426",
+      "banner": "https://store-images.s-microsoft.com/image/apps.14763.70676690581893559.a37ccc27-65ef-4e47-856a-9fcdd0c1017f.9cb925ff-ffa0-425d-8199-806fe57d2740",
+      "gamePass": false,
+      "type": "game",
+      "group": "gotham-knights",
+      "groupTitle": "Gotham Knights",
+      "edition": "Standard",
+      "parentBigId": "",
+      "pinned": false
+    },
+    {
+      "bigId": "9P5FNP2NJ6XW",
+      "name": "Gotham Knights: Deluxe",
+      "category": "Action & adventure",
+      "image": "https://store-images.s-microsoft.com/image/apps.17898.14574378916762204.38924a34-f96f-421f-84f2-1fa238f3e4a6.0bec7143-2af2-448d-8ef6-22c71d891aac",
+      "banner": "https://store-images.s-microsoft.com/image/apps.54774.14574378916762204.38924a34-f96f-421f-84f2-1fa238f3e4a6.73a3f8a7-bda1-4852-952e-3022479b168a",
+      "gamePass": false,
+      "type": "edition",
+      "group": "gotham-knights",
+      "groupTitle": "Gotham Knights",
+      "edition": "Deluxe",
+      "parentBigId": "BT3611GR00CQ",
       "pinned": false
     },
     {
@@ -5297,34 +5367,6 @@
       "pinned": false
     },
     {
-      "bigId": "BT3611GR00CQ",
-      "name": "Gotham Knights",
-      "category": "Action & adventure",
-      "image": "https://store-images.s-microsoft.com/image/apps.27843.70676690581893559.a37ccc27-65ef-4e47-856a-9fcdd0c1017f.3166464c-271b-42c6-b052-0f1aa9432426",
-      "banner": "https://store-images.s-microsoft.com/image/apps.14763.70676690581893559.a37ccc27-65ef-4e47-856a-9fcdd0c1017f.9cb925ff-ffa0-425d-8199-806fe57d2740",
-      "gamePass": false,
-      "type": "game",
-      "group": "gotham-knights",
-      "groupTitle": "Gotham Knights",
-      "edition": "Standard",
-      "parentBigId": "",
-      "pinned": false
-    },
-    {
-      "bigId": "9P5FNP2NJ6XW",
-      "name": "Gotham Knights: Deluxe",
-      "category": "Action & adventure",
-      "image": "https://store-images.s-microsoft.com/image/apps.17898.14574378916762204.38924a34-f96f-421f-84f2-1fa238f3e4a6.0bec7143-2af2-448d-8ef6-22c71d891aac",
-      "banner": "https://store-images.s-microsoft.com/image/apps.54774.14574378916762204.38924a34-f96f-421f-84f2-1fa238f3e4a6.73a3f8a7-bda1-4852-952e-3022479b168a",
-      "gamePass": false,
-      "type": "edition",
-      "group": "gotham-knights",
-      "groupTitle": "Gotham Knights",
-      "edition": "Deluxe",
-      "parentBigId": "BT3611GR00CQ",
-      "pinned": false
-    },
-    {
       "bigId": "9P9MC8B7R5FP",
       "name": "Just Cause 4: Reloaded",
       "category": "Action & adventure",
@@ -5714,48 +5756,6 @@
       "groupTitle": "Fury Unleashed",
       "edition": "Standard",
       "parentBigId": "",
-      "pinned": false
-    },
-    {
-      "bigId": "BXLL06QN8HVP",
-      "name": "Back 4 Blood",
-      "category": "Shooter",
-      "image": "https://store-images.s-microsoft.com/image/apps.3334.63183727176145146.d84d29ef-df3a-4a5d-96b4-f1a7d9797aec.89ddda28-6451-409c-aa56-3a58a278e8b1",
-      "banner": "https://store-images.s-microsoft.com/image/apps.20369.63183727176145146.d84d29ef-df3a-4a5d-96b4-f1a7d9797aec.574e2d64-83b6-40cd-a226-c4120c4b1ca2",
-      "gamePass": false,
-      "type": "game",
-      "group": "back-4-blood",
-      "groupTitle": "Back 4 Blood",
-      "edition": "Standard",
-      "parentBigId": "",
-      "pinned": false
-    },
-    {
-      "bigId": "9MZ313B6R2C0",
-      "name": "Back 4 Blood: Deluxe Edition",
-      "category": "Shooter",
-      "image": "https://store-images.s-microsoft.com/image/apps.2412.13707041517025654.55cde384-7700-4948-b91f-2f75bddc6622.3591dff4-d728-463a-add9-e12cfbb93c19",
-      "banner": "https://store-images.s-microsoft.com/image/apps.42137.13707041517025654.55cde384-7700-4948-b91f-2f75bddc6622.42733d91-3080-4c3b-80c2-eb6ad44e48fa",
-      "gamePass": false,
-      "type": "edition",
-      "group": "back-4-blood",
-      "groupTitle": "Back 4 Blood",
-      "edition": "Deluxe",
-      "parentBigId": "BXLL06QN8HVP",
-      "pinned": false
-    },
-    {
-      "bigId": "9NRSBXFHS9WC",
-      "name": "Back 4 Blood: Ultimate Edition",
-      "category": "Shooter",
-      "image": "https://store-images.s-microsoft.com/image/apps.47474.14480124148444536.bd2f15db-ed11-4c8f-ba45-9fdcbf7a178b.1f432d39-17c0-4a27-8704-b060435e60f3",
-      "banner": "https://store-images.s-microsoft.com/image/apps.32777.14480124148444536.bd2f15db-ed11-4c8f-ba45-9fdcbf7a178b.fb2df388-a8a7-4d06-8aeb-a7e854b94da4",
-      "gamePass": false,
-      "type": "edition",
-      "group": "back-4-blood",
-      "groupTitle": "Back 4 Blood",
-      "edition": "Ultimate",
-      "parentBigId": "BXLL06QN8HVP",
       "pinned": false
     },
     {
@@ -6596,6 +6596,34 @@
       "groupTitle": "Ghostbusters: The Video Game",
       "edition": "Remastered",
       "parentBigId": "",
+      "pinned": false
+    },
+    {
+      "bigId": "BZ5RJLM8NW91",
+      "name": "Aven Colony",
+      "category": "Strategy",
+      "image": "https://store-images.s-microsoft.com/image/apps.59947.64042020561191836.37ba2d98-cabc-45d6-b8ce-17f2a9f1143e.e547e625-b705-4a80-b0de-5691ae99e14e",
+      "banner": "https://store-images.s-microsoft.com/image/apps.2228.64042020561191836.37ba2d98-cabc-45d6-b8ce-17f2a9f1143e.f823178e-3230-4b19-9789-decf72710d87",
+      "gamePass": false,
+      "type": "game",
+      "group": "aven-colony",
+      "groupTitle": "Aven Colony",
+      "edition": "Standard",
+      "parentBigId": "",
+      "pinned": false
+    },
+    {
+      "bigId": "9NF0L9TVBJ7D",
+      "name": "Aven Colony - Deluxe Edition",
+      "category": "Strategy",
+      "image": "https://store-images.s-microsoft.com/image/apps.16611.13604317241561833.b8d31f8e-cbc8-4338-a8a2-a7d16f07377d.8047bb9a-831a-4053-a46f-e26c45f53f1e",
+      "banner": "https://store-images.s-microsoft.com/image/apps.37172.13604317241561833.b8d31f8e-cbc8-4338-a8a2-a7d16f07377d.4324e248-fc37-4135-a8b0-4dca05aac9c7",
+      "gamePass": false,
+      "type": "edition",
+      "group": "aven-colony",
+      "groupTitle": "Aven Colony",
+      "edition": "Deluxe",
+      "parentBigId": "BZ5RJLM8NW91",
       "pinned": false
     },
     {
@@ -8111,34 +8139,6 @@
       "pinned": false
     },
     {
-      "bigId": "BZ5RJLM8NW91",
-      "name": "Aven Colony",
-      "category": "Strategy",
-      "image": "https://store-images.s-microsoft.com/image/apps.59947.64042020561191836.37ba2d98-cabc-45d6-b8ce-17f2a9f1143e.e547e625-b705-4a80-b0de-5691ae99e14e",
-      "banner": "https://store-images.s-microsoft.com/image/apps.2228.64042020561191836.37ba2d98-cabc-45d6-b8ce-17f2a9f1143e.f823178e-3230-4b19-9789-decf72710d87",
-      "gamePass": false,
-      "type": "game",
-      "group": "aven-colony",
-      "groupTitle": "Aven Colony",
-      "edition": "Standard",
-      "parentBigId": "",
-      "pinned": false
-    },
-    {
-      "bigId": "9NF0L9TVBJ7D",
-      "name": "Aven Colony - Deluxe Edition",
-      "category": "Strategy",
-      "image": "https://store-images.s-microsoft.com/image/apps.16611.13604317241561833.b8d31f8e-cbc8-4338-a8a2-a7d16f07377d.8047bb9a-831a-4053-a46f-e26c45f53f1e",
-      "banner": "https://store-images.s-microsoft.com/image/apps.37172.13604317241561833.b8d31f8e-cbc8-4338-a8a2-a7d16f07377d.4324e248-fc37-4135-a8b0-4dca05aac9c7",
-      "gamePass": false,
-      "type": "edition",
-      "group": "aven-colony",
-      "groupTitle": "Aven Colony",
-      "edition": "Deluxe",
-      "parentBigId": "BZ5RJLM8NW91",
-      "pinned": false
-    },
-    {
       "bigId": "9MZ92XTL10C1",
       "name": "Clash - Zeno Edition",
       "category": "Action & adventure",
@@ -8318,6 +8318,34 @@
       "groupTitle": "Quake II",
       "edition": "Standard",
       "parentBigId": "",
+      "pinned": false
+    },
+    {
+      "bigId": "9PK97P54BWG2",
+      "name": "Bus Simulator 21 Next Stop",
+      "category": "Simulation",
+      "image": "https://store-images.s-microsoft.com/image/apps.27197.14271100834107589.de1491a7-0f56-49d7-8db6-87467e38584f.321685e7-f9ee-4cc3-90ae-7d6a94254a76",
+      "banner": "https://store-images.s-microsoft.com/image/apps.30805.14271100834107589.de1491a7-0f56-49d7-8db6-87467e38584f.fc9fcce0-63ef-4c96-bc61-e043ec3da7f6",
+      "gamePass": false,
+      "type": "game",
+      "group": "bus-simulator-21-next-stop",
+      "groupTitle": "Bus Simulator 21 Next Stop",
+      "edition": "Standard",
+      "parentBigId": "",
+      "pinned": false
+    },
+    {
+      "bigId": "9PFBJC0VVTMB",
+      "name": "Bus Simulator 21 Next Stop - Gold Edition",
+      "category": "Simulation",
+      "image": "https://store-images.s-microsoft.com/image/apps.61017.14207907121573343.177da524-cb39-4c9d-aa16-b014348f35d2.0a3d79ac-763a-4a74-842b-9fb9ead74441",
+      "banner": "https://store-images.s-microsoft.com/image/apps.25509.14207907121573343.177da524-cb39-4c9d-aa16-b014348f35d2.adc76bba-f996-4f3e-b4af-f3595bd2f234",
+      "gamePass": false,
+      "type": "edition",
+      "group": "bus-simulator-21-next-stop",
+      "groupTitle": "Bus Simulator 21 Next Stop",
+      "edition": "Gold",
+      "parentBigId": "9PK97P54BWG2",
       "pinned": false
     },
     {
@@ -8722,20 +8750,6 @@
       "type": "game",
       "group": "warhammer-40-000-darktide-imperial-edition",
       "groupTitle": "Warhammer 40,000: Darktide - Imperial Edition",
-      "edition": "Standard",
-      "parentBigId": "",
-      "pinned": false
-    },
-    {
-      "bigId": "9MSPCTN183CS",
-      "name": "Monster Hunter Rise + Sunbreak Deluxe",
-      "category": "Action & adventure",
-      "image": "https://store-images.s-microsoft.com/image/apps.38159.13824091093280665.b04d7c4b-f948-49c3-83c8-1d789fef0273.a981d0e8-9617-4838-9db8-6dd4bf72530e",
-      "banner": "https://store-images.s-microsoft.com/image/apps.46006.13824091093280665.b04d7c4b-f948-49c3-83c8-1d789fef0273.ead96482-2d04-487f-829b-91c5a43d8979",
-      "gamePass": false,
-      "type": "game",
-      "group": "monster-hunter-rise-sunbreak-deluxe",
-      "groupTitle": "Monster Hunter Rise + Sunbreak Deluxe",
       "edition": "Standard",
       "parentBigId": "",
       "pinned": false
@@ -12367,6 +12381,34 @@
       "pinned": false
     },
     {
+      "bigId": "9PPT228DZK4N",
+      "name": "STAR WARS Zero Company™",
+      "category": "Strategy",
+      "image": "https://store-images.s-microsoft.com/image/apps.40582.14322697487563855.181910cc-f6f9-41af-b0b4-e9767c7a98bb.e4cfa3c5-4815-4bb7-ba59-dbec1a44e47a",
+      "banner": "https://store-images.s-microsoft.com/image/apps.43201.14322697487563855.181910cc-f6f9-41af-b0b4-e9767c7a98bb.d5763a8f-5dd2-48d0-a5e8-33241c7446ec",
+      "gamePass": false,
+      "type": "game",
+      "group": "star-wars-zero-company",
+      "groupTitle": "STAR WARS Zero Company",
+      "edition": "Standard",
+      "parentBigId": "",
+      "pinned": false
+    },
+    {
+      "bigId": "9NHKD9LRNPXW",
+      "name": "STAR WARS Zero Company™ Deluxe Edition",
+      "category": "Strategy",
+      "image": "https://store-images.s-microsoft.com/image/apps.46909.13628866487219296.1e14ab74-e4fb-4df5-a23d-43e03c6d7370.3baa238f-2ade-4ba3-8262-f3cdfc65d6ce",
+      "banner": "https://store-images.s-microsoft.com/image/apps.62371.13628866487219296.1e14ab74-e4fb-4df5-a23d-43e03c6d7370.048bb256-772f-4bbc-8317-d1fbef35ffe3",
+      "gamePass": false,
+      "type": "edition",
+      "group": "star-wars-zero-company",
+      "groupTitle": "STAR WARS Zero Company",
+      "edition": "Deluxe",
+      "parentBigId": "9PPT228DZK4N",
+      "pinned": false
+    },
+    {
       "bigId": "9NDS24HS4N02",
       "name": "Warhammer 40,000: Space Marine - Master Crafted Edition",
       "category": "Shooter",
@@ -13375,6 +13417,34 @@
       "pinned": false
     },
     {
+      "bigId": "9MZ1SK7H6LB6",
+      "name": "Active Matter",
+      "category": "Shooter",
+      "image": "https://store-images.s-microsoft.com/image/apps.23546.13883690866834429.6578eede-fa88-4437-b057-9028ab40d13c.8ad1b2bf-abc5-4ffe-8da3-b14850b51c27",
+      "banner": "https://store-images.s-microsoft.com/image/apps.49992.13883690866834429.6578eede-fa88-4437-b057-9028ab40d13c.c9f205c2-c79a-4804-96e9-6e4d02d6b06b",
+      "gamePass": false,
+      "type": "game",
+      "group": "active-matter",
+      "groupTitle": "Active Matter",
+      "edition": "Standard",
+      "parentBigId": "",
+      "pinned": false
+    },
+    {
+      "bigId": "9P2F2H761BMD",
+      "name": "Active Matter - Deluxe Edition",
+      "category": "Shooter",
+      "image": "https://store-images.s-microsoft.com/image/apps.35239.14559333835098433.6b04c2b6-7ff8-4434-94a4-24f537efb040.af118413-9bd8-4cf4-b570-0a63e5b580d6",
+      "banner": "https://store-images.s-microsoft.com/image/apps.9557.14559333835098433.6b04c2b6-7ff8-4434-94a4-24f537efb040.7113b30c-0afc-4275-96c5-25528111a570",
+      "gamePass": false,
+      "type": "edition",
+      "group": "active-matter",
+      "groupTitle": "Active Matter",
+      "edition": "Deluxe",
+      "parentBigId": "9MZ1SK7H6LB6",
+      "pinned": false
+    },
+    {
       "bigId": "C5HHPG1TXDNG",
       "name": "Psychonauts",
       "category": "Action & adventure",
@@ -13554,6 +13624,34 @@
       "groupTitle": "Ghostbusters: Spirits Unleashed Ecto Edition",
       "edition": "Standard",
       "parentBigId": "",
+      "pinned": false
+    },
+    {
+      "bigId": "9N1DXPFLXWMX",
+      "name": "Funko Fusion",
+      "category": "Action & adventure",
+      "image": "https://store-images.s-microsoft.com/image/apps.56908.13903021072130117.ada8ef36-2554-4c90-9ea4-2cb8f2d88c1c.eca053db-23e2-4685-b291-d3e993396dcb",
+      "banner": "https://store-images.s-microsoft.com/image/apps.30430.13903021072130117.ada8ef36-2554-4c90-9ea4-2cb8f2d88c1c.7795ec0e-cfa9-4a93-bf83-c166bb7603a9",
+      "gamePass": false,
+      "type": "game",
+      "group": "funko-fusion",
+      "groupTitle": "Funko Fusion",
+      "edition": "Standard",
+      "parentBigId": "",
+      "pinned": false
+    },
+    {
+      "bigId": "9NVCH1B4T360",
+      "name": "Funko Fusion - Deluxe Edition",
+      "category": "Action & adventure",
+      "image": "https://store-images.s-microsoft.com/image/apps.26008.14533894747665107.dd5937dd-5548-4682-bef7-2df98f9a321a.89c76698-0379-4504-a265-5bcfade279a5",
+      "banner": "https://store-images.s-microsoft.com/image/apps.41542.14533894747665107.dd5937dd-5548-4682-bef7-2df98f9a321a.95ccbd1e-f8c0-4821-8c96-efa437dc335c",
+      "gamePass": false,
+      "type": "edition",
+      "group": "funko-fusion",
+      "groupTitle": "Funko Fusion",
+      "edition": "Deluxe",
+      "parentBigId": "9N1DXPFLXWMX",
       "pinned": false
     },
     {
@@ -13921,34 +14019,6 @@
       "pinned": false
     },
     {
-      "bigId": "9MZ1SK7H6LB6",
-      "name": "Active Matter",
-      "category": "Shooter",
-      "image": "https://store-images.s-microsoft.com/image/apps.23546.13883690866834429.6578eede-fa88-4437-b057-9028ab40d13c.8ad1b2bf-abc5-4ffe-8da3-b14850b51c27",
-      "banner": "https://store-images.s-microsoft.com/image/apps.49992.13883690866834429.6578eede-fa88-4437-b057-9028ab40d13c.c9f205c2-c79a-4804-96e9-6e4d02d6b06b",
-      "gamePass": false,
-      "type": "game",
-      "group": "active-matter",
-      "groupTitle": "Active Matter",
-      "edition": "Standard",
-      "parentBigId": "",
-      "pinned": false
-    },
-    {
-      "bigId": "9P2F2H761BMD",
-      "name": "Active Matter - Deluxe Edition",
-      "category": "Shooter",
-      "image": "https://store-images.s-microsoft.com/image/apps.35239.14559333835098433.6b04c2b6-7ff8-4434-94a4-24f537efb040.af118413-9bd8-4cf4-b570-0a63e5b580d6",
-      "banner": "https://store-images.s-microsoft.com/image/apps.9557.14559333835098433.6b04c2b6-7ff8-4434-94a4-24f537efb040.7113b30c-0afc-4275-96c5-25528111a570",
-      "gamePass": false,
-      "type": "edition",
-      "group": "active-matter",
-      "groupTitle": "Active Matter",
-      "edition": "Deluxe",
-      "parentBigId": "9MZ1SK7H6LB6",
-      "pinned": false
-    },
-    {
       "bigId": "9PLCL2VB2SC0",
       "name": "World War Z: Year 1 Edition",
       "category": "Action & adventure",
@@ -13974,6 +14044,34 @@
       "groupTitle": "Banjo-Kazooie",
       "edition": "Standard",
       "parentBigId": "",
+      "pinned": false
+    },
+    {
+      "bigId": "9NQS5Z93H18N",
+      "name": "STAR OCEAN THE DIVINE FORCE",
+      "category": "Action & adventure",
+      "image": "https://store-images.s-microsoft.com/image/apps.52498.13763536664538375.1194c76e-c4bb-431e-a1ad-48b74b849bc8.04c9c3db-dfce-4aed-afa4-c7b83ffe86ab",
+      "banner": "https://store-images.s-microsoft.com/image/apps.5820.13763536664538375.1194c76e-c4bb-431e-a1ad-48b74b849bc8.0ef6874d-2363-440d-bb7f-e3c52058897c",
+      "gamePass": false,
+      "type": "game",
+      "group": "star-ocean-the-divine-force",
+      "groupTitle": "STAR OCEAN THE DIVINE FORCE",
+      "edition": "Standard",
+      "parentBigId": "",
+      "pinned": false
+    },
+    {
+      "bigId": "9N8HNB1BSNJH",
+      "name": "STAR OCEAN THE DIVINE FORCE DIGITAL DELUXE EDITION",
+      "category": "Action & adventure",
+      "image": "https://store-images.s-microsoft.com/image/apps.19056.14044655189846040.10daad55-593b-4870-850d-27fc98de1ebd.2cf3a801-36b5-43fe-8452-f67caa11569e",
+      "banner": "https://store-images.s-microsoft.com/image/apps.38845.14044655189846040.10daad55-593b-4870-850d-27fc98de1ebd.c5314ee8-89c9-4f19-bbd7-511a9079bee1",
+      "gamePass": false,
+      "type": "edition",
+      "group": "star-ocean-the-divine-force",
+      "groupTitle": "STAR OCEAN THE DIVINE FORCE",
+      "edition": "Digital Deluxe",
+      "parentBigId": "9NQS5Z93H18N",
       "pinned": false
     },
     {
@@ -14803,34 +14901,6 @@
       "pinned": false
     },
     {
-      "bigId": "9PK97P54BWG2",
-      "name": "Bus Simulator 21 Next Stop",
-      "category": "Simulation",
-      "image": "https://store-images.s-microsoft.com/image/apps.27197.14271100834107589.de1491a7-0f56-49d7-8db6-87467e38584f.321685e7-f9ee-4cc3-90ae-7d6a94254a76",
-      "banner": "https://store-images.s-microsoft.com/image/apps.30805.14271100834107589.de1491a7-0f56-49d7-8db6-87467e38584f.fc9fcce0-63ef-4c96-bc61-e043ec3da7f6",
-      "gamePass": false,
-      "type": "game",
-      "group": "bus-simulator-21-next-stop",
-      "groupTitle": "Bus Simulator 21 Next Stop",
-      "edition": "Standard",
-      "parentBigId": "",
-      "pinned": false
-    },
-    {
-      "bigId": "9PFBJC0VVTMB",
-      "name": "Bus Simulator 21 Next Stop - Gold Edition",
-      "category": "Simulation",
-      "image": "https://store-images.s-microsoft.com/image/apps.61017.14207907121573343.177da524-cb39-4c9d-aa16-b014348f35d2.0a3d79ac-763a-4a74-842b-9fb9ead74441",
-      "banner": "https://store-images.s-microsoft.com/image/apps.25509.14207907121573343.177da524-cb39-4c9d-aa16-b014348f35d2.adc76bba-f996-4f3e-b4af-f3595bd2f234",
-      "gamePass": false,
-      "type": "edition",
-      "group": "bus-simulator-21-next-stop",
-      "groupTitle": "Bus Simulator 21 Next Stop",
-      "edition": "Gold",
-      "parentBigId": "9PK97P54BWG2",
-      "pinned": false
-    },
-    {
       "bigId": "9P86LLDCL5CC",
       "name": "Starsand Island",
       "category": "Role playing",
@@ -14868,6 +14938,20 @@
       "type": "game",
       "group": "islets",
       "groupTitle": "Islets",
+      "edition": "Standard",
+      "parentBigId": "",
+      "pinned": false
+    },
+    {
+      "bigId": "9MSPCTN183CS",
+      "name": "Monster Hunter Rise + Sunbreak Deluxe",
+      "category": "Action & adventure",
+      "image": "https://store-images.s-microsoft.com/image/apps.38159.13824091093280665.b04d7c4b-f948-49c3-83c8-1d789fef0273.a981d0e8-9617-4838-9db8-6dd4bf72530e",
+      "banner": "https://store-images.s-microsoft.com/image/apps.46006.13824091093280665.b04d7c4b-f948-49c3-83c8-1d789fef0273.ead96482-2d04-487f-829b-91c5a43d8979",
+      "gamePass": false,
+      "type": "game",
+      "group": "monster-hunter-rise-sunbreak-deluxe",
+      "groupTitle": "Monster Hunter Rise + Sunbreak Deluxe",
       "edition": "Standard",
       "parentBigId": "",
       "pinned": false
@@ -15416,34 +15500,6 @@
       "groupTitle": "Drop Duchy",
       "edition": "Complete",
       "parentBigId": "",
-      "pinned": false
-    },
-    {
-      "bigId": "9NQS5Z93H18N",
-      "name": "STAR OCEAN THE DIVINE FORCE",
-      "category": "Action & adventure",
-      "image": "https://store-images.s-microsoft.com/image/apps.52498.13763536664538375.1194c76e-c4bb-431e-a1ad-48b74b849bc8.04c9c3db-dfce-4aed-afa4-c7b83ffe86ab",
-      "banner": "https://store-images.s-microsoft.com/image/apps.5820.13763536664538375.1194c76e-c4bb-431e-a1ad-48b74b849bc8.0ef6874d-2363-440d-bb7f-e3c52058897c",
-      "gamePass": false,
-      "type": "game",
-      "group": "star-ocean-the-divine-force",
-      "groupTitle": "STAR OCEAN THE DIVINE FORCE",
-      "edition": "Standard",
-      "parentBigId": "",
-      "pinned": false
-    },
-    {
-      "bigId": "9N8HNB1BSNJH",
-      "name": "STAR OCEAN THE DIVINE FORCE DIGITAL DELUXE EDITION",
-      "category": "Action & adventure",
-      "image": "https://store-images.s-microsoft.com/image/apps.19056.14044655189846040.10daad55-593b-4870-850d-27fc98de1ebd.2cf3a801-36b5-43fe-8452-f67caa11569e",
-      "banner": "https://store-images.s-microsoft.com/image/apps.38845.14044655189846040.10daad55-593b-4870-850d-27fc98de1ebd.c5314ee8-89c9-4f19-bbd7-511a9079bee1",
-      "gamePass": false,
-      "type": "edition",
-      "group": "star-ocean-the-divine-force",
-      "groupTitle": "STAR OCEAN THE DIVINE FORCE",
-      "edition": "Digital Deluxe",
-      "parentBigId": "9NQS5Z93H18N",
       "pinned": false
     },
     {
@@ -16553,34 +16609,6 @@
       "pinned": false
     },
     {
-      "bigId": "9N1DXPFLXWMX",
-      "name": "Funko Fusion",
-      "category": "Action & adventure",
-      "image": "https://store-images.s-microsoft.com/image/apps.56908.13903021072130117.ada8ef36-2554-4c90-9ea4-2cb8f2d88c1c.eca053db-23e2-4685-b291-d3e993396dcb",
-      "banner": "https://store-images.s-microsoft.com/image/apps.30430.13903021072130117.ada8ef36-2554-4c90-9ea4-2cb8f2d88c1c.7795ec0e-cfa9-4a93-bf83-c166bb7603a9",
-      "gamePass": false,
-      "type": "game",
-      "group": "funko-fusion",
-      "groupTitle": "Funko Fusion",
-      "edition": "Standard",
-      "parentBigId": "",
-      "pinned": false
-    },
-    {
-      "bigId": "9NVCH1B4T360",
-      "name": "Funko Fusion - Deluxe Edition",
-      "category": "Action & adventure",
-      "image": "https://store-images.s-microsoft.com/image/apps.26008.14533894747665107.dd5937dd-5548-4682-bef7-2df98f9a321a.89c76698-0379-4504-a265-5bcfade279a5",
-      "banner": "https://store-images.s-microsoft.com/image/apps.41542.14533894747665107.dd5937dd-5548-4682-bef7-2df98f9a321a.95ccbd1e-f8c0-4821-8c96-efa437dc335c",
-      "gamePass": false,
-      "type": "edition",
-      "group": "funko-fusion",
-      "groupTitle": "Funko Fusion",
-      "edition": "Deluxe",
-      "parentBigId": "9N1DXPFLXWMX",
-      "pinned": false
-    },
-    {
       "bigId": "9P8XKV2D5DZ5",
       "name": "Dome Keeper",
       "category": "Action & adventure",
@@ -17152,34 +17180,6 @@
       "groupTitle": "KINGDOM HEARTS III + Re Mind (DLC)",
       "edition": "Standard",
       "parentBigId": "",
-      "pinned": false
-    },
-    {
-      "bigId": "9PPT228DZK4N",
-      "name": "STAR WARS Zero Company™",
-      "category": "Strategy",
-      "image": "https://store-images.s-microsoft.com/image/apps.40582.14322697487563855.181910cc-f6f9-41af-b0b4-e9767c7a98bb.e4cfa3c5-4815-4bb7-ba59-dbec1a44e47a",
-      "banner": "https://store-images.s-microsoft.com/image/apps.43201.14322697487563855.181910cc-f6f9-41af-b0b4-e9767c7a98bb.d5763a8f-5dd2-48d0-a5e8-33241c7446ec",
-      "gamePass": false,
-      "type": "game",
-      "group": "star-wars-zero-company",
-      "groupTitle": "STAR WARS Zero Company",
-      "edition": "Standard",
-      "parentBigId": "",
-      "pinned": false
-    },
-    {
-      "bigId": "9NHKD9LRNPXW",
-      "name": "STAR WARS Zero Company™ Deluxe Edition",
-      "category": "Strategy",
-      "image": "https://store-images.s-microsoft.com/image/apps.46909.13628866487219296.1e14ab74-e4fb-4df5-a23d-43e03c6d7370.3baa238f-2ade-4ba3-8262-f3cdfc65d6ce",
-      "banner": "https://store-images.s-microsoft.com/image/apps.62371.13628866487219296.1e14ab74-e4fb-4df5-a23d-43e03c6d7370.048bb256-772f-4bbc-8317-d1fbef35ffe3",
-      "gamePass": false,
-      "type": "edition",
-      "group": "star-wars-zero-company",
-      "groupTitle": "STAR WARS Zero Company",
-      "edition": "Deluxe",
-      "parentBigId": "9PPT228DZK4N",
       "pinned": false
     },
     {
@@ -21285,6 +21285,20 @@
       "pinned": false
     },
     {
+      "bigId": "9NTLNLR2JXZC",
+      "name": "Killing Floor 2 - Ultimate Edition Upgrade",
+      "category": "Action & adventure",
+      "image": "https://store-images.s-microsoft.com/image/apps.41533.14416431058230854.96f81e94-ce45-4803-8bc9-ca433901ae1e.65181dcc-8e5f-4c6a-bb5d-b700674deb9f",
+      "banner": "https://store-images.s-microsoft.com/image/apps.21043.14416431058230854.96f81e94-ce45-4803-8bc9-ca433901ae1e.21232cc7-832f-4d26-9e9b-9d0518e8fdf3",
+      "gamePass": false,
+      "type": "dlc",
+      "group": "killing-floor-2",
+      "groupTitle": "Killing Floor 2",
+      "edition": "Ultimate Edition Upgrade",
+      "parentBigId": "BSB132ZQVWZM",
+      "pinned": false
+    },
+    {
       "bigId": "9NBLGGH5393R",
       "name": "Call of Duty®: Infinite Warfare - Season Pass",
       "category": "Action & adventure",
@@ -21677,6 +21691,20 @@
       "pinned": false
     },
     {
+      "bigId": "BQ65SF6V8J7N",
+      "name": "NARUTO TO BORUTO: SHINOBI STRIKER Season Pass",
+      "category": "Multi-player Online Battle Arena",
+      "image": "https://store-images.s-microsoft.com/image/apps.27166.68378615579905889.75860277-5f40-4d88-ac88-189aaf51d468.e5b35377-0d9a-4fd7-b32a-ad941573fc59",
+      "banner": "https://store-images.s-microsoft.com/image/apps.2801.68378615579905889.75860277-5f40-4d88-ac88-189aaf51d468.251ac49a-5245-4cd1-b8c9-faca400d1511",
+      "gamePass": false,
+      "type": "dlc",
+      "group": "naruto-to-boruto-shinobi-striker",
+      "groupTitle": "NARUTO TO BORUTO: SHINOBI STRIKER",
+      "edition": "Season Pass",
+      "parentBigId": "BRX56LQJMZ4G",
+      "pinned": false
+    },
+    {
       "bigId": "9N2TBBK175PX",
       "name": "Tales of Arise - Beyond the Dawn Expansion",
       "category": "Role playing",
@@ -22024,6 +22052,20 @@
       "groupTitle": "Cyberpunk 2077",
       "edition": "Phantom Liberty",
       "parentBigId": "BX3M8L83BBRW",
+      "pinned": false
+    },
+    {
+      "bigId": "9PGF59WD4LLR",
+      "name": "Atomfall: Story Expansion Pack Wicked Isle",
+      "category": "Action & adventure",
+      "image": "https://store-images.s-microsoft.com/image/apps.38673.14186461918931484.08e0cf0c-d658-47d9-9859-4d0e4d835f57.64872fcf-7aae-4b20-aad9-23d6a9a6c255",
+      "banner": "https://store-images.s-microsoft.com/image/apps.55371.14186461918931484.08e0cf0c-d658-47d9-9859-4d0e4d835f57.04924c64-7979-4777-aac7-c845a87763fc",
+      "gamePass": false,
+      "type": "dlc",
+      "group": "atomfall",
+      "groupTitle": "Atomfall",
+      "edition": "Story Expansion Pack Wicked Isle",
+      "parentBigId": "9NC4WDL5KZBL",
       "pinned": false
     },
     {
@@ -22486,6 +22528,20 @@
       "groupTitle": "ARK",
       "edition": "Survival Evolved Season Pass",
       "parentBigId": "9N5JRWWGMS1R",
+      "pinned": false
+    },
+    {
+      "bigId": "9P33JCJ05C89",
+      "name": "NASCAR 25 Season Pass",
+      "category": "Racing & flying",
+      "image": "https://store-images.s-microsoft.com/image/apps.10173.14545943752893914.7bfe0e6c-f02c-4c90-954f-c0f7a452de15.1f257e27-6a61-45b9-8434-826abe9dda29",
+      "banner": "https://store-images.s-microsoft.com/image/apps.57552.14545943752893914.7bfe0e6c-f02c-4c90-954f-c0f7a452de15.dbc347c7-6d7c-4d07-9547-edf8079d5b21",
+      "gamePass": false,
+      "type": "dlc",
+      "group": "nascar-25",
+      "groupTitle": "NASCAR 25",
+      "edition": "Season Pass",
+      "parentBigId": "9NMCWBHJK4ZZ",
       "pinned": false
     },
     {
@@ -23665,6 +23721,20 @@
       "pinned": false
     },
     {
+      "bigId": "9P4F39D1SWMJ",
+      "name": "SWORD ART ONLINE Alicization Lycoris Premium Pass",
+      "category": "Action & adventure",
+      "image": "https://store-images.s-microsoft.com/image/apps.35641.14590044100373921.bb26e6c5-ab4e-4471-8194-39f8831150c4.af05174c-ca5d-4c60-9012-05fed9aea65f",
+      "banner": "https://store-images.s-microsoft.com/image/apps.24599.14590044100373921.bb26e6c5-ab4e-4471-8194-39f8831150c4.37c708a4-9f36-45c4-9b99-dcaa5d32ee37",
+      "gamePass": false,
+      "type": "dlc",
+      "group": "sword-art-online-alicization-lycoris",
+      "groupTitle": "SWORD ART ONLINE Alicization Lycoris",
+      "edition": "Premium Pass",
+      "parentBigId": "BVXM5831ZRG6",
+      "pinned": false
+    },
+    {
       "bigId": "9N3F44L0CF2N",
       "name": "Assassin's Creed® Valhalla: Dawn of Ragnarök",
       "category": "Action & adventure",
@@ -23903,6 +23973,20 @@
       "pinned": false
     },
     {
+      "bigId": "9NF5GMXGR6BB",
+      "name": "SWORD ART ONLINE Last Recollection - Premium Pass",
+      "category": "Role playing",
+      "image": "https://store-images.s-microsoft.com/image/apps.37275.13605445293364049.51c2b2a6-1e62-4ff3-bb41-7605732a645a.f8776746-951c-47ad-ad00-acd75abc3c40",
+      "banner": "https://store-images.s-microsoft.com/image/apps.62945.13605445293364049.51c2b2a6-1e62-4ff3-bb41-7605732a645a.3d07ceb7-b8e5-4205-9b72-7e6cccaf8633",
+      "gamePass": false,
+      "type": "dlc",
+      "group": "sword-art-online-last-recollection",
+      "groupTitle": "SWORD ART ONLINE Last Recollection",
+      "edition": "Premium Pass",
+      "parentBigId": "9PFXNF3850RD",
+      "pinned": false
+    },
+    {
       "bigId": "9N06DJM1L6S1",
       "name": "MK1: Kombat Pack",
       "category": "Fighting",
@@ -24029,6 +24113,20 @@
       "pinned": false
     },
     {
+      "bigId": "9MWP4WD08TW5",
+      "name": "Hell Let Loose: Vietnam - 2026 Field Supplies",
+      "category": "Shooter",
+      "image": "https://store-images.s-microsoft.com/image/apps.30398.13839996178229364.c1bda4cd-b529-4a41-9aa9-438149097e13.442769c1-11d4-4968-8dcf-889148888f90",
+      "banner": "https://store-images.s-microsoft.com/image/apps.27406.13839996178229364.c1bda4cd-b529-4a41-9aa9-438149097e13.aa0facb4-cae4-4930-89da-495a0114bc5a",
+      "gamePass": false,
+      "type": "dlc",
+      "group": "hell-let-loose-vietnam",
+      "groupTitle": "Hell Let Loose: Vietnam",
+      "edition": "2026 Field Supplies",
+      "parentBigId": "9PKS8XZC74X5",
+      "pinned": false
+    },
+    {
       "bigId": "9N22B24BLC9Z",
       "name": "MLB® The Show™ 25 Digital Deluxe Bonus Content",
       "category": "Sports",
@@ -24082,6 +24180,20 @@
       "groupTitle": "Gotham Knights",
       "edition": "Visionary Pack",
       "parentBigId": "BT3611GR00CQ",
+      "pinned": false
+    },
+    {
+      "bigId": "9N3JXG6BT9M8",
+      "name": "SWORD ART ONLINE Fractured Daydream Character Pass Vol. 1",
+      "category": "Action & adventure",
+      "image": "https://store-images.s-microsoft.com/image/apps.17719.13935529080777881.35ccdca9-c234-48bb-8c61-e536b264fcf6.c002ad4d-c963-4a05-bed8-e546b0a88061",
+      "banner": "https://store-images.s-microsoft.com/image/apps.532.13935529080777881.35ccdca9-c234-48bb-8c61-e536b264fcf6.bffe319c-1188-4822-a401-e931c13e13fa",
+      "gamePass": false,
+      "type": "dlc",
+      "group": "sword-art-online-fractured-daydream",
+      "groupTitle": "SWORD ART ONLINE Fractured Daydream",
+      "edition": "Character Pass Vol. 1",
+      "parentBigId": "9PB8RQ6LP1RL",
       "pinned": false
     },
     {
@@ -24743,6 +24855,20 @@
       "pinned": false
     },
     {
+      "bigId": "9PB00HFLKR63",
+      "name": "PRAGMATA: Shelter Variety Pack",
+      "category": "Action & adventure",
+      "image": "https://store-images.s-microsoft.com/image/apps.54293.14133160843152044.9522a082-f0b6-4119-b08d-4e61c9a5ad20.4621b929-8df4-4f32-8b8a-e9d0a2aa31a7",
+      "banner": "https://store-images.s-microsoft.com/image/apps.19082.14133160843152044.eceb240d-1fc5-4c84-9104-144fd32faf00.343b263d-8330-4bac-aea8-1eb80daf3459",
+      "gamePass": false,
+      "type": "dlc",
+      "group": "pragmata",
+      "groupTitle": "PRAGMATA",
+      "edition": "Shelter Variety Pack",
+      "parentBigId": "9P5WNGBTL9X6",
+      "pinned": false
+    },
+    {
       "bigId": "9PD755KVGCVM",
       "name": "WWE 2K26: Monday Night War Edition Pack",
       "category": "Sports",
@@ -24796,6 +24922,20 @@
       "groupTitle": "WWE 2K25 Deadman Edition",
       "edition": "",
       "parentBigId": "9N256FMW7ZR1",
+      "pinned": false
+    },
+    {
+      "bigId": "9PCWDKL19MJL",
+      "name": "Ghostrunner: Project_Hel",
+      "category": "Action & adventure",
+      "image": "https://store-images.s-microsoft.com/image/apps.21719.14165900982757985.c2fa4577-4ccb-4f83-84ff-5ac2f85ed01e.c1b0d773-7056-487f-b28b-088d9d960854",
+      "banner": "https://store-images.s-microsoft.com/image/apps.52325.14165900982757985.c2fa4577-4ccb-4f83-84ff-5ac2f85ed01e.f7f43dfc-c087-4093-a882-e64e251b661c",
+      "gamePass": false,
+      "type": "dlc",
+      "group": "ghostrunner",
+      "groupTitle": "Ghostrunner",
+      "edition": "Project_Hel",
+      "parentBigId": "9PDGWZPKCBT6",
       "pinned": false
     },
     {
@@ -25359,6 +25499,20 @@
       "pinned": false
     },
     {
+      "bigId": "9NQLXS9X3ZF1",
+      "name": "Clive Barker’s Hellraiser: Revival - Deluxe Content",
+      "category": "Action & adventure",
+      "image": "https://store-images.s-microsoft.com/image/apps.28054.13767249830789604.40fc8920-0de2-4e9a-9326-7f67cf454b3c.2d8bba36-8b15-45fb-9346-600a754c56f5",
+      "banner": "https://store-images.s-microsoft.com/image/apps.20971.13767249830789604.40fc8920-0de2-4e9a-9326-7f67cf454b3c.56f49ab4-db8e-4ff0-894e-59bbd886f0fe",
+      "gamePass": false,
+      "type": "dlc",
+      "group": "clive-barker-s-hellraiser-revival",
+      "groupTitle": "Clive Barker's Hellraiser: Revival",
+      "edition": "",
+      "parentBigId": "9NSWRGZBQ2MC",
+      "pinned": false
+    },
+    {
       "bigId": "C3FMRHHXDTFK",
       "name": "Diablo III: Rise of the Necromancer",
       "category": "Role playing",
@@ -25863,6 +26017,48 @@
       "pinned": false
     },
     {
+      "bigId": "9P5PRXT67F29",
+      "name": "Hunt: Showdown 1896 - Fear the Reaper",
+      "category": "Shooter",
+      "image": "https://store-images.s-microsoft.com/image/apps.630.14569127453925222.8e484c75-c88a-4dcf-9688-39e7d3a5aeef.d96e3ff9-6d5a-4b1b-b9fa-50332f5355fa",
+      "banner": "https://store-images.s-microsoft.com/image/apps.32877.14569127453925222.8e484c75-c88a-4dcf-9688-39e7d3a5aeef.ad0cb742-d783-4ea4-9ecc-4e871e03980e",
+      "gamePass": false,
+      "type": "dlc",
+      "group": "hunt-showdown-1896",
+      "groupTitle": "Hunt: Showdown 1896",
+      "edition": "Fear the Reaper",
+      "parentBigId": "9NPRV0R4CS1Z",
+      "pinned": false
+    },
+    {
+      "bigId": "9N1RSZ8JN8G7",
+      "name": "Hunt: Showdown 1896 - Legends of the Bayou",
+      "category": "Shooter",
+      "image": "https://store-images.s-microsoft.com/image/apps.49547.13900249588956684.6d22c075-8417-4e3c-baf9-553fbf564c2e.7853ac18-b72f-4966-b0d1-a3555eca6f55",
+      "banner": "https://store-images.s-microsoft.com/image/apps.25833.13900249588956684.6d22c075-8417-4e3c-baf9-553fbf564c2e.ef2c0b75-5dd8-4a9a-b26c-033f9a41cadf",
+      "gamePass": false,
+      "type": "dlc",
+      "group": "hunt-showdown-1896",
+      "groupTitle": "Hunt: Showdown 1896",
+      "edition": "Legends of the Bayou",
+      "parentBigId": "9NPRV0R4CS1Z",
+      "pinned": false
+    },
+    {
+      "bigId": "9N1P2RLVNCH6",
+      "name": "Hunt: Showdown 1896 - Meridian Turncoat",
+      "category": "Shooter",
+      "image": "https://store-images.s-microsoft.com/image/apps.27095.13901772069580179.7ff6dbbe-1ce9-440e-b438-60dc882966a3.7001e3fc-8921-4d17-94f8-a016dac3b1a9",
+      "banner": "https://store-images.s-microsoft.com/image/apps.15683.13901772069580179.7ff6dbbe-1ce9-440e-b438-60dc882966a3.a02bf725-5256-42bc-bf89-e3bec62f5a0f",
+      "gamePass": false,
+      "type": "dlc",
+      "group": "hunt-showdown-1896",
+      "groupTitle": "Hunt: Showdown 1896",
+      "edition": "Meridian Turncoat",
+      "parentBigId": "9NPRV0R4CS1Z",
+      "pinned": false
+    },
+    {
       "bigId": "9NJX6HQ9TCQH",
       "name": "Colin McRae: FLAT OUT Pack",
       "category": "Racing & flying",
@@ -26213,6 +26409,20 @@
       "pinned": false
     },
     {
+      "bigId": "9P3X47192S1Q",
+      "name": "Funko Fusion - Deluxe Edition Entitlement",
+      "category": "Action & adventure",
+      "image": "https://store-images.s-microsoft.com/image/apps.26008.14533894747665107.dd5937dd-5548-4682-bef7-2df98f9a321a.89c76698-0379-4504-a265-5bcfade279a5",
+      "banner": "https://store-images.s-microsoft.com/image/apps.41542.14533894747665107.dd5937dd-5548-4682-bef7-2df98f9a321a.95ccbd1e-f8c0-4821-8c96-efa437dc335c",
+      "gamePass": false,
+      "type": "dlc",
+      "group": "funko-fusion",
+      "groupTitle": "Funko Fusion",
+      "edition": "Deluxe Edition Entitlement",
+      "parentBigId": "9N1DXPFLXWMX",
+      "pinned": false
+    },
+    {
       "bigId": "9P2GPL8ZJ4W9",
       "name": "Age of Empires III: DE The African Royals",
       "category": "Strategy",
@@ -26479,6 +26689,34 @@
       "pinned": false
     },
     {
+      "bigId": "9MV934PVK36F",
+      "name": "Bus Simulator 21 Next Stop - IVECO BUS Bus Pack",
+      "category": "Simulation",
+      "image": "https://store-images.s-microsoft.com/image/apps.10655.13792616748171426.91e4b053-e565-4f96-a225-ac7d2afeba62.62f5b51c-85cc-4723-836a-36b2098b08e9",
+      "banner": "https://store-images.s-microsoft.com/image/apps.34816.13792616748171426.91e4b053-e565-4f96-a225-ac7d2afeba62.1bb99bf6-e65a-4d34-955b-b924e47e0bb9",
+      "gamePass": false,
+      "type": "dlc",
+      "group": "bus-simulator-21-next-stop",
+      "groupTitle": "Bus Simulator 21 Next Stop",
+      "edition": "IVECO BUS Bus Pack",
+      "parentBigId": "9PK97P54BWG2",
+      "pinned": false
+    },
+    {
+      "bigId": "9MSV239182VR",
+      "name": "Bus Simulator 21 Next Stop - VDL Bus Pack",
+      "category": "Simulation",
+      "image": "https://store-images.s-microsoft.com/image/apps.21009.13825524690466300.7cc4fb90-4cb4-40c5-b80b-e9f26b3adfc4.e7c2dbe6-f7fa-4864-befe-714e54f15a5c",
+      "banner": "https://store-images.s-microsoft.com/image/apps.40271.13825524690466300.7cc4fb90-4cb4-40c5-b80b-e9f26b3adfc4.0a3e1bee-1626-44e6-9b9c-8a596769f955",
+      "gamePass": false,
+      "type": "dlc",
+      "group": "bus-simulator-21-next-stop",
+      "groupTitle": "Bus Simulator 21 Next Stop",
+      "edition": "VDL Bus Pack",
+      "parentBigId": "9PK97P54BWG2",
+      "pinned": false
+    },
+    {
       "bigId": "BW98DNK1ZH2M",
       "name": "Overcooked! 2 - Night of the Hangry Horde",
       "category": "Action & adventure",
@@ -26588,6 +26826,76 @@
       "groupTitle": "DIRT 5 Year One Edition",
       "edition": "",
       "parentBigId": "9P2D13NKC0W3",
+      "pinned": false
+    },
+    {
+      "bigId": "9PM2W8QCHLN2",
+      "name": "Hunt: Showdown 1896 - Double or Nothing",
+      "category": "Shooter",
+      "image": "https://store-images.s-microsoft.com/image/apps.36335.14306164701509501.6c5a5a3f-8c34-46e9-af5f-b96a3a990709.27d43020-e5bf-40be-86ef-c02ca3fa44d8",
+      "banner": "https://store-images.s-microsoft.com/image/apps.34676.14306164701509501.6c5a5a3f-8c34-46e9-af5f-b96a3a990709.b3fc94c0-e857-4e4f-84da-d8919053db25",
+      "gamePass": false,
+      "type": "dlc",
+      "group": "hunt-showdown-1896",
+      "groupTitle": "Hunt: Showdown 1896",
+      "edition": "Double or Nothing",
+      "parentBigId": "9NPRV0R4CS1Z",
+      "pinned": false
+    },
+    {
+      "bigId": "9P31WR5FRW0X",
+      "name": "Teardown: Folkrace",
+      "category": "Action & adventure",
+      "image": "https://store-images.s-microsoft.com/image/apps.45675.14551473657987879.bf3b90ff-6183-4a8f-91b9-f0f03d7e580f.3cfbae9f-245c-47a1-8552-1981077c1081",
+      "banner": "https://store-images.s-microsoft.com/image/apps.6565.14551473657987879.bf3b90ff-6183-4a8f-91b9-f0f03d7e580f.7bcc3d09-dffd-4393-9084-93bdcac0b911",
+      "gamePass": false,
+      "type": "dlc",
+      "group": "teardown",
+      "groupTitle": "Teardown",
+      "edition": "Folkrace",
+      "parentBigId": "9MVDW9JCKL8Z",
+      "pinned": false
+    },
+    {
+      "bigId": "9PGW7NDK7G7L",
+      "name": "Teardown: Time Campers",
+      "category": "Action & adventure",
+      "image": "https://store-images.s-microsoft.com/image/apps.46062.14247904046090515.2c93c16b-da51-43f5-862d-63a5be89db68.6ed5bef8-b580-4863-a5a8-88f8af223046",
+      "banner": "https://store-images.s-microsoft.com/image/apps.5194.14247904046090515.2c93c16b-da51-43f5-862d-63a5be89db68.bd504c6c-a698-4fd9-ab6c-ad71db78c2c8",
+      "gamePass": false,
+      "type": "dlc",
+      "group": "teardown",
+      "groupTitle": "Teardown",
+      "edition": "Time Campers",
+      "parentBigId": "9MVDW9JCKL8Z",
+      "pinned": false
+    },
+    {
+      "bigId": "9ND8LTKJFF19",
+      "name": "Teardown: Relics of Barkuna",
+      "category": "Action & adventure",
+      "image": "https://store-images.s-microsoft.com/image/apps.48722.13552665255799412.21aa0682-4ef0-4b5f-b985-97869f5b63a0.17e57179-023b-4a9c-8f9c-3fd5970e8d1c",
+      "banner": "https://store-images.s-microsoft.com/image/apps.23423.13552665255799412.21aa0682-4ef0-4b5f-b985-97869f5b63a0.1dfa5dc1-0b54-4b09-b6db-365888ea570f",
+      "gamePass": false,
+      "type": "dlc",
+      "group": "teardown",
+      "groupTitle": "Teardown",
+      "edition": "Relics of Barkuna",
+      "parentBigId": "9MVDW9JCKL8Z",
+      "pinned": false
+    },
+    {
+      "bigId": "9N4PC7GV1XGC",
+      "name": "Teardown: The Greenwash Gambit",
+      "category": "Action & adventure",
+      "image": "https://store-images.s-microsoft.com/image/apps.38548.13979152442873808.30a5458c-da7c-4a9f-9c0c-52b739061bbb.ea0aaf0b-0025-4564-a1f9-d742dacf953d",
+      "banner": "https://store-images.s-microsoft.com/image/apps.13119.13979152442873808.30a5458c-da7c-4a9f-9c0c-52b739061bbb.5a1ad4b8-50b0-4789-963f-49f96eb3d42a",
+      "gamePass": false,
+      "type": "dlc",
+      "group": "teardown",
+      "groupTitle": "Teardown",
+      "edition": "The Greenwash Gambit",
+      "parentBigId": "9MVDW9JCKL8Z",
       "pinned": false
     },
     {
@@ -27025,6 +27333,48 @@
       "pinned": false
     },
     {
+      "bigId": "9NTFSSSPBNS7",
+      "name": "Reserve Units",
+      "category": "Action & adventure",
+      "image": "https://store-images.s-microsoft.com/image/apps.37476.14419275001743936.152263cc-cd70-44db-88a7-a569b4013855.f8e5ace1-f219-4acf-9399-7564bf58e29e",
+      "banner": "https://store-images.s-microsoft.com/image/apps.18991.14419275001743936.152263cc-cd70-44db-88a7-a569b4013855.6a7fd9e0-d30e-46ae-b64a-035ba4c7f123",
+      "gamePass": false,
+      "type": "dlc",
+      "group": "isonzo",
+      "groupTitle": "Isonzo",
+      "edition": "",
+      "parentBigId": "9P892X2CCQ74",
+      "pinned": false
+    },
+    {
+      "bigId": "9PCF87BDTRFH",
+      "name": "Veteran Units",
+      "category": "Action & adventure",
+      "image": "https://store-images.s-microsoft.com/image/apps.1967.14171023868698126.0f8ee004-0bb4-478d-b312-72b89efa5e93.12da5af7-d97a-4c9f-a2a0-08f7501584ff",
+      "banner": "https://store-images.s-microsoft.com/image/apps.10873.14171023868698126.0f8ee004-0bb4-478d-b312-72b89efa5e93.d43224cc-7996-476d-a577-36776d973f01",
+      "gamePass": false,
+      "type": "dlc",
+      "group": "isonzo",
+      "groupTitle": "Isonzo",
+      "edition": "",
+      "parentBigId": "9P892X2CCQ74",
+      "pinned": false
+    },
+    {
+      "bigId": "9NFLBNMJTNFQ",
+      "name": "Hunt: Showdown 1896 - The Prodigal Daughter",
+      "category": "Shooter",
+      "image": "https://store-images.s-microsoft.com/image/apps.32438.13597278783525923.54bd8b5c-7de1-449f-aba4-16020c1a84b8.dc080469-7f59-40f2-a7d0-245787a772e0",
+      "banner": "https://store-images.s-microsoft.com/image/apps.15970.13597278783525923.54bd8b5c-7de1-449f-aba4-16020c1a84b8.df0b156e-bedd-4356-8cab-19498bd3e7f3",
+      "gamePass": false,
+      "type": "dlc",
+      "group": "hunt-showdown-1896",
+      "groupTitle": "Hunt: Showdown 1896",
+      "edition": "The Prodigal Daughter",
+      "parentBigId": "9NPRV0R4CS1Z",
+      "pinned": false
+    },
+    {
       "bigId": "9PH4JDNN6RR6",
       "name": "Construction Simulator - Kramer Pack",
       "category": "Simulation",
@@ -27072,34 +27422,6 @@
       "category": "Action & adventure",
       "image": "https://store-images.s-microsoft.com/image/apps.47593.14306683912714199.ea686d3e-6f66-408f-b83d-52b760055a8d.38921520-c646-4fb8-bdcb-768a7a74e566",
       "banner": "https://store-images.s-microsoft.com/image/apps.1658.14306683912714199.ea686d3e-6f66-408f-b83d-52b760055a8d.cf90d96b-4f40-4de9-90e1-f131e26c93d1",
-      "gamePass": false,
-      "type": "dlc",
-      "group": "isonzo-first-wave-edition",
-      "groupTitle": "Isonzo - First Wave Edition",
-      "edition": "",
-      "parentBigId": "9NB5N4V7R74K",
-      "pinned": false
-    },
-    {
-      "bigId": "9NTFSSSPBNS7",
-      "name": "Reserve Units",
-      "category": "Action & adventure",
-      "image": "https://store-images.s-microsoft.com/image/apps.37476.14419275001743936.152263cc-cd70-44db-88a7-a569b4013855.f8e5ace1-f219-4acf-9399-7564bf58e29e",
-      "banner": "https://store-images.s-microsoft.com/image/apps.18991.14419275001743936.152263cc-cd70-44db-88a7-a569b4013855.6a7fd9e0-d30e-46ae-b64a-035ba4c7f123",
-      "gamePass": false,
-      "type": "dlc",
-      "group": "isonzo-first-wave-edition",
-      "groupTitle": "Isonzo - First Wave Edition",
-      "edition": "",
-      "parentBigId": "9NB5N4V7R74K",
-      "pinned": false
-    },
-    {
-      "bigId": "9PCF87BDTRFH",
-      "name": "Veteran Units",
-      "category": "Action & adventure",
-      "image": "https://store-images.s-microsoft.com/image/apps.1967.14171023868698126.0f8ee004-0bb4-478d-b312-72b89efa5e93.12da5af7-d97a-4c9f-a2a0-08f7501584ff",
-      "banner": "https://store-images.s-microsoft.com/image/apps.10873.14171023868698126.0f8ee004-0bb4-478d-b312-72b89efa5e93.d43224cc-7996-476d-a577-36776d973f01",
       "gamePass": false,
       "type": "dlc",
       "group": "isonzo-first-wave-edition",
@@ -27372,6 +27694,20 @@
       "groupTitle": "Minecraft Dungeons",
       "edition": "Hidden Depths for Windows",
       "parentBigId": "9N8NJ74FZTG9",
+      "pinned": false
+    },
+    {
+      "bigId": "9NS4GRFFSZ4T",
+      "name": "Bus Simulator 21 Next Stop - MAN Bus Pack",
+      "category": "Simulation",
+      "image": "https://store-images.s-microsoft.com/image/apps.17917.14370384436178130.178246cc-8841-40be-b762-2b49f1ec5cbb.0338e8e7-ced5-4d7d-9fe6-8dbf017537ea",
+      "banner": "https://store-images.s-microsoft.com/image/apps.59561.14370384436178130.178246cc-8841-40be-b762-2b49f1ec5cbb.21be24dd-8785-4525-8912-ced1a918b077",
+      "gamePass": false,
+      "type": "dlc",
+      "group": "bus-simulator-21-next-stop",
+      "groupTitle": "Bus Simulator 21 Next Stop",
+      "edition": "MAN Bus Pack",
+      "parentBigId": "9PK97P54BWG2",
       "pinned": false
     },
     {
