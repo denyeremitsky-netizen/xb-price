@@ -254,7 +254,7 @@ def extract_best_offer(product, default_currency, now_dt):
     for sku_block in product.get("DisplaySkuAvailabilities") or []:
         for av in sku_block.get("Availabilities") or []:
             actions = av.get("Actions") or []
-            if "Purchase" not in actions and "PreOrder" not in actions:
+            if "Purchase" not in actions:
                 continue
             price_info = (av.get("OrderManagementData") or {}).get("Price") or {}
             try:
@@ -376,7 +376,7 @@ def extract_platform_meta(product):
             actions = set(av.get("Actions") or [])
             allowed = ((av.get("Conditions") or {}).get("ClientConditions") or {}).get("AllowedPlatforms") or []
             is_install = bool(actions & {"Install", "Launch", "Fulfill"})
-            is_purchase = "Purchase" in actions or "PreOrder" in actions
+            is_purchase = "Purchase" in actions
             for plat in allowed:
                 if isinstance(plat, dict) and plat.get("PlatformName"):
                     pname = str(plat["PlatformName"]).strip().lower()

@@ -88,7 +88,7 @@
                     </button>
 
                     <!-- Desktop Search Input -->
-                    <div class="hidden md:block relative w-full max-w-[260px] lg:max-w-[300px]">
+                    <div class="search-wrapper hidden md:block relative w-full max-w-[260px] lg:max-w-[300px]">
                         <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
                         </svg>
@@ -108,6 +108,7 @@
                                 <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
                             </svg>
                         </button>
+                        <div id="searchSuggestionsDesktop" class="search-suggestions hidden absolute left-0 right-0 top-full mt-2 max-h-80 overflow-y-auto rounded-xl bg-[#161616] border border-border shadow-2xl z-50"></div>
                     </div>
                 </div>
 
@@ -235,7 +236,7 @@
             </div>
 
             <!-- Search Row (Mobile expandable) -->
-            <div id="mobileSearchRow" class="hidden md:hidden mt-2.5 relative">
+            <div id="mobileSearchRow" class="search-wrapper hidden md:hidden mt-2.5 relative">
                 <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
                 </svg>
@@ -255,6 +256,7 @@
                         <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
                     </svg>
                 </button>
+                <div id="searchSuggestionsMobile" class="search-suggestions hidden absolute left-0 right-0 top-full mt-2 max-h-80 overflow-y-auto rounded-xl bg-[#161616] border border-border shadow-2xl z-50"></div>
             </div>
 
             <!-- Navigation Tabs -->
@@ -302,6 +304,8 @@
                 ></select>
             </div>
         </div>
+
+        <div id="searchTypeTabs" class="hidden items-center gap-2" role="tablist"></div>
 
         <!-- Games Grid -->
         <div id="gamesGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4"></div>
@@ -355,7 +359,6 @@
                 <div class="relative z-10 space-y-2.5">
                     <div id="modalBadges" class="flex flex-wrap items-center gap-1.5"></div>
                     <h2 id="modalTitle" class="text-xl sm:text-2xl font-extrabold text-white leading-tight"></h2>
-                    <p id="modalReleaseDateHint" class="hidden"></p>
 
                     <div class="flex flex-wrap items-center gap-2 pt-1">
                         <button id="modalFavBtn" type="button"></button>
@@ -553,7 +556,6 @@
             const ICON_LAYERS = `<svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`;
             const ICON_CHECK = `<svg class="w-3.5 h-3.5 text-xbox-light shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
             const ICON_EXT = `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`;
-            const ICON_CALENDAR = `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`;
 
             function pluralWord(n, one, few, many) {
                 const mod10 = n % 10;
@@ -572,6 +574,10 @@
                     currencyLabel: 'Валюта',
                     langLabel: 'Язык',
                     search: 'Поиск игр',
+                    searchGames: (n) => `Игры (${n})`,
+                    searchDlc: (n) => `DLC (${n})`,
+                    searchSuggestionGame: 'Игра',
+                    searchSuggestionDlc: 'DLC',
                     tabAll: 'Все игры',
                     tabDeals: 'Скидки',
                     tabNewDeals: 'Новые',
@@ -596,8 +602,6 @@
                     dlcsTitle: (n) => `Дополнения (DLC) · ${n}`,
                     dlcIncluded: 'Входит в комплект',
                     dlcSoldSeparately: 'Покупается отдельно',
-                    preorderBadge: 'Предзаказ',
-                    releaseDateLabel: (d) => `Релиз: ${d}`,
                     showingOf: (shown, total) => `Показано ${shown} из ${total}`,
                     showMoreBtn: (n) => `Показать ещё ${n}`,
                     resultsCount: (n) => `Найдено: ${n}`,
@@ -657,6 +661,10 @@
                     currencyLabel: 'Валюта',
                     langLabel: 'Мова',
                     search: 'Пошук ігор',
+                    searchGames: (n) => `Ігри (${n})`,
+                    searchDlc: (n) => `DLC (${n})`,
+                    searchSuggestionGame: 'Гра',
+                    searchSuggestionDlc: 'DLC',
                     tabAll: 'Усі ігри',
                     tabDeals: 'Знижки',
                     tabNewDeals: 'Нові',
@@ -681,8 +689,6 @@
                     dlcsTitle: (n) => `Доповнення (DLC) · ${n}`,
                     dlcIncluded: 'Входить до комплекту',
                     dlcSoldSeparately: 'Купується окремо',
-                    preorderBadge: 'Передзамовлення',
-                    releaseDateLabel: (d) => `Реліз: ${d}`,
                     showingOf: (shown, total) => `Показано ${shown} із ${total}`,
                     showMoreBtn: (n) => `Показати ще ${n}`,
                     resultsCount: (n) => `Знайдено: ${n}`,
@@ -742,6 +748,10 @@
                     currencyLabel: 'Currency',
                     langLabel: 'Language',
                     search: 'Search games',
+                    searchGames: (n) => `Games (${n})`,
+                    searchDlc: (n) => `DLC (${n})`,
+                    searchSuggestionGame: 'Game',
+                    searchSuggestionDlc: 'DLC',
                     tabAll: 'All Games',
                     tabDeals: 'Deals',
                     tabNewDeals: 'New Drops',
@@ -766,8 +776,6 @@
                     dlcsTitle: (n) => `Add-ons (DLC) · ${n}`,
                     dlcIncluded: 'Included',
                     dlcSoldSeparately: 'Sold separately',
-                    preorderBadge: 'Pre-order',
-                    releaseDateLabel: (d) => `Release: ${d}`,
                     showingOf: (shown, total) => `Showing ${shown} of ${total}`,
                     showMoreBtn: (n) => `Show ${n} more`,
                     resultsCount: (n) => `Results: ${n}`,
@@ -862,6 +870,7 @@
                 lang: ['ru', 'ua', 'en'].includes(savedLang) ? savedLang : 'ru',
                 tab: 'all',
                 search: '',
+                searchType: 'game',
                 genre: 'all',
                 budget: 'all',
                 bestMode: savedBestMode,
@@ -908,6 +917,17 @@
                 const found = getAllDisplayCurrencies().find(c => c.currency === code);
                 if (found) return found;
                 return { code, currency: code, symbol: code, rateFromUSD: state.liveRates[code] || 1 };
+            }
+
+            function getNormalizedAlert(gameId) {
+                const stored = state.alerts[gameId];
+                if (typeof stored === 'number' && Number.isFinite(stored)) {
+                    return { amount: stored, currency: getDisplayCurrencyObj().currency };
+                }
+                if (!stored || typeof stored !== 'object') return null;
+                const amount = Number(stored.amount);
+                if (!Number.isFinite(amount) || typeof stored.currency !== 'string' || !stored.currency) return null;
+                return { amount, currency: stored.currency };
             }
 
             function getRateForCurrency(code) {
@@ -1180,25 +1200,6 @@
                 }).format(d);
             }
 
-            function formatReleaseDate(raw) {
-                const s = String(raw || '').trim();
-                const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
-                if (m) {
-                    const y = Number(m[1]), mo = Number(m[2]), da = Number(m[3]);
-                    if (y < 1980 || y >= 2090) return '';
-                    const localDt = new Date(y, mo - 1, da);
-                    if (isNaN(localDt.getTime())) return '';
-                    return new Intl.DateTimeFormat(state.lang === 'en' ? 'en-GB' : 'ru-RU', {
-                        day: '2-digit', month: '2-digit', year: 'numeric'
-                    }).format(localDt);
-                }
-                const d = parseDateSafe(s);
-                if (!d || d.getUTCFullYear() < 1980 || d.getUTCFullYear() >= 2090) return '';
-                return new Intl.DateTimeFormat(state.lang === 'en' ? 'en-GB' : 'ru-RU', {
-                    day: '2-digit', month: '2-digit', year: 'numeric'
-                }).format(d);
-            }
-
             function formatUpdatedShort(raw) {
                 const d = parseDateSafe(raw);
                 if (!d) return String(raw || '');
@@ -1370,6 +1371,62 @@
                 document.querySelectorAll('.clear-search-btn').forEach(btn => {
                     btn.classList.toggle('hidden', !hasText);
                     btn.classList.toggle('flex', hasText);
+                });
+            }
+
+            function closeSearchSuggestions() {
+                let wasOpen = false;
+                document.querySelectorAll('.search-suggestions').forEach(el => {
+                    wasOpen = wasOpen || !el.classList.contains('hidden');
+                    el.classList.add('hidden');
+                    el.innerHTML = '';
+                });
+                return wasOpen;
+            }
+
+            function renderSearchSuggestions() {
+                const query = state.search.trim().toLocaleLowerCase();
+                const containers = document.querySelectorAll('.search-suggestions');
+                if (query.length < 2) {
+                    closeSearchSuggestions();
+                    return;
+                }
+
+                const matches = gamesList
+                    .filter(game => game.title.toLocaleLowerCase().includes(query) ||
+                        (game.bigId && game.bigId.toLocaleLowerCase().includes(query)))
+                    .sort((a, b) => {
+                        const aStarts = a.title.toLocaleLowerCase().startsWith(query);
+                        const bStarts = b.title.toLocaleLowerCase().startsWith(query);
+                        return Number(bStarts) - Number(aStarts) || a.title.localeCompare(b.title);
+                    })
+                    .slice(0, 8);
+
+                if (matches.length === 0) {
+                    closeSearchSuggestions();
+                    return;
+                }
+
+                const html = matches.map(game => {
+                    const thumb = game.image
+                        ? `<img src="${escapeHtml(game.image)}" alt="" loading="lazy" decoding="async" class="w-10 h-10 rounded-lg object-cover shrink-0" onerror="this.style.display='none';">`
+                        : `<span class="w-10 h-10 rounded-lg bg-gradient-to-br ${escapeHtml(game.gradient)} flex items-center justify-center text-[10px] font-black text-white/70 shrink-0">${escapeHtml(game.initials)}</span>`;
+                    const typeLabel = game.itemType === 'dlc' ? t('searchSuggestionDlc') : t('searchSuggestionGame');
+                    return `
+                        <button type="button" role="option" data-suggestion-id="${escapeHtml(game.id)}"
+                            class="w-full flex items-center gap-3 p-2.5 text-left hover:bg-elevated transition">
+                            ${thumb}
+                            <span class="min-w-0">
+                                <span class="block text-xs font-semibold text-white line-clamp-2">${escapeHtml(game.title)}</span>
+                                <span class="block mt-0.5 text-[10px] font-medium text-gray-400">${escapeHtml(typeLabel)}</span>
+                            </span>
+                        </button>
+                    `;
+                }).join('');
+
+                containers.forEach(el => {
+                    el.innerHTML = html;
+                    el.classList.remove('hidden');
                 });
             }
 
@@ -1548,7 +1605,7 @@
                 renderBudgetChips();
             }
 
-            function buildCardEntries(regionObj, displayObj) {
+            function buildCardEntries(regionObj, displayObj, searchType = state.searchType) {
                 const q = state.search.trim().toLowerCase();
                 const tier = state.budget !== 'all' ? BUDGET_TIERS_PLN.find(b => b.id === state.budget) : null;
                 const maxDisplay = (tier && tier.pln !== null) ? plnToSelectedCurrency(tier.pln) : null;
@@ -1576,6 +1633,17 @@
                 if (state.tab === 'wishlist') {
                     return gamesList
                         .filter(g => state.wishlist.includes(g.id))
+                        .filter(g => !q || (searchType === 'dlc' ? g.itemType === 'dlc' : g.itemType !== 'dlc'))
+                        .filter(g => matchesEdition(g, ''))
+                        .map(g => {
+                            const grp = groupByGameId.get(g.id);
+                            return { game: g, displayTitle: g.title, editionCount: grp ? grp.editions.length : 1 };
+                        });
+                }
+
+                if (q && searchType === 'dlc') {
+                    return gamesList
+                        .filter(g => g.itemType === 'dlc')
                         .filter(g => matchesEdition(g, ''))
                         .map(g => ({ game: g, displayTitle: g.title, editionCount: 1 }));
                 }
@@ -1595,6 +1663,37 @@
                 return entries;
             }
 
+            function renderSearchTypeTabs(regionObj, displayObj) {
+                const container = document.getElementById('searchTypeTabs');
+                if (!state.search.trim()) {
+                    state.searchType = 'game';
+                    container.classList.add('hidden');
+                    container.classList.remove('flex');
+                    container.innerHTML = '';
+                    return;
+                }
+
+                const gameCount = buildCardEntries(regionObj, displayObj, 'game').length;
+                const dlcCount = buildCardEntries(regionObj, displayObj, 'dlc').length;
+                if (state.searchType === 'game' && gameCount === 0 && dlcCount > 0) state.searchType = 'dlc';
+                if (state.searchType === 'dlc' && dlcCount === 0 && gameCount > 0) state.searchType = 'game';
+
+                const tabs = [
+                    { type: 'game', label: t('searchGames')(gameCount) },
+                    { type: 'dlc', label: t('searchDlc')(dlcCount) }
+                ];
+                container.innerHTML = tabs.map(({ type, label }) => `
+                    <button type="button" role="tab" aria-selected="${state.searchType === type}" data-search-type="${type}"
+                        class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer border ${
+                            state.searchType === type
+                                ? 'bg-xbox text-white border-xbox-light shadow-md shadow-xbox/25'
+                                : 'bg-card hover:bg-elevated text-gray-300 border-border'
+                        }">${escapeHtml(label)}</button>
+                `).join('');
+                container.classList.remove('hidden');
+                container.classList.add('flex');
+            }
+
             function renderGames() {
                 const grid = document.getElementById('gamesGrid');
                 const empty = document.getElementById('emptyState');
@@ -1610,6 +1709,7 @@
                 };
 
                 if (state.liveLoadFailed) {
+                    renderSearchTypeTabs(regionObj, displayObj);
                     document.getElementById('emptyTitle').textContent = t('loadErrorTitle');
                     document.getElementById('emptyDesc').textContent = t('loadErrorDesc');
                     updateResultCounter(0);
@@ -1620,6 +1720,7 @@
                     return;
                 }
 
+                renderSearchTypeTabs(regionObj, displayObj);
                 const entries = buildCardEntries(regionObj, displayObj);
 
                 if (state.sort === 'discount') {
@@ -1683,7 +1784,6 @@
                 grid.innerHTML = visibleEntries.map(({ game, displayTitle, editionCount }) => {
                     const active = getActiveOfferForCard(game, regionObj);
                     const isFav = state.wishlist.includes(game.id);
-                    const badgeDiscount = active ? active.discount : 0;
                     const atlHit = active ? isRegionAtl(game, active.region.code, active) : false;
                     const saleMeta = active && active.discount > 0 ? getSaleEndMeta(active.end) : null;
 
@@ -1693,42 +1793,25 @@
 
                     let priceBlockHtml = '';
                     if (!active) {
-                        priceBlockHtml = `
-                            <div class="text-xs font-semibold text-gray-500">${escapeHtml(t('noDirectStore'))}</div>
-                            <div class="text-[10px] text-transparent select-none">-</div>
-                        `;
-                    } else if (active.isBestMode) {
-                        const conv = convertUsdToCurrency(active.usdCurrent, displayObj);
-                        const orig = convertUsdToCurrency(active.usdOriginal, displayObj);
-                        const vsPl = active.region.code !== 'PL' ? getSavingsVsPL(game, conv, displayObj) : null;
-                        const subText = vsPl && vsPl.pct < 0
-                            ? `<span class="text-xbox-light font-semibold">${escapeHtml(t('vsPlShort')(vsPl.pct))}</span>`
-                            : (active.discount > 0 ? `<span class="text-gray-500 line-through">${escapeHtml(formatMoney(orig, displayObj))}</span>` : `<span class="text-transparent select-none">-</span>`);
-                        priceBlockHtml = `
-                            <div class="flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-white">
-                                ${getFlagSvg(active.region.code, 'w-3.5 h-[10px]')}
-                                <span class="truncate">${escapeHtml(formatMoney(conv, displayObj))}</span>
-                            </div>
-                            <div class="text-[10px] sm:text-[11px] truncate">${subText}</div>
-                        `;
-                    } else if (!active.isFallback) {
-                        const conv = convertUsdToCurrency(active.usdCurrent, displayObj);
-                        const orig = convertUsdToCurrency(active.usdOriginal, displayObj);
-                        priceBlockHtml = `
-                            <div class="text-xs sm:text-sm font-extrabold text-white">${escapeHtml(formatMoney(conv, displayObj))}</div>
-                            ${active.discount > 0
-                                ? `<div class="text-[10px] sm:text-[11px] text-gray-500 line-through">${escapeHtml(formatMoney(orig, displayObj))}</div>`
-                                : `<div class="text-[10px] sm:text-[11px] text-transparent select-none">-</div>`
-                            }
-                        `;
+                        priceBlockHtml = `<div class="text-xs font-semibold text-gray-500">${escapeHtml(t('noDirectStore'))}</div>`;
                     } else {
-                        const bestConv = convertUsdToCurrency(active.usdCurrent, displayObj);
+                        const currentPrice = convertUsdToCurrency(active.usdCurrent, displayObj);
+                        const originalPrice = convertUsdToCurrency(active.usdOriginal, displayObj);
+                        const vsPl = active.isBestMode && active.region.code !== 'PL'
+                            ? getSavingsVsPL(game, currentPrice, displayObj)
+                            : null;
+                        const contextHtml = active.isFallback && !state.bestMode
+                            ? `<div class="text-[10px] text-gray-500">${escapeHtml(t('noPriceInRegion'))} ${escapeHtml(regionObj.code)} · ${escapeHtml(t('bestShort'))} ${escapeHtml(active.region.code)}</div>`
+                            : (vsPl && vsPl.pct < 0
+                                ? `<div class="text-[10px] font-semibold text-xbox-light">${escapeHtml(t('vsPlShort')(vsPl.pct))}</div>`
+                                : '');
                         priceBlockHtml = `
-                            <div class="text-[11px] sm:text-xs font-semibold text-gray-400">${escapeHtml(t('noPriceInRegion'))} ${escapeHtml(regionObj.code)}</div>
-                            <div class="flex items-center gap-1 text-[10px] sm:text-[11px] font-bold text-xbox-light">
-                                <span>${escapeHtml(t('bestShort'))}</span>
-                                ${getFlagSvg(active.region.code, 'w-3 h-[8px]')}
-                                <span>${escapeHtml(formatMoney(bestConv, displayObj))}</span>
+                            ${contextHtml}
+                            <div class="flex items-center gap-1 min-w-0 whitespace-nowrap">
+                                ${active.discount > 0 ? `<span class="text-[9px] sm:text-[10px] text-gray-500 line-through shrink-0">${escapeHtml(formatMoney(originalPrice, displayObj))}</span>` : ''}
+                                ${active.isBestMode ? getFlagSvg(active.region.code, 'w-3 h-[8px]') : ''}
+                                <span class="text-[11px] sm:text-xs font-extrabold text-white truncate min-w-0">${escapeHtml(formatMoney(currentPrice, displayObj))}</span>
+                                ${active.discount > 0 ? `<span class="px-1 py-0.5 rounded bg-xbox-light text-white text-[9px] sm:text-[10px] font-extrabold leading-none shrink-0">-${active.discount}%</span>` : ''}
                             </div>
                         `;
                     }
@@ -1752,7 +1835,7 @@
                     return `
                         <article
                             data-id="${escapeHtml(game.id)}"
-                            class="game-card group bg-card hover:bg-elevated border border-border hover:border-xbox-light/60 rounded-2xl overflow-hidden flex flex-col transition-all duration-200 cursor-pointer"
+                            class="game-card group bg-card hover:bg-elevated border border-border hover:border-xbox-light/60 rounded-2xl overflow-hidden flex flex-col h-full transition-all duration-200 cursor-pointer"
                         >
                             <div class="relative aspect-[3/4] sm:aspect-[4/5] bg-gradient-to-br ${escapeHtml(game.gradient)} flex items-center justify-center overflow-hidden">
                                 <span class="text-3xl sm:text-4xl font-black text-white/15 tracking-tighter select-none">${escapeHtml(game.initials)}</span>
@@ -1760,7 +1843,6 @@
                                 <div class="absolute inset-0 bg-gradient-to-t from-[#161616]/85 via-transparent to-black/25 pointer-events-none"></div>
 
                                 <div class="absolute top-2 left-2 z-10 flex flex-col items-start gap-1">
-                                    ${badgeDiscount > 0 ? `<span class="px-1.5 py-0.5 rounded-md bg-xbox-light text-white text-[11px] font-extrabold leading-none shadow">-${badgeDiscount}%</span>` : ''}
                                     ${atlHit ? `<span class="px-1.5 py-0.5 rounded-md bg-atl text-black text-[10px] font-extrabold leading-none tracking-wide shadow">ATL</span>` : ''}
                                 </div>
 
@@ -1778,18 +1860,17 @@
                                 <div class="absolute bottom-2 left-2 right-2 z-10 flex items-end justify-between gap-1">
                                     <div class="flex flex-wrap items-center gap-1 min-w-0">
                                         ${game.gamePass ? `<span class="px-1.5 py-0.5 rounded bg-xbox text-white text-[9px] font-bold uppercase tracking-wider shadow">Game Pass</span>` : ''}
-                                        ${game.preorder ? `<span class="px-1.5 py-0.5 rounded bg-ms-blue text-slate-950 text-[9px] font-extrabold uppercase tracking-wider shadow">${escapeHtml(t('preorderBadge'))}</span>` : ''}
                                     </div>
                                     ${endBadgeHtml}
                                 </div>
                             </div>
 
-                            <div class="p-2.5 sm:p-3 flex-1 flex flex-col justify-between gap-2">
+                            <div class="p-2.5 sm:p-3 flex-1 flex flex-col gap-2">
                                 <div class="space-y-1.5">
                                     <h3 class="text-xs sm:text-sm font-bold text-white line-clamp-2 leading-snug">${escapeHtml(displayTitle)}</h3>
                                     ${compatHtml}
                                 </div>
-                                <div class="pt-1.5 border-t border-border/60">
+                                <div class="mt-auto pt-1.5 border-t border-border/60">
                                     ${priceBlockHtml}
                                 </div>
                             </div>
@@ -1872,7 +1953,6 @@
 
                     const metaPills = [
                         ed.gamePass ? `<span class="text-[10px] font-semibold text-xbox-light">Game Pass</span>` : '',
-                        ed.preorder ? `<span class="text-[10px] font-semibold text-ms-blue">${escapeHtml(t('preorderBadge'))}</span>` : '',
                         ed.xpa ? `<span class="text-[10px] text-gray-400">Play Anywhere</span>` : '',
                         edIsFav ? `<span class="text-[10px] text-red-400">♥</span>` : ''
                     ].filter(Boolean).join(`<span class="text-gray-600 text-[10px]">·</span>`);
@@ -2087,7 +2167,6 @@
                 const currAtl = p.available ? isRegionAtl(game, regionObj.code, p) : false;
                 document.getElementById('modalBadges').innerHTML = `
                     ${currAtl ? `<span class="px-2 py-0.5 rounded-md bg-atl text-black text-[11px] font-extrabold">ATL</span>` : ''}
-                    ${game.preorder ? `<span class="px-2 py-0.5 rounded-md bg-ms-blue text-slate-950 text-[11px] font-extrabold uppercase">${escapeHtml(t('preorderBadge'))}</span>` : ''}
                     ${game.category ? `<span class="px-2 py-0.5 rounded-md bg-black/55 border border-white/15 text-gray-200 text-[11px] font-semibold">${escapeHtml(game.category)}</span>` : ''}
                     ${game.gamePass ? `<span class="px-2 py-0.5 rounded-md bg-xbox text-white text-[11px] font-bold uppercase">Game Pass</span>` : ''}
                     ${buildPlatformBadge(game.platform)}
@@ -2096,16 +2175,6 @@
 
                 const modalTitleText = (group && group.editions.length > 1) ? group.displayTitle : game.title;
                 document.getElementById('modalTitle').textContent = modalTitleText;
-
-                const releaseHintEl = document.getElementById('modalReleaseDateHint');
-                const releaseStr = (game.preorder && game.releaseDate) ? formatReleaseDate(game.releaseDate) : '';
-                if (releaseStr) {
-                    releaseHintEl.innerHTML = `${ICON_CALENDAR}<span>${escapeHtml(t('releaseDateLabel')(releaseStr))}</span>`;
-                    releaseHintEl.className = 'inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-ms-blue';
-                } else {
-                    releaseHintEl.textContent = '';
-                    releaseHintEl.className = 'hidden';
-                }
 
                 renderEditionPicker(group, game, regionObj, displayObj);
                 updateModalFavBtn(isFav);
@@ -2243,8 +2312,9 @@
                 const input = document.getElementById('targetPriceInput');
                 const suggestion = Math.max(1, Math.round((suggestionBase || 100) * 0.8));
                 input.placeholder = `${t('alertPlaceholder')} ${suggestion}`;
-                input.value = state.alerts[game.id] !== undefined ? state.alerts[game.id] : '';
-                updateActiveAlertUI(game.id, displayObj);
+                const alert = getNormalizedAlert(game.id);
+                input.value = alert ? alert.amount : '';
+                updateActiveAlertUI(game.id);
 
                 const modal = document.getElementById('gameModal');
                 const wasHidden = modal.classList.contains('hidden');
@@ -2266,8 +2336,6 @@
                 dlcSection.classList.add('hidden');
                 dlcTitle.textContent = '';
                 dlcList.innerHTML = '';
-                const relHint = document.getElementById('modalReleaseDateHint');
-                if (relHint) { relHint.textContent = ''; relHint.className = 'hidden'; }
                 const bannerImg = document.getElementById('modalBannerImg');
                 bannerImg.removeAttribute('src');
                 bannerImg.alt = '';
@@ -2296,11 +2364,12 @@
                 `;
             }
 
-            function updateActiveAlertUI(gameId, currencyObj) {
+            function updateActiveAlertUI(gameId) {
                 const row = document.getElementById('activeAlertRow');
-                const val = state.alerts[gameId];
-                if (val !== undefined) {
-                    document.getElementById('activeAlertText').textContent = `${t('alertActive')} ${val} ${currencyObj.symbol}`;
+                const alert = getNormalizedAlert(gameId);
+                if (alert) {
+                    document.getElementById('activeAlertText').textContent =
+                        `${t('alertActive')} ${alert.amount} ${getCurrencyObj(alert.currency).symbol}`;
                     row.classList.remove('hidden');
                     row.classList.add('flex');
                 } else {
@@ -2482,8 +2551,6 @@
                             banner: (info && (info.banner || info.image)) || '',
                             category: (info && (info.category || info.genre)) || '',
                             gamePass: Boolean(info && (info.gamePass || info.gamepass || info.isGamePass)),
-                            preorder: Boolean(info && (info.preorder || info.preOrder || info.isPreorder)),
-                            releaseDate: (info && info.releaseDate) ? String(info.releaseDate) : '',
                             includes: Array.isArray(info && info.includes) ? info.includes.map(x => String(x).toUpperCase()) : [],
                             includedIn: Array.isArray(info && info.includedIn) ? info.includedIn.map(x => String(x).toUpperCase()) : [],
                             xpa,
@@ -2517,6 +2584,7 @@
                 renderGenreSelect();
                 renderBudgetChips();
                 renderGames();
+                renderSearchSuggestions();
                 if (state.selectedGameId) openModal(state.selectedGameId);
             }
 
@@ -2624,6 +2692,24 @@
             document.addEventListener('click', (e) => {
                 if (!profileMenuWrapper.contains(e.target)) closeProfileMenu();
                 if (!editionPickerWrapper.contains(e.target)) closeEditionDropdown();
+                if (!e.target.closest('.search-wrapper')) closeSearchSuggestions();
+            });
+
+            document.getElementById('searchTypeTabs').addEventListener('click', e => {
+                const button = e.target.closest('button[data-search-type]');
+                if (!button || button.dataset.searchType === state.searchType) return;
+                state.searchType = button.dataset.searchType;
+                state.visibleCount = VISIBLE_STEP;
+                renderGames();
+            });
+
+            document.querySelectorAll('.search-suggestions').forEach(container => {
+                container.addEventListener('click', e => {
+                    const button = e.target.closest('button[data-suggestion-id]');
+                    if (!button) return;
+                    closeSearchSuggestions();
+                    openModal(button.dataset.suggestionId);
+                });
             });
 
             document.getElementById('headerWishlistBtn').addEventListener('click', () => {
@@ -2648,9 +2734,11 @@
                 state.genre = 'all';
                 state.budget = 'all';
                 state.search = '';
+                state.searchType = 'game';
                 state.visibleCount = VISIBLE_STEP;
                 document.querySelectorAll('.search-input').forEach(i => { i.value = ''; });
                 syncClearSearchButtons();
+                closeSearchSuggestions();
                 setMobileSearchOpen(false);
                 renderTabs();
                 renderGenreSelect();
@@ -2682,6 +2770,7 @@
                 localStorage.setItem(KEYS.lang, state.lang);
                 applyTranslations();
                 renderGames();
+                renderSearchSuggestions();
                 if (state.selectedGameId) openModal(state.selectedGameId);
             });
 
@@ -2694,7 +2783,9 @@
                     });
                     syncClearSearchButtons();
                     renderGames();
+                    renderSearchSuggestions();
                 });
+                inp.addEventListener('focus', renderSearchSuggestions);
             });
 
             document.querySelectorAll('.clear-search-btn').forEach(btn => {
@@ -2768,6 +2859,7 @@
             });
             document.addEventListener('keydown', e => {
                 if (e.key === 'Escape') {
+                    if (closeSearchSuggestions()) return;
                     if (!editionDropdownMenu.classList.contains('hidden')) {
                         closeEditionDropdown();
                         return;
@@ -2786,9 +2878,12 @@
                 if (!state.selectedGameId) return;
                 const val = parseFloat(document.getElementById('targetPriceInput').value);
                 if (isNaN(val) || val <= 0) return;
-                state.alerts[state.selectedGameId] = Number(val.toFixed(2));
+                state.alerts[state.selectedGameId] = {
+                    amount: Number(val.toFixed(2)),
+                    currency: getDisplayCurrencyObj().currency
+                };
                 localStorage.setItem(KEYS.alerts, JSON.stringify(state.alerts));
-                updateActiveAlertUI(state.selectedGameId, getDisplayCurrencyObj());
+                updateActiveAlertUI(state.selectedGameId);
                 showToast(t('alertSaved'));
             });
 
@@ -2797,7 +2892,7 @@
                 delete state.alerts[state.selectedGameId];
                 localStorage.setItem(KEYS.alerts, JSON.stringify(state.alerts));
                 document.getElementById('targetPriceInput').value = '';
-                updateActiveAlertUI(state.selectedGameId, getDisplayCurrencyObj());
+                updateActiveAlertUI(state.selectedGameId);
                 showToast(t('alertRemoved'));
             });
 
