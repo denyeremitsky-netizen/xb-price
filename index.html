@@ -4,7 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>XB Price</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%230E0E0E'/%3E%3Ccircle cx='18' cy='7.5' r='6.2' fill='%23FFB900'/%3E%3Ccircle cx='7.5' cy='18' r='6.2' fill='%2300A4EF'/%3E%3Ccircle cx='28.5' cy='18' r='6.2' fill='%23F25022'/%3E%3Ccircle cx='18' cy='28.5' r='6.2' fill='%237FBA00'/%3E%3C/svg%3E">
+    <meta name="theme-color" content="#0b0f0c">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -69,7 +71,7 @@
     <!-- Header -->
     <header class="sticky top-0 z-40 bg-[#0E0E0E]/95 backdrop-blur-md border-b border-border">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3">
-            <!-- Top Bar: Search (Left) | Centered ABXY Logo (Center) | Wishlist & Menu (Right) -->
+            <!-- Top Bar: Search (Left) | Centered ABXY Logo (Center) | Menu (Right) -->
             <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-3">
                 <!-- Left: Desktop Search Input & Mobile Search Toggle -->
                 <div class="flex items-center justify-start min-w-0">
@@ -132,24 +134,8 @@
                     <span class="text-base sm:text-lg font-extrabold tracking-tight text-white whitespace-nowrap">XB Price</span>
                 </button>
 
-                <!-- Right: Wishlist Button & Hamburger Menu Button -->
+                <!-- Right: Hamburger Menu Button -->
                 <div class="relative flex items-center justify-end gap-1.5 sm:gap-2 shrink-0 justify-self-end" id="profileMenuWrapper">
-                    <button
-                        id="headerWishlistBtn"
-                        type="button"
-                        aria-label="Избранное"
-                        aria-pressed="false"
-                        class="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-card hover:bg-elevated border border-border text-gray-200 hover:text-white flex items-center justify-center transition cursor-pointer shrink-0"
-                    >
-                        <svg id="headerWishlistIcon" class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
-                        </svg>
-                        <span
-                            id="headerWishlistCount"
-                            class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-ms-red text-white text-[10px] font-extrabold leading-[18px] text-center shadow ring-2 ring-[#0E0E0E]"
-                        >0</span>
-                    </button>
-
                     <button
                         id="profileMenuBtn"
                         type="button"
@@ -231,6 +217,27 @@
                                 <span id="profileWishlistCount" class="px-2 py-0.5 rounded-md bg-black/35 text-xs font-bold text-xbox-light">0</span>
                             </button>
                         </div>
+                        <button
+                            id="bestModeBtn"
+                            type="button"
+                            aria-pressed="false"
+                            class="w-full inline-flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer"
+                        >
+                            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                            </svg>
+                            <span id="bestModeLabel"></span>
+                        </button>
+                        <button
+                            id="installAppBtn"
+                            type="button"
+                            class="hidden w-full items-center gap-2 px-3 py-2.5 rounded-xl bg-elevated hover:bg-border border border-border text-xs sm:text-sm font-semibold text-white transition cursor-pointer"
+                        >
+                            <svg class="w-4 h-4 text-gray-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>
+                            </svg>
+                            <span id="installAppLabel"></span>
+                        </button>
                     </div>
                 </div>
             </div>
@@ -259,44 +266,37 @@
                 <div id="searchSuggestionsMobile" class="search-suggestions hidden absolute left-0 right-0 top-full mt-2 max-h-80 overflow-y-auto rounded-xl bg-[#161616] border border-border shadow-2xl z-50"></div>
             </div>
 
-            <!-- Navigation Tabs -->
-            <nav class="mt-3 flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-0.5" aria-label="Primary navigation">
-                <button type="button" data-tab="all" class="nav-tab"></button>
-                <button type="button" data-tab="deals" class="nav-tab"></button>
-                <button type="button" data-tab="newDeals" class="nav-tab"></button>
-                <button type="button" data-tab="gamepass" class="nav-tab"></button>
-                <button type="button" data-tab="playAnywhere" class="nav-tab"></button>
-            </nav>
         </div>
     </header>
 
     <!-- Main Content -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-3.5">
-        <!-- Row 1: Budget Chips & Best Price Toggle -->
-        <div class="flex flex-wrap items-center justify-between gap-2.5">
-            <div id="budgetChips" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
-            <button
-                id="bestModeBtn"
-                type="button"
-                aria-pressed="false"
-                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap border transition cursor-pointer shrink-0"
-            >
-                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-                </svg>
-                <span id="bestModeLabel"></span>
-            </button>
-        </div>
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 pb-4 sm:pb-6 space-y-3.5">
+        <nav class="-mx-3 sm:-mx-6 lg:-mx-8 p-2.5 sm:px-6 lg:px-8 bg-[#0E0E0E] border-b border-border" role="tablist" aria-label="Primary navigation">
+            <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-card" style="background-color:#161616">
+                <button type="button" role="tab" data-tab="all" class="nav-tab" aria-label="Все игры">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                    <span></span>
+                </button>
+                <button type="button" role="tab" data-tab="deals" class="nav-tab" aria-label="Скидки">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 11 3.83A2 2 0 0 0 9.59 3H4a1 1 0 0 0-1 1v5.59A2 2 0 0 0 3.59 11l9.58 9.59a2 2 0 0 0 2.83 0l4.59-4.59a2 2 0 0 0 0-2.83Z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg>
+                    <span></span>
+                </button>
+                <button type="button" role="tab" data-tab="wishlist" class="nav-tab" aria-label="Избранное">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
 
-        <!-- Row 2: Counter + Sync Time, Genre Filter, Sort -->
+        <!-- Result counter, filters and sort -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <span id="resultCounter" class="text-xs sm:text-sm font-medium text-gray-300"></span>
             <div class="flex items-center gap-2 flex-wrap sm:flex-nowrap">
-                <select
-                    id="genreSelect"
-                    aria-label="Filter by genre"
-                    class="flex-1 sm:flex-none min-w-[140px] px-3 py-1.5 rounded-xl bg-card hover:bg-elevated border border-border text-xs sm:text-sm font-medium text-white focus:outline-none focus:border-xbox-light cursor-pointer transition"
-                ></select>
+                <button id="openFiltersBtn" type="button" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 min-w-[140px] px-3 py-1.5 rounded-xl bg-card hover:bg-elevated border border-border text-xs sm:text-sm font-medium text-white transition cursor-pointer">
+                    <svg class="w-4 h-4 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M2 14h4"/><path d="M10 8h4"/><path d="M18 16h4"/></svg>
+                    <span id="filterButtonLabel"></span>
+                    <span id="filterCount" class="hidden min-w-5 h-5 px-1 rounded-full bg-xbox text-white text-[10px] font-bold leading-5 text-center"></span>
+                </button>
                 <select
                     id="sortSelect"
                     aria-label="Sort games"
@@ -486,6 +486,38 @@
         </div>
     </div>
 
+    <div id="filterModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm items-end sm:items-center justify-center p-0 sm:p-6">
+        <section class="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl bg-[#161616] border border-border shadow-2xl p-4 sm:p-6 space-y-5" role="dialog" aria-modal="true" aria-labelledby="filterModalTitle">
+            <div class="flex items-center justify-between gap-3">
+                <h2 id="filterModalTitle" class="text-lg font-bold text-white"></h2>
+                <button id="closeFiltersBtn" type="button" class="w-8 h-8 rounded-lg bg-elevated hover:bg-border text-gray-300 flex items-center justify-center" aria-label="Close filters">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <label class="flex items-center gap-2 p-2.5 rounded-xl bg-elevated text-sm text-gray-200 cursor-pointer"><input id="filterNewDeals" type="checkbox" class="accent-xbox-light"><span id="filterNewDealsLabel"></span></label>
+                <label class="flex items-center gap-2 p-2.5 rounded-xl bg-elevated text-sm text-gray-200 cursor-pointer"><input id="filterGamePass" type="checkbox" class="accent-xbox-light"><span id="filterGamePassLabel"></span></label>
+                <label class="flex items-center gap-2 p-2.5 rounded-xl bg-elevated text-sm text-gray-200 cursor-pointer"><input id="filterPlayAnywhere" type="checkbox" class="accent-xbox-light"><span id="filterPlayAnywhereLabel"></span></label>
+            </div>
+            <div>
+                <h3 id="filterBudgetLabel" class="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-2"></h3>
+                <div class="grid grid-cols-2 gap-2">
+                    <label class="text-xs text-gray-400"><span id="filterFromLabel"></span><input id="filterPriceFrom" type="number" min="0" step="any" class="mt-1 w-full px-3 py-2 rounded-xl bg-elevated border border-border text-sm text-white focus:outline-none focus:border-xbox-light"></label>
+                    <label class="text-xs text-gray-400"><span id="filterToLabel"></span><input id="filterPriceTo" type="number" min="0" step="any" class="mt-1 w-full px-3 py-2 rounded-xl bg-elevated border border-border text-sm text-white focus:outline-none focus:border-xbox-light"></label>
+                </div>
+                <div id="budgetPresets" class="flex flex-wrap gap-2 mt-2"></div>
+            </div>
+            <div>
+                <label for="genreSelect" id="filterGenreLabel" class="block text-xs font-semibold uppercase tracking-wide text-gray-400 mb-2"></label>
+                <select id="genreSelect" aria-label="Filter by genre" class="w-full px-3 py-2 rounded-xl bg-elevated border border-border text-sm font-medium text-white focus:outline-none focus:border-xbox-light cursor-pointer transition"></select>
+            </div>
+            <div class="flex gap-2 pt-1">
+                <button id="resetFiltersBtn" type="button" class="flex-1 px-4 py-2.5 rounded-xl bg-elevated hover:bg-border text-sm font-semibold text-gray-200 transition"></button>
+                <button id="applyFiltersBtn" type="button" class="flex-1 px-4 py-2.5 rounded-xl bg-xbox hover:bg-xbox-light text-sm font-semibold text-white transition"></button>
+            </div>
+        </section>
+    </div>
+
     <!-- Toast Container -->
     <div id="toastContainer" class="fixed bottom-4 right-4 left-4 sm:left-auto z-[60] flex flex-col gap-2 pointer-events-none"></div>
 
@@ -584,6 +616,22 @@
                     tabGamePass: 'Game Pass',
                     tabPlayAnywhere: 'Xbox Play Anywhere',
                     tabWishlist: 'Избранное',
+                    filterTitle: 'Фильтр',
+                    filter: 'Фильтр',
+                    genre: 'Жанр',
+                    newGames: 'Новые',
+                    gamePassFilter: 'Game Pass',
+                    playAnywhereFilter: 'Play Anywhere',
+                    budgetLabel: 'Бюджет',
+                    from: 'От',
+                    to: 'До',
+                    resetFilters: 'Сбросить',
+                    applyFilters: 'Применить',
+                    close: 'Закрыть',
+                    invalidBudget: 'Цена «От» не может быть выше цены «До».',
+                    installApp: 'Установить приложение',
+                    iosInstallHelp: 'Чтобы установить приложение, нажмите «Поделиться», затем «На экран „Домой“».',
+                    installUnavailable: 'Установка приложения недоступна в этом браузере.',
                     budgetAll: 'Любой бюджет',
                     budgetUnder: 'До',
                     bestMode: 'Лучшая цена',
@@ -671,6 +719,22 @@
                     tabGamePass: 'Game Pass',
                     tabPlayAnywhere: 'Xbox Play Anywhere',
                     tabWishlist: 'Обране',
+                    filterTitle: 'Фільтр',
+                    filter: 'Фільтр',
+                    genre: 'Жанр',
+                    newGames: 'Нові',
+                    gamePassFilter: 'Game Pass',
+                    playAnywhereFilter: 'Play Anywhere',
+                    budgetLabel: 'Бюджет',
+                    from: 'Від',
+                    to: 'До',
+                    resetFilters: 'Скинути',
+                    applyFilters: 'Застосувати',
+                    close: 'Закрити',
+                    invalidBudget: 'Ціна «Від» не може бути вищою за ціну «До».',
+                    installApp: 'Встановити застосунок',
+                    iosInstallHelp: 'Щоб встановити застосунок, натисніть «Поділитися», а потім «На початковий екран».',
+                    installUnavailable: 'Встановлення застосунку недоступне в цьому браузері.',
                     budgetAll: 'Будь-який бюджет',
                     budgetUnder: 'До',
                     bestMode: 'Найкраща ціна',
@@ -758,6 +822,22 @@
                     tabGamePass: 'Game Pass',
                     tabPlayAnywhere: 'Xbox Play Anywhere',
                     tabWishlist: 'Wishlist',
+                    filterTitle: 'Filters',
+                    filter: 'Filter',
+                    genre: 'Genre',
+                    newGames: 'New',
+                    gamePassFilter: 'Game Pass',
+                    playAnywhereFilter: 'Play Anywhere',
+                    budgetLabel: 'Budget',
+                    from: 'From',
+                    to: 'To',
+                    resetFilters: 'Reset',
+                    applyFilters: 'Apply',
+                    close: 'Close',
+                    invalidBudget: 'The minimum price cannot be higher than the maximum price.',
+                    installApp: 'Install app',
+                    iosInstallHelp: 'To install the app, tap Share, then “Add to Home Screen”.',
+                    installUnavailable: 'App installation is not available in this browser.',
                     budgetAll: 'Any budget',
                     budgetUnder: 'Under',
                     bestMode: 'Best Price',
@@ -873,6 +953,11 @@
                 searchType: 'game',
                 genre: 'all',
                 budget: 'all',
+                priceMin: null,
+                priceMax: null,
+                newDealsOnly: false,
+                gamePassOnly: false,
+                playAnywhereOnly: false,
                 bestMode: savedBestMode,
                 sort: 'discount',
                 visibleCount: VISIBLE_STEP,
@@ -891,6 +976,8 @@
             let gameGroups = [];
             let groupByGameId = new Map();
             let chartInstance = null;
+            let filterDraft = null;
+            let deferredInstallPrompt = null;
 
             function t(key) {
                 return (I18N[state.lang] && I18N[state.lang][key]) || I18N.ru[key] || key;
@@ -1506,78 +1593,163 @@
                 document.getElementById('bestModeLabel').textContent = t('bestMode');
                 btn.setAttribute('aria-pressed', String(state.bestMode));
                 if (state.bestMode) {
-                    btn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap border transition cursor-pointer shrink-0 bg-xbox text-white border-xbox-light shadow-md shadow-xbox/25';
+                    btn.className = 'w-full inline-flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-xbox text-white';
                 } else {
-                    btn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap border transition cursor-pointer shrink-0 bg-card hover:bg-elevated text-gray-300 border-border';
+                    btn.className = 'w-full inline-flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-elevated hover:bg-border text-gray-300';
                 }
             }
 
             function renderTabs() {
                 const count = state.wishlist.length;
-                const isWishlistActive = state.tab === 'wishlist';
-
                 const wishlistCountEl = document.getElementById('profileWishlistCount');
                 if (wishlistCountEl) wishlistCountEl.textContent = count;
-
-                const headerWishlistBtn = document.getElementById('headerWishlistBtn');
-                const headerWishlistIcon = document.getElementById('headerWishlistIcon');
-                const headerWishlistCount = document.getElementById('headerWishlistCount');
-
-                if (headerWishlistBtn && headerWishlistIcon && headerWishlistCount) {
-                    headerWishlistBtn.setAttribute('aria-pressed', String(isWishlistActive));
-                    headerWishlistBtn.className = isWishlistActive
-                        ? 'relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-red-500/20 border border-red-400/60 text-red-400 flex items-center justify-center transition cursor-pointer shrink-0'
-                        : 'relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-card hover:bg-elevated border border-border text-gray-200 hover:text-white flex items-center justify-center transition cursor-pointer shrink-0';
-                    headerWishlistIcon.setAttribute('fill', isWishlistActive ? 'currentColor' : 'none');
-                    headerWishlistCount.textContent = count > 99 ? '99+' : String(count);
-                    headerWishlistCount.classList.toggle('hidden', count === 0);
-                }
 
                 const map = {
                     all: t('tabAll'),
                     deals: t('tabDeals'),
-                    newDeals: t('tabNewDeals'),
-                    gamepass: t('tabGamePass'),
-                    playAnywhere: t('tabPlayAnywhere')
+                    wishlist: t('tabWishlist')
                 };
                 document.querySelectorAll('.nav-tab').forEach(btn => {
                     const key = btn.dataset.tab;
-                    btn.textContent = map[key] || '';
+                    const active = key === state.tab;
+                    btn.querySelector('span').textContent = map[key] || '';
+                    btn.setAttribute('aria-label', map[key] || '');
+                    btn.setAttribute('aria-selected', String(active));
+                    btn.setAttribute('aria-pressed', String(active));
                     if (key === state.tab) {
-                        btn.className = 'nav-tab px-3 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer inline-flex items-center gap-1.5 bg-xbox text-white shadow-md shadow-xbox/25';
+                        const activeColor = key === 'all' ? '#00A4EF' : key === 'deals' ? '#7FBA00' : '#F25022';
+                        btn.className = 'nav-tab w-full min-w-0 px-1.5 py-2.5 sm:py-3 rounded-xl text-[11px] sm:text-sm font-semibold transition cursor-pointer inline-flex items-center justify-center gap-1.5 text-white';
+                        btn.style.backgroundColor = activeColor;
+                        btn.style.color = '#FFFFFF';
+                        btn.style.borderColor = 'transparent';
+                        btn.style.borderStyle = 'none';
+                        btn.style.boxShadow = 'none';
                     } else {
-                        btn.className = 'nav-tab px-3 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer inline-flex items-center gap-1.5 bg-card hover:bg-elevated text-gray-300 border border-border';
+                        btn.className = 'nav-tab w-full min-w-0 px-1.5 py-2.5 sm:py-3 rounded-xl text-[11px] sm:text-sm font-semibold transition cursor-pointer inline-flex items-center justify-center gap-1.5 bg-transparent text-gray-500';
+                        btn.style.backgroundColor = 'transparent';
+                        btn.style.color = '#6B7280';
+                        btn.style.borderColor = 'transparent';
+                        btn.style.borderStyle = 'none';
+                        btn.style.boxShadow = 'none';
                     }
                 });
             }
 
-            function renderBudgetChips() {
+            function getActiveFilterCount() {
+                return Number(state.newDealsOnly) + Number(state.gamePassOnly) + Number(state.playAnywhereOnly) +
+                    Number(state.budget !== 'all' || state.priceMin !== null || state.priceMax !== null) +
+                    Number(state.genre !== 'all');
+            }
+
+            function renderFilterButton() {
+                document.getElementById('filterButtonLabel').textContent = t('filter');
+                const badge = document.getElementById('filterCount');
+                const count = getActiveFilterCount();
+                badge.textContent = String(count);
+                badge.classList.toggle('hidden', count === 0);
+            }
+
+            function renderBudgetPresets() {
+                const container = document.getElementById('budgetPresets');
                 const displayObj = getDisplayCurrencyObj();
-                const container = document.getElementById('budgetChips');
-                container.innerHTML = BUDGET_TIERS_PLN.map(tier => {
-                    const active = state.budget === tier.id;
-                    const label = tier.pln === null
-                        ? t('budgetAll')
-                        : `${t('budgetUnder')} ${plnToSelectedCurrency(tier.pln).toLocaleString()} ${displayObj.symbol}`;
-                    return `
-                        <button
-                            type="button"
-                            data-budget="${tier.id}"
-                            class="budget-chip px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer border ${
-                                active
-                                    ? 'bg-xbox-light/15 border-xbox-light text-xbox-light'
-                                    : 'bg-card hover:bg-elevated border-border text-gray-300'
-                            }"
-                        >${escapeHtml(label)}</button>
-                    `;
+                container.innerHTML = BUDGET_TIERS_PLN.filter(tier => tier.pln !== null).map(tier => {
+                    const amount = plnToSelectedCurrency(tier.pln);
+                    const active = filterDraft && filterDraft.budget === tier.id;
+                    return `<button type="button" data-budget="${tier.id}" class="budget-preset px-2.5 py-1.5 rounded-lg text-xs font-semibold transition ${active ? 'bg-xbox/25 text-xbox-light' : 'bg-elevated text-gray-300 hover:bg-border'}">${escapeHtml(t('budgetUnder'))} ${amount.toLocaleString()} ${escapeHtml(displayObj.symbol)}</button>`;
                 }).join('');
+            }
+
+            function syncFilterControls() {
+                document.getElementById('filterNewDeals').checked = filterDraft.newDeals;
+                document.getElementById('filterGamePass').checked = filterDraft.gamePass;
+                document.getElementById('filterPlayAnywhere').checked = filterDraft.playAnywhere;
+                const selectedTier = BUDGET_TIERS_PLN.find(tier => tier.id === filterDraft.budget);
+                document.getElementById('filterPriceFrom').value = filterDraft.budget === 'all'
+                    ? (filterDraft.min ?? '')
+                    : '';
+                document.getElementById('filterPriceTo').value = selectedTier && selectedTier.pln !== null
+                    ? plnToSelectedCurrency(selectedTier.pln)
+                    : (filterDraft.max ?? '');
+                document.getElementById('genreSelect').value = filterDraft.genre;
+                renderBudgetPresets();
+            }
+
+            function openFilterModal() {
+                const selectedTier = BUDGET_TIERS_PLN.find(tier => tier.id === state.budget);
+                filterDraft = {
+                    newDeals: state.newDealsOnly,
+                    gamePass: state.gamePassOnly,
+                    playAnywhere: state.playAnywhereOnly,
+                    budget: state.budget,
+                    min: state.priceMin,
+                    max: selectedTier && selectedTier.pln !== null
+                        ? plnToSelectedCurrency(selectedTier.pln)
+                        : state.priceMax,
+                    genre: state.genre
+                };
+                syncFilterControls();
+                const modal = document.getElementById('filterModal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+
+            function closeFilterModal() {
+                const modal = document.getElementById('filterModal');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                filterDraft = null;
+            }
+
+            function applyFilterDraft() {
+                const minInput = document.getElementById('filterPriceFrom');
+                const maxInput = document.getElementById('filterPriceTo');
+                if (!minInput.checkValidity() || !maxInput.checkValidity()) {
+                    (minInput.validity.valid ? maxInput : minInput).reportValidity();
+                    return;
+                }
+                const minValue = minInput.value.trim();
+                const maxValue = maxInput.value.trim();
+                const min = minValue === '' ? null : Number(minValue);
+                const max = filterDraft.budget !== 'all'
+                    ? null
+                    : (maxValue === '' ? null : Number(maxValue));
+                if ((min !== null && !Number.isFinite(min)) || (max !== null && !Number.isFinite(max))) return;
+                if (min !== null && max !== null && min > max) {
+                    showToast(t('invalidBudget'));
+                    return;
+                }
+
+                state.newDealsOnly = filterDraft.newDeals;
+                state.gamePassOnly = filterDraft.gamePass;
+                state.playAnywhereOnly = filterDraft.playAnywhere;
+                state.budget = filterDraft.budget;
+                state.priceMin = state.budget === 'all' ? min : null;
+                state.priceMax = state.budget === 'all' ? max : null;
+                state.genre = filterDraft.genre;
+                state.visibleCount = VISIBLE_STEP;
+                closeFilterModal();
+                renderFilterButton();
+                renderGames();
             }
 
             function applyTranslations() {
                 document.documentElement.lang = t('htmlLang');
                 document.getElementById('profileMenuBtn').setAttribute('aria-label', t('profileAria'));
-                document.getElementById('headerWishlistBtn').setAttribute('aria-label', t('tabWishlist'));
                 document.getElementById('searchToggleBtn').setAttribute('aria-label', t('search'));
+                document.getElementById('genreSelect').setAttribute('aria-label', t('genre'));
+                document.getElementById('filterModalTitle').textContent = t('filterTitle');
+                document.getElementById('filterButtonLabel').textContent = t('filter');
+                document.getElementById('filterNewDealsLabel').textContent = t('newGames');
+                document.getElementById('filterGamePassLabel').textContent = t('gamePassFilter');
+                document.getElementById('filterPlayAnywhereLabel').textContent = t('playAnywhereFilter');
+                document.getElementById('filterBudgetLabel').textContent = t('budgetLabel');
+                document.getElementById('filterFromLabel').textContent = t('from');
+                document.getElementById('filterToLabel').textContent = t('to');
+                document.getElementById('filterGenreLabel').textContent = t('genre');
+                document.getElementById('resetFiltersBtn').textContent = t('resetFilters');
+                document.getElementById('applyFiltersBtn').textContent = t('applyFilters');
+                document.getElementById('installAppLabel').textContent = t('installApp');
+                document.getElementById('closeFiltersBtn').setAttribute('aria-label', t('close'));
                 document.querySelectorAll('.clear-search-btn').forEach(btn => {
                     btn.setAttribute('aria-label', t('clearSearchAria'));
                 });
@@ -1602,13 +1774,15 @@
                 renderSortSelect();
                 renderBestModeBtn();
                 renderTabs();
-                renderBudgetChips();
+                renderFilterButton();
+                renderBudgetPresets();
             }
 
             function buildCardEntries(regionObj, displayObj, searchType = state.searchType) {
                 const q = state.search.trim().toLowerCase();
                 const tier = state.budget !== 'all' ? BUDGET_TIERS_PLN.find(b => b.id === state.budget) : null;
-                const maxDisplay = (tier && tier.pln !== null) ? plnToSelectedCurrency(tier.pln) : null;
+                const maxDisplay = (tier && tier.pln !== null) ? plnToSelectedCurrency(tier.pln) : state.priceMax;
+                const minDisplay = state.priceMin;
 
                 const matchesEdition = (game, groupTitle) => {
                     if (state.genre !== 'all' && game.category !== state.genre) return false;
@@ -1620,12 +1794,14 @@
                     }
                     const offer = getActiveOfferForCard(game, regionObj);
                     if (state.tab === 'deals' && !(offer && offer.discount > 0)) return false;
-                    if (state.tab === 'newDeals' && !(offer && isRegionNewDrop(game, offer.region.code, offer))) return false;
-                    if (state.tab === 'gamepass' && !game.gamePass) return false;
-                    if (state.tab === 'playAnywhere' && !game.xpa) return false;
-                    if (maxDisplay !== null) {
+                    if (state.newDealsOnly && !(offer && isRegionNewDrop(game, offer.region.code, offer))) return false;
+                    if (state.gamePassOnly && !game.gamePass) return false;
+                    if (state.playAnywhereOnly && !game.xpa) return false;
+                    if (maxDisplay !== null || minDisplay !== null) {
                         if (!offer || offer.usdCurrent == null) return false;
-                        if (convertUsdToCurrency(offer.usdCurrent, displayObj) > maxDisplay) return false;
+                        const price = convertUsdToCurrency(offer.usdCurrent, displayObj);
+                        if (maxDisplay !== null && price > maxDisplay) return false;
+                        if (minDisplay !== null && price < minDisplay) return false;
                     }
                     return true;
                 };
@@ -1755,7 +1931,7 @@
                         document.getElementById('emptyTitle').textContent = t('emptyTitle');
                         const histDt = state.historyStartedAt ? formatDateFull(state.historyStartedAt) : '';
                         document.getElementById('emptyDesc').textContent =
-                            state.tab === 'newDeals'
+                            state.newDealsOnly
                                 ? t('emptyHistoryHint')(histDt)
                                 : t('emptyDesc');
                         empty.classList.remove('hidden');
@@ -1797,19 +1973,14 @@
                     } else {
                         const currentPrice = convertUsdToCurrency(active.usdCurrent, displayObj);
                         const originalPrice = convertUsdToCurrency(active.usdOriginal, displayObj);
-                        const vsPl = active.isBestMode && active.region.code !== 'PL'
-                            ? getSavingsVsPL(game, currentPrice, displayObj)
-                            : null;
                         const contextHtml = active.isFallback && !state.bestMode
                             ? `<div class="text-[10px] text-gray-500">${escapeHtml(t('noPriceInRegion'))} ${escapeHtml(regionObj.code)} · ${escapeHtml(t('bestShort'))} ${escapeHtml(active.region.code)}</div>`
-                            : (vsPl && vsPl.pct < 0
-                                ? `<div class="text-[10px] font-semibold text-xbox-light">${escapeHtml(t('vsPlShort')(vsPl.pct))}</div>`
-                                : '');
+                            : '';
                         priceBlockHtml = `
                             ${contextHtml}
                             <div class="flex items-center gap-1 min-w-0 whitespace-nowrap">
                                 ${active.discount > 0 ? `<span class="text-[9px] sm:text-[10px] text-gray-500 line-through shrink-0">${escapeHtml(formatMoney(originalPrice, displayObj))}</span>` : ''}
-                                ${active.isBestMode ? getFlagSvg(active.region.code, 'w-3 h-[8px]') : ''}
+                                ${getFlagSvg(active.region.code, 'w-3 h-[8px]')}
                                 <span class="text-[11px] sm:text-xs font-extrabold text-white truncate min-w-0">${escapeHtml(formatMoney(currentPrice, displayObj))}</span>
                                 ${active.discount > 0 ? `<span class="px-1 py-0.5 rounded bg-xbox-light text-white text-[9px] sm:text-[10px] font-extrabold leading-none shrink-0">-${active.discount}%</span>` : ''}
                             </div>
@@ -2166,9 +2337,9 @@
 
                 const currAtl = p.available ? isRegionAtl(game, regionObj.code, p) : false;
                 document.getElementById('modalBadges').innerHTML = `
+                    ${game.gamePass ? `<span class="px-2 py-0.5 rounded-md bg-xbox text-white text-[11px] font-bold uppercase">Game Pass</span>` : ''}
                     ${currAtl ? `<span class="px-2 py-0.5 rounded-md bg-atl text-black text-[11px] font-extrabold">ATL</span>` : ''}
                     ${game.category ? `<span class="px-2 py-0.5 rounded-md bg-black/55 border border-white/15 text-gray-200 text-[11px] font-semibold">${escapeHtml(game.category)}</span>` : ''}
-                    ${game.gamePass ? `<span class="px-2 py-0.5 rounded-md bg-xbox text-white text-[11px] font-bold uppercase">Game Pass</span>` : ''}
                     ${buildPlatformBadge(game.platform)}
                     ${game.xpa ? buildPlayAnywhereBadge() : ''}
                 `;
@@ -2582,7 +2753,7 @@
 
                 updateStatusUI();
                 renderGenreSelect();
-                renderBudgetChips();
+                renderFilterButton();
                 renderGames();
                 renderSearchSuggestions();
                 if (state.selectedGameId) openModal(state.selectedGameId);
@@ -2712,14 +2883,6 @@
                 });
             });
 
-            document.getElementById('headerWishlistBtn').addEventListener('click', () => {
-                state.tab = state.tab === 'wishlist' ? 'all' : 'wishlist';
-                state.visibleCount = VISIBLE_STEP;
-                renderTabs();
-                renderGames();
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            });
-
             document.getElementById('profileWishlistBtn').addEventListener('click', () => {
                 state.tab = 'wishlist';
                 state.visibleCount = VISIBLE_STEP;
@@ -2733,6 +2896,11 @@
                 state.tab = 'all';
                 state.genre = 'all';
                 state.budget = 'all';
+                state.priceMin = null;
+                state.priceMax = null;
+                state.newDealsOnly = false;
+                state.gamePassOnly = false;
+                state.playAnywhereOnly = false;
                 state.search = '';
                 state.searchType = 'game';
                 state.visibleCount = VISIBLE_STEP;
@@ -2742,7 +2910,7 @@
                 setMobileSearchOpen(false);
                 renderTabs();
                 renderGenreSelect();
-                renderBudgetChips();
+                renderFilterButton();
                 renderGames();
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             });
@@ -2757,9 +2925,16 @@
             });
 
             document.getElementById('displayCurrencySelect').addEventListener('change', e => {
+                const oldRate = getCurrencyObj(state.displayCurrency).rateFromUSD;
                 state.displayCurrency = e.target.value;
+                const newRate = getCurrencyObj(state.displayCurrency).rateFromUSD;
+                if (state.budget === 'all' && oldRate > 0) {
+                    if (state.priceMin !== null) state.priceMin = state.priceMin * newRate / oldRate;
+                    if (state.priceMax !== null) state.priceMax = state.priceMax * newRate / oldRate;
+                }
                 localStorage.setItem(KEYS.displayCurrency, state.displayCurrency);
-                renderBudgetChips();
+                renderFilterButton();
+                renderBudgetPresets();
                 renderGames();
                 if (state.selectedGameId) openModal(state.selectedGameId);
             });
@@ -2811,20 +2986,47 @@
                 });
             });
 
-            document.getElementById('genreSelect').addEventListener('change', e => {
-                state.genre = e.target.value;
-                state.visibleCount = VISIBLE_STEP;
-                renderGames();
+            document.getElementById('openFiltersBtn').addEventListener('click', openFilterModal);
+            document.getElementById('closeFiltersBtn').addEventListener('click', closeFilterModal);
+            document.getElementById('filterModal').addEventListener('click', e => {
+                if (e.target.id === 'filterModal') closeFilterModal();
             });
-
-            document.getElementById('budgetChips').addEventListener('click', e => {
-                const chip = e.target.closest('.budget-chip');
-                if (!chip) return;
-                state.budget = chip.dataset.budget;
-                state.visibleCount = VISIBLE_STEP;
-                renderBudgetChips();
-                renderGames();
+            document.getElementById('filterModal').addEventListener('change', e => {
+                if (!filterDraft) return;
+                if (e.target.id === 'filterNewDeals') filterDraft.newDeals = e.target.checked;
+                if (e.target.id === 'filterGamePass') filterDraft.gamePass = e.target.checked;
+                if (e.target.id === 'filterPlayAnywhere') filterDraft.playAnywhere = e.target.checked;
+                if (e.target.id === 'genreSelect') filterDraft.genre = e.target.value;
             });
+            document.getElementById('filterModal').addEventListener('input', e => {
+                if (!filterDraft || !['filterPriceFrom', 'filterPriceTo'].includes(e.target.id)) return;
+                filterDraft.budget = 'all';
+                filterDraft.min = document.getElementById('filterPriceFrom').value;
+                filterDraft.max = document.getElementById('filterPriceTo').value;
+                renderBudgetPresets();
+            });
+            document.getElementById('budgetPresets').addEventListener('click', e => {
+                const preset = e.target.closest('button[data-budget]');
+                if (!preset || !filterDraft) return;
+                filterDraft.budget = preset.dataset.budget;
+                filterDraft.min = '';
+                const tier = BUDGET_TIERS_PLN.find(item => item.id === filterDraft.budget);
+                filterDraft.max = tier ? plnToSelectedCurrency(tier.pln) : '';
+                syncFilterControls();
+            });
+            document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+                filterDraft = {
+                    newDeals: false,
+                    gamePass: false,
+                    playAnywhere: false,
+                    budget: 'all',
+                    min: null,
+                    max: null,
+                    genre: 'all'
+                };
+                syncFilterControls();
+            });
+            document.getElementById('applyFiltersBtn').addEventListener('click', applyFilterDraft);
 
             document.getElementById('sortSelect').addEventListener('change', e => {
                 state.sort = e.target.value;
@@ -2859,6 +3061,10 @@
             });
             document.addEventListener('keydown', e => {
                 if (e.key === 'Escape') {
+                    if (!document.getElementById('filterModal').classList.contains('hidden')) {
+                        closeFilterModal();
+                        return;
+                    }
                     if (closeSearchSuggestions()) return;
                     if (!editionDropdownMenu.classList.contains('hidden')) {
                         closeEditionDropdown();
@@ -2895,6 +3101,41 @@
                 updateActiveAlertUI(state.selectedGameId);
                 showToast(t('alertRemoved'));
             });
+
+            const installAppBtn = document.getElementById('installAppBtn');
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+            if (!isStandalone) {
+                installAppBtn.classList.remove('hidden');
+                installAppBtn.classList.add('flex');
+            }
+            window.addEventListener('beforeinstallprompt', event => {
+                event.preventDefault();
+                deferredInstallPrompt = event;
+            });
+            window.addEventListener('appinstalled', () => {
+                deferredInstallPrompt = null;
+                installAppBtn.classList.add('hidden');
+                installAppBtn.classList.remove('flex');
+            });
+            installAppBtn.addEventListener('click', async () => {
+                if (deferredInstallPrompt) {
+                    deferredInstallPrompt.prompt();
+                    const choice = await deferredInstallPrompt.userChoice;
+                    deferredInstallPrompt = null;
+                    if (choice.outcome === 'accepted') {
+                        installAppBtn.classList.add('hidden');
+                        installAppBtn.classList.remove('flex');
+                    }
+                    return;
+                }
+                const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+                    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+                if (isIOS) window.alert(t('iosInstallHelp'));
+                else showToast(t('installUnavailable'));
+            });
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('./sw.js').catch(error => console.error('Service worker registration failed:', error));
+            }
 
             applyTranslations();
             syncClearSearchButtons();
