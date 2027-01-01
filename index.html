@@ -45,6 +45,88 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        button,
+        a[href],
+        [role="button"],
+        .game-card {
+            -webkit-tap-highlight-color: transparent;
+            transition:
+                transform 120ms ease-out,
+                opacity 120ms ease-out,
+                filter 120ms ease-out,
+                color 150ms ease,
+                background-color 150ms ease,
+                border-color 150ms ease,
+                box-shadow 150ms ease,
+                fill 150ms ease,
+                stroke 150ms ease;
+        }
+        button:not(:disabled):not([disabled]):active,
+        a[href]:active,
+        [role="button"]:active {
+            transform: scale(0.96);
+            opacity: 0.92;
+            filter: brightness(0.95);
+        }
+        .nav-tab:active,
+        #langToggleBtn:active,
+        #searchToggleBtn:active,
+        #profileMenuBtn:active,
+        #closeModalBtn:active,
+        #closeFiltersBtn:active,
+        #closeAuthModalBtn:active,
+        #closeProfileModalBtn:active,
+        #modalFavBtn:active,
+        .fav-btn:active {
+            transform: scale(0.92);
+        }
+        .clear-search-btn:active {
+            transform: translateY(-50%) scale(0.92);
+        }
+        .game-card:active {
+            transform: scale(0.985);
+            opacity: 0.96;
+            filter: brightness(0.98);
+        }
+        button:disabled,
+        button[disabled] {
+            transition: none;
+        }
+        button:disabled:active,
+        button[disabled]:active {
+            transform: none;
+            opacity: 1;
+            filter: none;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            button,
+            a[href],
+            [role="button"],
+            .game-card {
+                transition: none;
+            }
+            button:active,
+            a[href]:active,
+            [role="button"]:active,
+            .game-card:active,
+            .nav-tab:active,
+            #langToggleBtn:active,
+            #searchToggleBtn:active,
+            #profileMenuBtn:active,
+            #closeModalBtn:active,
+            #closeFiltersBtn:active,
+            #closeAuthModalBtn:active,
+            #closeProfileModalBtn:active,
+            #modalFavBtn:active,
+            .fav-btn:active {
+                transform: none;
+                opacity: 1;
+                filter: none;
+            }
+            .clear-search-btn:active {
+                transform: translateY(-50%);
+            }
+        }
         body {
             background-color: #0E0E0E;
             color: #F3F4F6;
