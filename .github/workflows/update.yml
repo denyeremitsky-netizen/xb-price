@@ -15,23 +15,26 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - name: Скачать код репозитория
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Настроить Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.11"
 
-      - name: Пополнить games.json (до 600 базовых игр + издания и DLC)
+      - name: Пополнить games.json (до 1500 базовых игр + издания и до 800 DLC)
+        id: discover
         run: python -u discover_games.py
 
       - name: Обновить цены, обложки и history.json
+        id: prices
         run: python -u update_prices.py
 
-      - name: Сохранить изменения в репозитории
+      - name: Сохранить изменения в репозитории (включая прогресс при сбое)
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -39,6 +42,12 @@ jobs:
           if git diff --cached --quiet; then
             echo "Изменений нет."
           else
-            git commit -m "chore: update games.json, prices.json and history.json"
+            if [ "${{ steps.discover.outcome }}" = "success" ] && [ "${{ steps.prices.outcome }}" = "success" ]; then
+              MSG="chore: update games.json, prices.json and history.json"
+            else
+              MSG="chore: save partial progress (discover=${{ steps.discover.outcome }}, prices=${{ steps.prices.outcome }})"
+            fi
+            git commit -m "$MSG"
+            git pull --rebase --autostash origin "${{ github.ref_name }}"
             git push
           fi
