@@ -25,11 +25,11 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Пополнить games.json (до 1500 базовых игр + издания и до 800 DLC)
+      - name: Пополнить games.json (лимит из limit_state.json, максимум 4000 игр + издания и DLC)
         id: discover
         run: python -u discover_games.py
 
-      - name: Обновить цены, обложки и history.json
+      - name: Обновить цены и обложки
         id: prices
         run: python -u update_prices.py
 
@@ -38,12 +38,12 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add games.json prices.json history.json
+          git add games.json prices.json limit_state.json
           if git diff --cached --quiet; then
             echo "Изменений нет."
           else
             if [ "${{ steps.discover.outcome }}" = "success" ] && [ "${{ steps.prices.outcome }}" = "success" ]; then
-              MSG="chore: update games.json, prices.json and history.json"
+              MSG="chore: update games.json, prices.json and limit_state.json"
             else
               MSG="chore: save partial progress (discover=${{ steps.discover.outcome }}, prices=${{ steps.prices.outcome }})"
             fi

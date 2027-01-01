@@ -43,8 +43,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Chart.js CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         body {
             background-color: #0E0E0E;
@@ -422,24 +420,6 @@
                     <div id="modalDlcList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
                 </div>
 
-                <!-- Real Price History Chart (Chart.js) -->
-                <div class="p-4 rounded-2xl bg-[#121212] border border-border">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                        <div class="flex items-center gap-2 flex-wrap">
-                            <h3 id="modalChartTitle" class="text-sm sm:text-base font-bold text-white"></h3>
-                            <span id="modalChartRegionNote" class="text-[11px] text-gray-400 inline-flex items-center gap-1 flex-wrap"></span>
-                        </div>
-                        <div class="flex items-center gap-3 text-[11px] sm:text-xs">
-                            <span id="statLow" class="text-atl font-semibold"></span>
-                            <span id="statHigh" class="text-gray-400 font-medium"></span>
-                        </div>
-                    </div>
-                    <p id="modalChartInfo" class="text-[11px] text-gray-400 mb-3 hidden"></p>
-                    <div class="relative w-full h-52 sm:h-60">
-                        <canvas id="priceHistoryChart"></canvas>
-                    </div>
-                </div>
-
                 <!-- Target Price Alert Form -->
                 <div class="p-4 rounded-2xl bg-[#121212] border border-border">
                     <label for="targetPriceInput" class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-gray-200 mb-2.5">
@@ -628,7 +608,7 @@
                     filterPlatform: 'Платформа',
                     filterCategories: 'Категории',
                     genre: 'Жанр',
-                    newGames: 'Новые',
+                    newGames: 'Со скидкой',
                     gamePassFilter: 'Game Pass',
                     playAnywhereFilter: 'Play Anywhere',
                     budgetLabel: 'Бюджет',
@@ -664,12 +644,11 @@
                     resultsCount: (n) => `Найдено: ${n}`,
                     emptyTitle: 'Ничего не найдено',
                     emptyDesc: 'Попробуйте изменить фильтры, жанр, бюджет или поисковый запрос.',
-                    emptyHistoryHint: (dt) => `История цен собирается${dt ? ` с ${dt}` : ''}. Новые снижения цен появятся автоматически, как только накопятся минимум 2 разные точки цены.`,
                     loadErrorTitle: 'Не удалось загрузить каталог',
                     loadErrorDesc: 'Проверьте, что файл prices.json опубликован в репозитории и обновите страницу.',
                     footerLoading: 'XB Price — загрузка актуальных цен Microsoft Store…',
                     footerError: 'XB Price — ошибка загрузки prices.json.',
-                    footerLive: (liveCount, updatedStr, histStr) => `XB Price — живые цены Microsoft Store для ${liveCount} игр (обновлено: ${updatedStr}, курсы из prices.json).${histStr ? ` История цен ведётся с ${histStr}.` : ''} Прямые цены UA загружаются для поддерживаемых игр Play Anywhere.`,
+                    footerLive: (liveCount, updatedStr) => `XB Price — живые цены Microsoft Store для ${liveCount} игр (обновлено: ${updatedStr}, курсы из prices.json). Прямые цены UA загружаются для поддерживаемых игр Play Anywhere.`,
                     addFav: 'В избранное',
                     inFav: 'В избранном',
                     openStore: (code) => `Xbox Store (${code})`,
@@ -679,14 +658,6 @@
                     thRegion: 'Регион',
                     thDiscount: 'Скидка',
                     thPrice: 'Цена',
-                    chartTitle: 'История цен',
-                    chartNow: 'Сейчас',
-                    chartSinglePoint: (dt) => `Отслеживание началось ${dt} (записана 1 точка). Реальный график достроится автоматически при следующих изменениях цены.`,
-                    chartMultiPoint: (dt, n) => `Реальные изменения с ${dt} · точек: ${n}`,
-                    chartFxNote: '(пересчёт по текущему курсу)',
-                    chartNoData: 'Для этого региона пока нет сохранённой истории цен.',
-                    lowLabel: 'Мин:',
-                    highLabel: 'Макс:',
                     saleUntilShort: (d) => `до ${d}`,
                     saleLeftHours: (h) => `осталось < ${h} ч`,
                     saleLeftDays: (d) => `осталось ${d} дн.`,
@@ -731,7 +702,7 @@
                     filterPlatform: 'Платформа',
                     filterCategories: 'Категорії',
                     genre: 'Жанр',
-                    newGames: 'Нові',
+                    newGames: 'Зі знижкою',
                     gamePassFilter: 'Game Pass',
                     playAnywhereFilter: 'Play Anywhere',
                     budgetLabel: 'Бюджет',
@@ -767,12 +738,11 @@
                     resultsCount: (n) => `Знайдено: ${n}`,
                     emptyTitle: 'Нічого не знайдено',
                     emptyDesc: 'Спробуйте змінити фільтри, жанр, бюджет або пошуковий запит.',
-                    emptyHistoryHint: (dt) => `Історія цін збирається${dt ? ` з ${dt}` : ''}. Нові зниження цін з’являться автоматично, щойно накопичиться щонайменше 2 різні точки ціни.`,
                     loadErrorTitle: 'Не вдалося завантажити каталог',
                     loadErrorDesc: 'Перевірте, що файл prices.json опубліковано в репозиторії, і оновіть сторінку.',
                     footerLoading: 'XB Price — завантаження актуальних цін Microsoft Store…',
                     footerError: 'XB Price — помилка завантаження prices.json.',
-                    footerLive: (liveCount, updatedStr, histStr) => `XB Price — живі ціни Microsoft Store для ${liveCount} ігор (оновлено: ${updatedStr}, курси з prices.json).${histStr ? ` Історія цін ведеться з ${histStr}.` : ''} Прямі ціни UA завантажуються для підтримуваних ігор Play Anywhere.`,
+                    footerLive: (liveCount, updatedStr) => `XB Price — живі ціни Microsoft Store для ${liveCount} ігор (оновлено: ${updatedStr}, курси з prices.json). Прямі ціни UA завантажуються для підтримуваних ігор Play Anywhere.`,
                     addFav: 'В обране',
                     inFav: 'В обраному',
                     openStore: (code) => `Xbox Store (${code})`,
@@ -782,14 +752,6 @@
                     thRegion: 'Регіон',
                     thDiscount: 'Знижка',
                     thPrice: 'Ціна',
-                    chartTitle: 'Історія цін',
-                    chartNow: 'Зараз',
-                    chartSinglePoint: (dt) => `Відстеження почалося ${dt} (записана 1 точка). Реальний графік добудується автоматично при наступних змінах ціни.`,
-                    chartMultiPoint: (dt, n) => `Реальні зміни з ${dt} · точок: ${n}`,
-                    chartFxNote: '(перерахунок за поточним курсом)',
-                    chartNoData: 'Для цього регіону поки немає збереженої історії цін.',
-                    lowLabel: 'Мін:',
-                    highLabel: 'Макс:',
                     saleUntilShort: (d) => `до ${d}`,
                     saleLeftHours: (h) => `залишилось < ${h} год`,
                     saleLeftDays: (d) => `залишилось ${d} дн.`,
@@ -834,7 +796,7 @@
                     filterPlatform: 'Platform',
                     filterCategories: 'Categories',
                     genre: 'Genre',
-                    newGames: 'New',
+                    newGames: 'Discounted',
                     gamePassFilter: 'Game Pass',
                     playAnywhereFilter: 'Play Anywhere',
                     budgetLabel: 'Budget',
@@ -870,12 +832,11 @@
                     resultsCount: (n) => `Results: ${n}`,
                     emptyTitle: 'No games found',
                     emptyDesc: 'Try adjusting your filters, genre, budget tier, or search query.',
-                    emptyHistoryHint: (dt) => `Price history tracking is active${dt ? ` since ${dt}` : ''}. Recent price drops appear automatically once at least 2 distinct price points are recorded.`,
                     loadErrorTitle: 'Could not load catalog',
                     loadErrorDesc: 'Make sure prices.json is published in the repository and refresh the page.',
                     footerLoading: 'XB Price — loading live Microsoft Store prices…',
                     footerError: 'XB Price — failed to load prices.json.',
-                    footerLive: (liveCount, updatedStr, histStr) => `XB Price — live Microsoft Store prices for ${liveCount} games (updated: ${updatedStr}, rates from prices.json).${histStr ? ` Price history tracked since ${histStr}.` : ''} Direct UA pricing is loaded for supported Play Anywhere titles.`,
+                    footerLive: (liveCount, updatedStr) => `XB Price — live Microsoft Store prices for ${liveCount} games (updated: ${updatedStr}, rates from prices.json). Direct UA pricing is loaded for supported Play Anywhere titles.`,
                     addFav: 'Add to Wishlist',
                     inFav: 'In Wishlist',
                     openStore: (code) => `Xbox Store (${code})`,
@@ -885,14 +846,6 @@
                     thRegion: 'Region',
                     thDiscount: 'Off',
                     thPrice: 'Price',
-                    chartTitle: 'Price History',
-                    chartNow: 'Now',
-                    chartSinglePoint: (dt) => `Tracking started on ${dt} (1 point recorded). The real chart builds out automatically as prices change.`,
-                    chartMultiPoint: (dt, n) => `Recorded changes since ${dt} · points: ${n}`,
-                    chartFxNote: '(converted at current FX)',
-                    chartNoData: 'No recorded price history for this region yet.',
-                    lowLabel: 'Low:',
-                    highLabel: 'High:',
                     saleUntilShort: (d) => `until ${d}`,
                     saleLeftHours: (h) => `< ${h}h left`,
                     saleLeftDays: (d) => `${d}d left`,
@@ -974,14 +927,11 @@
                 liveLoadFailed: false,
                 updatedAt: null,
                 liveRates: {},
-                historyStartedAt: null,
-                historyGames: {}
             };
 
             let gamesList = [];
             let gameGroups = [];
             let groupByGameId = new Map();
-            let chartInstance = null;
             let filterDraft = null;
             let deferredInstallPrompt = null;
 
@@ -1277,22 +1227,6 @@
                 return Number.isNaN(d.getTime()) ? null : d;
             }
 
-            function formatDateShort(raw) {
-                const d = parseDateSafe(raw);
-                if (!d) return String(raw || '');
-                return new Intl.DateTimeFormat(state.lang === 'en' ? 'en-GB' : 'ru-RU', {
-                    day: '2-digit', month: '2-digit'
-                }).format(d);
-            }
-
-            function formatDateFull(raw) {
-                const d = parseDateSafe(raw);
-                if (!d) return String(raw || '');
-                return new Intl.DateTimeFormat(state.lang === 'en' ? 'en-GB' : 'ru-RU', {
-                    day: '2-digit', month: '2-digit', year: 'numeric'
-                }).format(d);
-            }
-
             function formatUpdatedShort(raw) {
                 const d = parseDateSafe(raw);
                 if (!d) return String(raw || '');
@@ -1324,36 +1258,6 @@
                 }).format(dt);
                 const leftText = hoursLeft < 24 ? t('saleLeftHours')(hoursLeft) : t('saleLeftDays')(daysLeft);
                 return { dt, daysLeft, shortDate, fullDate, leftText, isUrgent: daysLeft <= 3 };
-            }
-
-            function getHistoryPoints(bigId, regionCode) {
-                const entry = state.historyGames && state.historyGames[bigId];
-                const raw = entry && entry[regionCode];
-                if (!Array.isArray(raw)) return [];
-                return raw
-                    .filter(p => Array.isArray(p) && p.length >= 3 && Number(p[1]) > 0)
-                    .map(p => [String(p[0]), Number(p[1]), Number(p[2])]);
-            }
-
-            function isRegionAtl(game, regionCode, priceObj) {
-                if (!priceObj || !priceObj.available || priceObj.discount <= 0) return false;
-                const pts = getHistoryPoints(game.bigId, regionCode);
-                if (pts.length < 2) return false;
-                const minRecorded = Math.min(...pts.map(p => p[1]));
-                return priceObj.localCurrent <= minRecorded + 0.01;
-            }
-
-            function isRegionNewDrop(game, regionCode, priceObj) {
-                if (!priceObj || !priceObj.available || priceObj.discount <= 0) return false;
-                const pts = getHistoryPoints(game.bigId, regionCode);
-                if (pts.length < 2) return false;
-                const last = pts[pts.length - 1];
-                const prev = pts[pts.length - 2];
-                if (last[1] >= prev[1] - 0.01) return false;
-                const dt = parseDateSafe(last[0]);
-                if (!dt) return false;
-                const ageDays = (Date.now() - dt.getTime()) / 86400000;
-                return ageDays <= 7;
             }
 
             function getGamePriceInRegion(game, regionObj) {
@@ -1524,8 +1428,7 @@
             function updateStatusUI() {
                 const footerEl = document.getElementById('footerText');
                 if (state.liveLoaded) {
-                    const histStr = state.historyStartedAt ? formatDateFull(state.historyStartedAt) : '';
-                    footerEl.textContent = t('footerLive')(gamesList.length, formatUpdatedFull(state.updatedAt), histStr);
+                    footerEl.textContent = t('footerLive')(gamesList.length, formatUpdatedFull(state.updatedAt));
                 } else if (state.liveLoadFailed) {
                     footerEl.textContent = t('footerError');
                 } else {
@@ -1817,7 +1720,7 @@
                     }
                     const offer = getActiveOfferForCard(game, regionObj);
                     if (state.tab === 'deals' && !(offer && offer.discount > 0)) return false;
-                    if (state.newDealsOnly && !(offer && isRegionNewDrop(game, offer.region.code, offer))) return false;
+                    if (state.newDealsOnly && !(offer && offer.discount > 0)) return false;
                     if (state.gamePassOnly && !game.gamePass) return false;
                     if (state.playAnywhereOnly && !game.xpa) return false;
                     if (maxDisplay !== null || minDisplay !== null) {
@@ -1952,11 +1855,7 @@
                     hideLoadMore();
                     if (state.liveLoaded) {
                         document.getElementById('emptyTitle').textContent = t('emptyTitle');
-                        const histDt = state.historyStartedAt ? formatDateFull(state.historyStartedAt) : '';
-                        document.getElementById('emptyDesc').textContent =
-                            state.newDealsOnly
-                                ? t('emptyHistoryHint')(histDt)
-                                : t('emptyDesc');
+                        document.getElementById('emptyDesc').textContent = t('emptyDesc');
                         empty.classList.remove('hidden');
                         empty.classList.add('flex');
                     } else {
@@ -1983,7 +1882,6 @@
                 grid.innerHTML = visibleEntries.map(({ game, displayTitle, editionCount }) => {
                     const active = getActiveOfferForCard(game, regionObj);
                     const isFav = state.wishlist.includes(game.id);
-                    const atlHit = active ? isRegionAtl(game, active.region.code, active) : false;
                     const saleMeta = active && active.discount > 0 ? getSaleEndMeta(active.end) : null;
 
                     const imgTag = game.image
@@ -2037,7 +1935,6 @@
                                 <div class="absolute inset-0 bg-gradient-to-t from-[#161616]/85 via-transparent to-black/25 pointer-events-none"></div>
 
                                 <div class="absolute top-2 left-2 z-10 flex flex-col items-start gap-1">
-                                    ${atlHit ? `<span class="px-1.5 py-0.5 rounded-md bg-atl text-black text-[10px] font-extrabold leading-none tracking-wide shadow">ATL</span>` : ''}
                                 </div>
 
                                 <button
@@ -2358,10 +2255,8 @@
                     img.classList.add('hidden');
                 }
 
-                const currAtl = p.available ? isRegionAtl(game, regionObj.code, p) : false;
                 document.getElementById('modalBadges').innerHTML = `
                     ${game.gamePass ? `<span class="px-2 py-0.5 rounded-md bg-xbox text-white text-[11px] font-bold uppercase">Game Pass</span>` : ''}
-                    ${currAtl ? `<span class="px-2 py-0.5 rounded-md bg-atl text-black text-[11px] font-extrabold">ATL</span>` : ''}
                     ${game.category ? `<span class="px-2 py-0.5 rounded-md bg-black/55 border border-white/15 text-gray-200 text-[11px] font-semibold">${escapeHtml(game.category)}</span>` : ''}
                     ${buildPlatformBadge(game.platform)}
                     ${game.xpa ? buildPlayAnywhereBadge() : ''}
@@ -2480,9 +2375,6 @@
 
                 renderDlcSection(group, game, regionObj, displayObj);
 
-                const chartSource = p.available ? { region: regionObj, ...p } : bestAvailable;
-                renderChart(game, chartSource, displayObj);
-
                 const suggestionBase = p.available
                     ? displayCurrent
                     : (bestAvailable ? convertUsdToCurrency(bestAvailable.usdCurrent, displayObj) : 100);
@@ -2556,148 +2448,14 @@
                 }
             }
 
-            function renderChart(game, priceSource, displayObj) {
-                const canvas = document.getElementById('priceHistoryChart');
-                const noteEl = document.getElementById('modalChartRegionNote');
-                const infoEl = document.getElementById('modalChartInfo');
-                if (!canvas || typeof Chart === 'undefined') return;
-
-                if (chartInstance) {
-                    chartInstance.destroy();
-                    chartInstance = null;
-                }
-
-                document.getElementById('modalChartTitle').textContent = t('chartTitle');
-
-                if (!priceSource || !priceSource.region) {
-                    noteEl.innerHTML = '';
-                    infoEl.textContent = t('chartNoData');
-                    infoEl.classList.remove('hidden');
-                    document.getElementById('statLow').textContent = '';
-                    document.getElementById('statHigh').textContent = '';
-                    return;
-                }
-
-                const srcRegion = priceSource.region;
-                const srcRate = getRateForCurrency(priceSource.currencyObj.currency) || 1;
-                const fxNote = priceSource.currencyObj.currency !== displayObj.currency ? ` ${t('chartFxNote')}` : '';
-                noteEl.innerHTML = `<span>·</span> ${getFlagSvg(srcRegion.code, 'w-3.5 h-[10px]')} <span>${escapeHtml(srcRegion.names[state.lang])}${escapeHtml(fxNote)}</span>`;
-
-                const rawPts = getHistoryPoints(game.bigId, srcRegion.code);
-                const toDisplay = (localVal) => Number(((localVal / srcRate) * displayObj.rateFromUSD).toFixed(2));
-                const todayIso = new Date().toISOString().slice(0, 10);
-
-                let labels = [];
-                let series = [];
-
-                if (rawPts.length >= 2) {
-                    labels = rawPts.map(p => formatDateShort(p[0]));
-                    series = rawPts.map(p => toDisplay(p[1]));
-                    const lastDate = rawPts[rawPts.length - 1][0];
-                    if (lastDate < todayIso) {
-                        labels.push(t('chartNow'));
-                        series.push(toDisplay(priceSource.localCurrent));
-                    }
-                    infoEl.textContent = t('chartMultiPoint')(formatDateFull(rawPts[0][0]), rawPts.length);
-                    infoEl.className = 'text-[11px] text-gray-400 mb-3';
-                    infoEl.classList.remove('hidden');
-                } else if (rawPts.length === 1) {
-                    const only = rawPts[0];
-                    const val = toDisplay(only[1]);
-                    labels = [formatDateShort(only[0]), t('chartNow')];
-                    series = [val, val];
-                    infoEl.textContent = t('chartSinglePoint')(formatDateFull(only[0]));
-                    infoEl.className = 'text-[11px] text-amber-400/90 mb-3';
-                    infoEl.classList.remove('hidden');
-                } else {
-                    const val = toDisplay(priceSource.localCurrent);
-                    labels = [t('chartNow')];
-                    series = [val];
-                    infoEl.textContent = t('chartNoData');
-                    infoEl.className = 'text-[11px] text-gray-400 mb-3';
-                    infoEl.classList.remove('hidden');
-                }
-
-                const minPrice = Math.min(...series);
-                const maxPrice = Math.max(...series);
-                document.getElementById('statLow').textContent = `${t('lowLabel')} ${formatMoney(minPrice, displayObj)}`;
-                document.getElementById('statHigh').textContent = `${t('highLabel')} ${formatMoney(maxPrice, displayObj)}`;
-
-                const pad = maxPrice === minPrice ? Math.max(1, minPrice * 0.15) : (maxPrice - minPrice) * 0.12;
-
-                chartInstance = new Chart(canvas.getContext('2d'), {
-                    type: 'line',
-                    data: {
-                        labels,
-                        datasets: [{
-                            label: displayObj.currency,
-                            data: series,
-                            borderColor: '#16A34A',
-                            backgroundColor: 'rgba(22, 163, 74, 0.15)',
-                            borderWidth: 2.5,
-                            pointRadius: rawPts.length === 1 ? 4 : 3.5,
-                            pointHoverRadius: 6,
-                            pointBackgroundColor: '#16A34A',
-                            stepped: 'after',
-                            fill: true
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: {
-                            legend: { display: false },
-                            tooltip: {
-                                backgroundColor: '#222222',
-                                borderColor: '#2A2A2A',
-                                borderWidth: 1,
-                                titleColor: '#FFFFFF',
-                                bodyColor: '#16A34A',
-                                callbacks: { label: ctx => formatMoney(ctx.parsed.y, displayObj) }
-                            }
-                        },
-                        scales: {
-                            x: {
-                                grid: { color: 'rgba(255,255,255,0.05)' },
-                                ticks: { color: '#9CA3AF', font: { size: 11 } }
-                            },
-                            y: {
-                                suggestedMin: Math.max(0, minPrice - pad),
-                                suggestedMax: maxPrice + pad,
-                                grid: { color: 'rgba(255,255,255,0.05)' },
-                                ticks: {
-                                    color: '#9CA3AF',
-                                    font: { size: 11 },
-                                    callback: val => `${val} ${displayObj.symbol}`
-                                }
-                            }
-                        }
-                    }
-                });
-            }
-
             async function loadData() {
                 const stamp = Date.now();
-                const [pricesRes, histRes] = await Promise.allSettled([
+                const [pricesRes] = await Promise.allSettled([
                     fetch(`./prices.json?t=${stamp}`, { cache: 'no-store' }).then(r => {
                         if (!r.ok) throw new Error(`HTTP ${r.status}`);
                         return r.json();
-                    }),
-                    fetch(`./history.json?t=${stamp}`, { cache: 'no-store' }).then(r => {
-                        if (!r.ok) return null;
-                        return r.json();
                     })
                 ]);
-
-                if (histRes.status === 'fulfilled' && histRes.value && typeof histRes.value === 'object') {
-                    state.historyStartedAt = histRes.value.started_at || null;
-                    state.historyGames = histRes.value.games && typeof histRes.value.games === 'object'
-                        ? histRes.value.games
-                        : {};
-                } else {
-                    state.historyStartedAt = null;
-                    state.historyGames = {};
-                }
 
                 if (pricesRes.status === 'fulfilled' && pricesRes.value) {
                     const data = pricesRes.value;

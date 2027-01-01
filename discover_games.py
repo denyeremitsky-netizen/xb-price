@@ -18,11 +18,27 @@ HEADERS = {
 }
 
 GAMES_FILE = "games.json"
+PRICES_FILE = "prices.json"
+LIMIT_STATE_FILE = "limit_state.json"
 MAX_BASE_GAMES = 1500
 MAX_EDITIONS_PER_GROUP = 4
 MAX_DLC_PER_GROUP = 5
 MAX_TOTAL_DLC = 800
 AUTO_SEARCH_PINNED_EDITIONS = True
+
+REQUEST_METRICS = {"total_requests": 0, "errors": 0, "rate_limited": False}
+
+DEFAULT_LIMIT_STATE = {
+    "current_limit": 1500,
+    "step": 250,
+    "hard_max": 4000,
+    "min_days_between_bumps": 1,
+    "max_duration_sec": 900,
+    "max_error_rate": 0.02,
+    "max_data_mb": 25,
+    "last_bump_date": "",
+    "last_run": {},
+}
 
 USE_RECO_SOURCES = False
 USE_AUTOSUGGEST_DISCOVERY = True
@@ -467,21 +483,132 @@ def fetch_raw(url, timeout=22, retries=2):
     last_code, last_err = None, ""
     for attempt in range(retries + 1):
         req = urllib.request.Request(url, headers=HEADERS)
+        REQUEST_METRICS["total_requests"] += 1
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 return resp.status, resp.read().decode("utf-8", errors="replace"), None
         except urllib.error.HTTPError as e:
             last_code, last_err = e.code, f"HTTP {e.code}"
+            REQUEST_METRICS["errors"] += 1
+            if e.code == 429:
+                REQUEST_METRICS["rate_limited"] = True
             if e.code in (429, 500, 502, 503, 504) and attempt < retries:
                 time.sleep(0.8 * (attempt + 1))
                 continue
             return last_code, "", last_err
         except Exception as e:
             last_code, last_err = None, str(e)
+            REQUEST_METRICS["errors"] += 1
             if attempt < retries:
                 time.sleep(0.8 * (attempt + 1))
                 continue
             return last_code, "", last_err
+
+
+def load_limit_state(today):
+    state = dict(DEFAULT_LIMIT_STATE)
+    state["last_bump_date"] = today
+    if os.path.exists(LIMIT_STATE_FILE):
+        try:
+            with open(LIMIT_STATE_FILE, "r", encoding="utf-8") as f:
+                saved = json.load(f)
+            if isinstance(saved, dict):
+                state.update(saved)
+        except (OSError, ValueError) as exc:
+            print(f"[WARN] Не удалось прочитать {LIMIT_STATE_FILE}: {exc}. Используются значения по умолчанию.")
+
+    for key in ("current_limit", "step", "hard_max", "min_days_between_bumps"):
+        try:
+            state[key] = int(state[key])
+        except (TypeError, ValueError):
+            state[key] = DEFAULT_LIMIT_STATE[key]
+    for key in ("max_duration_sec", "max_error_rate", "max_data_mb"):
+        try:
+            state[key] = float(state[key])
+        except (TypeError, ValueError):
+            state[key] = DEFAULT_LIMIT_STATE[key]
+    if not isinstance(state.get("last_run"), dict):
+        state["last_run"] = {}
+    return state
+
+
+def save_limit_state(state):
+    with open(LIMIT_STATE_FILE, "w", encoding="utf-8") as f:
+        json.dump(state, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+
+
+def finish_limit_run(state, started_at, success):
+    today = datetime.now(timezone.utc).date()
+    duration_elapsed = time.monotonic() - started_at
+    duration_sec = round(duration_elapsed, 3)
+    data_bytes = sum(
+        os.path.getsize(path)
+        for path in (GAMES_FILE, PRICES_FILE)
+        if os.path.exists(path)
+    )
+    data_mb = data_bytes / (1024 * 1024)
+    current_limit = state["current_limit"]
+    stop_reasons = []
+
+    if not success:
+        stop_reasons.append("Прогон завершился с ошибкой")
+    else:
+        if current_limit >= state["hard_max"]:
+            stop_reasons.append("Достигнут hard_max")
+        try:
+            last_bump = datetime.strptime(state["last_bump_date"], "%Y-%m-%d").date()
+            days_since_bump = (today - last_bump).days
+            if days_since_bump < state["min_days_between_bumps"]:
+                stop_reasons.append(
+                    f"С последнего повышения прошло {days_since_bump} дн.; "
+                    f"требуется не меньше {state['min_days_between_bumps']} дн."
+                )
+        except (TypeError, ValueError):
+            stop_reasons.append("Некорректная дата last_bump_date")
+        if duration_elapsed > state["max_duration_sec"]:
+            stop_reasons.append(
+                f"Длительность {duration_sec:.3f} с превышает лимит "
+                f"{state['max_duration_sec']:.3f} с"
+            )
+        error_rate = REQUEST_METRICS["errors"] / max(REQUEST_METRICS["total_requests"], 1)
+        if REQUEST_METRICS["rate_limited"]:
+            stop_reasons.append("Получен HTTP 429 / сработал rate-limit")
+        if error_rate > state["max_error_rate"]:
+            stop_reasons.append(
+                f"Доля ошибок {error_rate:.2%} превышает лимит {state['max_error_rate']:.2%}"
+            )
+        if data_mb > state["max_data_mb"]:
+            stop_reasons.append(
+                f"Размер games.json + prices.json {data_mb:.3f} МБ превышает "
+                f"лимит {state['max_data_mb']:.3f} МБ"
+            )
+
+    bumped = success and not stop_reasons
+    if bumped:
+        state["current_limit"] = min(
+            current_limit + state["step"],
+            state["hard_max"],
+        )
+        state["last_bump_date"] = today.strftime("%Y-%m-%d")
+    stop_reason = "; ".join(stop_reasons) if stop_reasons else "Все предохранители пройдены"
+    state["last_run"] = {
+        "date": today.strftime("%Y-%m-%d"),
+        "duration_sec": duration_sec,
+        "errors": REQUEST_METRICS["errors"],
+        "total_requests": REQUEST_METRICS["total_requests"],
+        "rate_limited": REQUEST_METRICS["rate_limited"],
+        "data_mb": round(data_mb, 3),
+        "bumped": bumped,
+        "stop_reason": stop_reason,
+    }
+    save_limit_state(state)
+    outcome = "повышен до " + str(state["current_limit"]) if bumped else "без изменений"
+    print(
+        f"[LIMIT] {outcome} | {duration_sec:.1f} с | "
+        f"ошибки {REQUEST_METRICS['errors']}/{REQUEST_METRICS['total_requests']} | "
+        f"429={REQUEST_METRICS['rate_limited']} | данные {data_mb:.2f} МБ | {stop_reason}"
+    )
 
 
 def load_json_file(path, default):
@@ -858,9 +985,12 @@ def dlc_priority_score(title, msrp, currency):
     return bonus + usd_est
 
 
-def main():
+def run_discovery(state):
+    global MAX_BASE_GAMES
     now_dt = datetime.now(timezone.utc)
     now_utc = now_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+    MAX_BASE_GAMES = state["current_limit"]
+    REQUEST_METRICS.update(total_requests=0, errors=0, rate_limited=False)
     print(
         f"=== DISCOVER GAMES ({now_utc}) | базовый лимит: {MAX_BASE_GAMES} "
         f"| макс. изданий/игру: {MAX_EDITIONS_PER_GROUP} | макс. DLC/игру: {MAX_DLC_PER_GROUP} "
@@ -1356,6 +1486,20 @@ def main():
         f"бандлов: {bundle_count}, доп. изданий: {edition_count}, DLC: {dlc_count}, "
         f"Game Pass: {gp_count})"
     )
+
+
+def main():
+    started_at = time.monotonic()
+    success = False
+    state = load_limit_state(datetime.now(timezone.utc).strftime("%Y-%m-%d"))
+    global MAX_BASE_GAMES
+    MAX_BASE_GAMES = state["current_limit"]
+    REQUEST_METRICS.update(total_requests=0, errors=0, rate_limited=False)
+    try:
+        run_discovery(state)
+        success = True
+    finally:
+        finish_limit_run(state, started_at, success)
 
 
 if __name__ == "__main__":

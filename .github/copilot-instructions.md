@@ -4,14 +4,14 @@
 Веб-каталог и трекер цен на игры Xbox. Данные автоматически обновляются через GitHub Actions и отображаются на статическом фронтенде (`index.html`).
 
 ## Структура репозитория
-- `discover_games.py` — сбор и пополнение каталога `games.json` (до 1500 базовых игр + издания и до 800 DLC; источники: Game Pass SIGL, xbox.com, Autosuggest).
-- `update_prices.py` — обновление цен по регионам (`PL`, `TR`, `KR`, `JP`, `UA`), обложек, состава бандлов (`includes` / `includedIn`) и `history.json`.
+- `discover_games.py` — сбор и пополнение каталога `games.json` (адаптивный лимит базовых игр до 4000 + издания и до 800 DLC; источники: Game Pass SIGL, xbox.com, Autosuggest).
+- `update_prices.py` — обновление цен по регионам (`PL`, `TR`, `KR`, `JP`, `UA`), обложек и состава бандлов (`includes` / `includedIn`).
 - `index.html` — статический фронтенд (поиск, фильтры, сортировка, выбор изданий, модальное окно, локализация `ru` / `ua` / `en`).
 - `.github/workflows/update.yml` — автоматический запуск скриптов по расписанию и вручную.
-- `games.json`, `prices.json`, `history.json` — сгенерированные файлы данных.
+- `games.json`, `prices.json`, `limit_state.json` — сгенерированные файлы данных и состояние авто-роста лимита.
 
 ## Строгие ограничения
-1. **Не редактируй вручную** `games.json`, `prices.json` и `history.json`, если это не запрошено явно.
+1. **Не редактируй вручную** `games.json` и `prices.json`, если это не запрошено явно.
 2. Меняй только те файлы, которые напрямую относятся к поставленной задаче.
 3. Не возвращай на фронтенд (`index.html`) логику предзаказов и дат релиза (`preorder`, `releaseDate`, `preorderBadge`, `releaseDateLabel`, `ICON_CALENDAR`, `formatReleaseDate`, `modalReleaseDateHint`).
 4. В `index.html` сохраняй пропуск позиций без цен (`Object.keys(prices).length === 0`) и поддержку всех трёх языков (`ru`, `ua`, `en`).

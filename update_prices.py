@@ -18,11 +18,11 @@ HEADERS = {
 
 GAMES_FILE = "games.json"
 PRICES_FILE = "prices.json"
-HISTORY_FILE = "history.json"
+LIMIT_STATE_FILE = "limit_state.json"
 BATCH_SIZE = 20
 REQUEST_DELAY = 0.15
-MAX_HISTORY_POINTS = 120
 MAX_HIDDEN_BUNDLE_EXPAND = 1200
+REQUEST_METRICS = {"total_requests": 0, "errors": 0, "rate_limited": False}
 
 # UA идёт последним, чтобы к моменту запроса мы уже знали все игры Play Anywhere
 REGIONS = [
@@ -150,17 +150,22 @@ def fetch_json(url, timeout=25, retries=2):
     last_err = ""
     for attempt in range(retries + 1):
         req = urllib.request.Request(url, headers=HEADERS)
+        REQUEST_METRICS["total_requests"] += 1
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 return json.loads(resp.read().decode("utf-8", errors="replace")), None
         except urllib.error.HTTPError as e:
             last_err = f"HTTP {e.code}"
+            REQUEST_METRICS["errors"] += 1
+            if e.code == 429:
+                REQUEST_METRICS["rate_limited"] = True
             if e.code in (429, 500, 502, 503, 504) and attempt < retries:
                 time.sleep(0.8 * (attempt + 1))
                 continue
             return None, last_err
         except Exception as e:
             last_err = str(e)
+            REQUEST_METRICS["errors"] += 1
             if attempt < retries:
                 time.sleep(0.8 * (attempt + 1))
                 continue
@@ -621,68 +626,36 @@ def resolve_bundle_relationships(games_out):
     return linked_editions, linked_dlcs
 
 
-def update_history_file(games_out, now_dt):
-    now_utc = now_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
-    today_str = now_dt.strftime("%Y-%m-%d")
-
-    existed = os.path.exists(HISTORY_FILE)
-    prev_hist = load_json_file(HISTORY_FILE, {})
-    if not isinstance(prev_hist, dict):
-        prev_hist = {}
-    hist_games = prev_hist.get("games")
-    if not isinstance(hist_games, dict):
-        hist_games = {}
-
-    started_at = prev_hist.get("started_at") or now_utc
-    new_points = 0
-
-    for bid, ginfo in games_out.items():
-        prices = ginfo.get("prices") or {}
-        if not prices:
-            continue
-        game_hist = hist_games.setdefault(bid, {})
-        for region_code, offer in prices.items():
-            try:
-                price = round(float(offer["price"]), 2)
-                msrp = round(float(offer["msrp"]), 2)
-            except (KeyError, TypeError, ValueError):
-                continue
-            if price <= 0:
-                continue
-
-            points = game_hist.setdefault(region_code, [])
-            if not points:
-                points.append([today_str, price, msrp])
-                new_points += 1
-            else:
-                last = points[-1]
-                if abs(float(last[1]) - price) > 0.001 or abs(float(last[2]) - msrp) > 0.001:
-                    if last[0] == today_str:
-                        points[-1] = [today_str, price, msrp]
-                    else:
-                        points.append([today_str, price, msrp])
-                        if len(points) > MAX_HISTORY_POINTS:
-                            del points[:-MAX_HISTORY_POINTS]
-                    new_points += 1
-
-    if not existed or new_points > 0:
-        history_out = {
-            "started_at": started_at,
-            "updated_at": now_utc,
-            "games": hist_games,
+def save_price_update_metrics(started_at, now_dt):
+    if not os.path.exists(LIMIT_STATE_FILE):
+        return
+    try:
+        with open(LIMIT_STATE_FILE, "r", encoding="utf-8") as f:
+            state = json.load(f)
+        if not isinstance(state, dict):
+            raise ValueError("ожидался JSON-объект")
+        last_run = state.setdefault("last_run", {})
+        if not isinstance(last_run, dict):
+            raise ValueError("last_run должен быть JSON-объектом")
+        last_run["price_update"] = {
+            "date": now_dt.strftime("%Y-%m-%d"),
+            "duration_sec": round(time.monotonic() - started_at, 3),
+            "errors": REQUEST_METRICS["errors"],
+            "total_requests": REQUEST_METRICS["total_requests"],
+            "rate_limited": REQUEST_METRICS["rate_limited"],
         }
-        with open(HISTORY_FILE, "w", encoding="utf-8") as f:
-            json.dump(history_out, f, ensure_ascii=False, separators=(",", ":"))
-        h_size = os.path.getsize(HISTORY_FILE) / 1024
-        print(f"История обновлена: {HISTORY_FILE} ({h_size:.1f} KB) | новых/обновлённых точек: {new_points}")
-    else:
-        print(f"История без изменений: {HISTORY_FILE} (цены не менялись)")
+        with open(LIMIT_STATE_FILE, "w", encoding="utf-8") as f:
+            json.dump(state, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+    except (OSError, ValueError) as exc:
+        print(f"[ERROR] Не удалось обновить метрики в {LIMIT_STATE_FILE}: {exc}")
 
 
-def main():
+def run_price_update():
     now_dt = datetime.now(timezone.utc)
     now_utc = now_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
     print(f"=== UPDATE PRICES ({now_utc}) ===")
+    REQUEST_METRICS.update(total_requests=0, errors=0, rate_limited=False)
 
     prev_data = load_json_file(PRICES_FILE, {})
     prev_games = prev_data.get("games") if isinstance(prev_data, dict) else {}
@@ -847,8 +820,6 @@ def main():
     with open(PRICES_FILE, "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, separators=(",", ":"))
 
-    update_history_file(games_out, now_dt)
-
     size_kb = os.path.getsize(PRICES_FILE) / 1024
     with_img = sum(1 for g in games_out.values() if g["image"])
     print(f"\nТипы: {type_stats}")
@@ -860,6 +831,16 @@ def main():
         f"Готово: {PRICES_FILE} ({size_kb:.1f} KB) | позиций: {len(games_out)} | "
         f"с обложками: {with_img} | цены: {region_counts} | даты скидок: {end_date_counts}"
     )
+
+
+def main():
+    started_at = time.monotonic()
+    now_dt = datetime.now(timezone.utc)
+    REQUEST_METRICS.update(total_requests=0, errors=0, rate_limited=False)
+    try:
+        run_price_update()
+    finally:
+        save_price_update_metrics(started_at, now_dt)
 
 
 if __name__ == "__main__":

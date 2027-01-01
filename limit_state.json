@@ -1,0 +1,20 @@
+{
+  "current_limit": 1500,
+  "step": 250,
+  "hard_max": 4000,
+  "min_days_between_bumps": 1,
+  "max_duration_sec": 900,
+  "max_error_rate": 0.02,
+  "max_data_mb": 25,
+  "last_bump_date": "2027-01-01",
+  "last_run": {
+    "date": "2027-01-01",
+    "duration_sec": 0,
+    "errors": 0,
+    "total_requests": 0,
+    "rate_limited": false,
+    "data_mb": 0,
+    "bumped": false,
+    "stop_reason": "Ожидает первого прогона"
+  }
+}
