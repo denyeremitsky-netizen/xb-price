@@ -6,7 +6,7 @@
     <title>XB Price</title>
     <meta name="theme-color" content="#0b0f0c">
     <link rel="manifest" href="manifest.json">
-    <link rel="icon" type="image/svg+xml" href="icon.svg">
+    <link rel="icon" type="image/svg+xml" href="icon.svg?v=2">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -66,10 +66,11 @@
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col overflow-x-hidden">
+<body class="min-h-screen flex flex-col">
 
+    <div id="stickyControls" class="sticky top-0 z-40 bg-[#0E0E0E]/95 backdrop-blur-md border-b border-border">
     <!-- Header -->
-    <header class="sticky top-0 z-40 bg-[#0E0E0E]/95 backdrop-blur-md border-b border-border">
+    <header>
         <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3">
             <!-- Top Bar: Search (Left) | Centered ABXY Logo (Center) | Menu (Right) -->
             <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-3">
@@ -185,6 +186,18 @@
                             ></select>
                         </div>
 
+                        <button
+                            id="bestModeBtn"
+                            type="button"
+                            aria-pressed="false"
+                            class="w-full inline-flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer"
+                        >
+                            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                            </svg>
+                            <span id="bestModeLabel"></span>
+                        </button>
+
                         <div>
                             <span id="profileLangLabel" class="block text-[11px] font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Язык</span>
                             <button
@@ -202,32 +215,6 @@
                             </button>
                         </div>
 
-                        <div class="pt-2 border-t border-border">
-                            <button
-                                id="profileWishlistBtn"
-                                type="button"
-                                class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl bg-xbox/15 hover:bg-xbox/25 border border-xbox/40 text-xs sm:text-sm font-semibold text-white transition cursor-pointer"
-                            >
-                                <span class="flex items-center gap-2">
-                                    <svg class="w-4 h-4 text-red-400 fill-red-400 shrink-0" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
-                                    </svg>
-                                    <span id="profileWishlistLabel">Избранное</span>
-                                </span>
-                                <span id="profileWishlistCount" class="px-2 py-0.5 rounded-md bg-black/35 text-xs font-bold text-xbox-light">0</span>
-                            </button>
-                        </div>
-                        <button
-                            id="bestModeBtn"
-                            type="button"
-                            aria-pressed="false"
-                            class="w-full inline-flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer"
-                        >
-                            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-                            </svg>
-                            <span id="bestModeLabel"></span>
-                        </button>
                         <button
                             id="installAppBtn"
                             type="button"
@@ -269,9 +256,7 @@
         </div>
     </header>
 
-    <!-- Main Content -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 pb-4 sm:pb-6 space-y-3.5">
-        <nav class="-mx-3 sm:-mx-6 lg:-mx-8 p-2.5 sm:px-6 lg:px-8 bg-[#0E0E0E] border-b border-border" role="tablist" aria-label="Primary navigation">
+        <nav class="max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-2.5" role="tablist" aria-label="Primary navigation">
             <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-card" style="background-color:#161616">
                 <button type="button" role="tab" data-tab="all" class="nav-tab" aria-label="Все игры">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
@@ -284,12 +269,13 @@
                 <button type="button" role="tab" data-tab="wishlist" class="nav-tab" aria-label="Избранное">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
                     <span></span>
+                    <span id="wishlistTabCount" class="hidden text-[10px] font-bold text-gray-500"></span>
                 </button>
             </div>
         </nav>
 
         <!-- Result counter, filters and sort -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 pb-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <span id="resultCounter" class="text-xs sm:text-sm font-medium text-gray-300"></span>
             <div class="flex items-center gap-2 flex-wrap sm:flex-nowrap">
                 <button id="openFiltersBtn" type="button" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 min-w-[140px] px-3 py-1.5 rounded-xl bg-card hover:bg-elevated border border-border text-xs sm:text-sm font-medium text-white transition cursor-pointer">
@@ -304,7 +290,10 @@
                 ></select>
             </div>
         </div>
+    </div>
 
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 pb-4 sm:pb-6 space-y-3.5">
         <div id="searchTypeTabs" class="hidden items-center gap-2" role="tablist"></div>
 
         <!-- Games Grid -->
@@ -419,10 +408,7 @@
                                 <tr class="border-b border-border text-[10px] sm:text-[11px] uppercase tracking-wider text-gray-400">
                                     <th id="thRegion" class="py-2.5 pl-2.5 pr-1 sm:px-4">Регион</th>
                                     <th id="thDiscount" class="py-2.5 px-1 sm:px-2 text-center">%</th>
-                                    <th id="thPriceCombined" class="sm:hidden py-2.5 px-1 text-right">Цена</th>
-                                    <th id="thLocal" class="hidden sm:table-cell py-2.5 px-3 text-right">Местная</th>
-                                    <th id="thConverted" class="hidden sm:table-cell py-2.5 px-3 text-right">В базовой</th>
-                                    <th id="thVsPl" class="py-2.5 pl-1 pr-2.5 sm:px-3 text-right whitespace-nowrap">к PL</th>
+                                    <th id="thPrice" class="py-2.5 pl-1 pr-2.5 sm:px-4 text-right">Цена</th>
                                 </tr>
                             </thead>
                             <tbody id="compareTableBody" class="divide-y divide-border/60"></tbody>
@@ -494,10 +480,28 @@
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
                 </button>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div>
+                <h3 id="filterTypeLabel" class="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-2"></h3>
+                <div class="grid grid-cols-2 gap-2">
+                    <label class="flex items-center gap-2 p-2.5 rounded-xl bg-elevated text-sm text-gray-200 cursor-pointer"><input id="filterTypeGame" type="checkbox" class="accent-xbox-light"><span id="filterTypeGameLabel"></span></label>
+                    <label class="flex items-center gap-2 p-2.5 rounded-xl bg-elevated text-sm text-gray-200 cursor-pointer"><input id="filterTypeDlc" type="checkbox" class="accent-xbox-light"><span id="filterTypeDlcLabel"></span></label>
+                </div>
+            </div>
+            <div>
+                <h3 id="filterPlatformLabel" class="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-2"></h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <label class="flex items-center gap-2 p-2.5 rounded-xl bg-elevated text-sm text-gray-200 cursor-pointer"><input id="filterPlatformPc" type="checkbox" class="accent-xbox-light"><span id="filterPlatformPcLabel"></span></label>
+                    <label class="flex items-center gap-2 p-2.5 rounded-xl bg-elevated text-sm text-gray-200 cursor-pointer"><input id="filterPlatformConsole" type="checkbox" class="accent-xbox-light"><span id="filterPlatformConsoleLabel"></span></label>
+                    <label class="flex items-center gap-2 p-2.5 rounded-xl bg-elevated text-sm text-gray-200 cursor-pointer"><input id="filterPlatformBoth" type="checkbox" class="accent-xbox-light"><span id="filterPlatformBothLabel"></span></label>
+                </div>
+            </div>
+            <div>
+                <h3 id="filterCategoriesLabel" class="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-2"></h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 <label class="flex items-center gap-2 p-2.5 rounded-xl bg-elevated text-sm text-gray-200 cursor-pointer"><input id="filterNewDeals" type="checkbox" class="accent-xbox-light"><span id="filterNewDealsLabel"></span></label>
                 <label class="flex items-center gap-2 p-2.5 rounded-xl bg-elevated text-sm text-gray-200 cursor-pointer"><input id="filterGamePass" type="checkbox" class="accent-xbox-light"><span id="filterGamePassLabel"></span></label>
                 <label class="flex items-center gap-2 p-2.5 rounded-xl bg-elevated text-sm text-gray-200 cursor-pointer"><input id="filterPlayAnywhere" type="checkbox" class="accent-xbox-light"><span id="filterPlayAnywhereLabel"></span></label>
+                </div>
             </div>
             <div>
                 <h3 id="filterBudgetLabel" class="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-2"></h3>
@@ -618,6 +622,11 @@
                     tabWishlist: 'Избранное',
                     filterTitle: 'Фильтр',
                     filter: 'Фильтр',
+                    filterType: 'Тип',
+                    filterGame: 'Игра',
+                    filterDlc: 'DLC',
+                    filterPlatform: 'Платформа',
+                    filterCategories: 'Категории',
                     genre: 'Жанр',
                     newGames: 'Новые',
                     gamePassFilter: 'Game Pass',
@@ -666,14 +675,10 @@
                     openStore: (code) => `Xbox Store (${code})`,
                     priceIn: 'Цена в регионе',
                     bestBadge: 'Лучшая цена',
-                    basePl: 'база',
                     compareTitle: 'Сравнение цен в 5 регионах',
                     thRegion: 'Регион',
                     thDiscount: 'Скидка',
                     thPrice: 'Цена',
-                    thLocal: 'Местная цена',
-                    thConverted: 'В валюте',
-                    thVsPl: 'к PL',
                     chartTitle: 'История цен',
                     chartNow: 'Сейчас',
                     chartSinglePoint: (dt) => `Отслеживание началось ${dt} (записана 1 точка). Реальный график достроится автоматически при следующих изменениях цены.`,
@@ -698,7 +703,6 @@
                     noDirectStore: 'Нет в сторе',
                     bestShort: 'Лучшая:',
                     noPriceModalDesc: 'Прямой покупки Xbox Store в этом регионе нет. Ориентируйтесь на таблицу сравнения ниже или выберите PL, TR, UA, KR или JP.',
-                    vsPlShort: (pct) => `${pct > 0 ? '+' : ''}${pct}% к PL`,
                     openInStoreTitle: 'Открыть в Xbox Store'
                 },
                 ua: {
@@ -721,6 +725,11 @@
                     tabWishlist: 'Обране',
                     filterTitle: 'Фільтр',
                     filter: 'Фільтр',
+                    filterType: 'Тип',
+                    filterGame: 'Гра',
+                    filterDlc: 'DLC',
+                    filterPlatform: 'Платформа',
+                    filterCategories: 'Категорії',
                     genre: 'Жанр',
                     newGames: 'Нові',
                     gamePassFilter: 'Game Pass',
@@ -769,14 +778,10 @@
                     openStore: (code) => `Xbox Store (${code})`,
                     priceIn: 'Ціна в регіоні',
                     bestBadge: 'Найкраща ціна',
-                    basePl: 'база',
                     compareTitle: 'Порівняння цін у 5 регіонах',
                     thRegion: 'Регіон',
                     thDiscount: 'Знижка',
                     thPrice: 'Ціна',
-                    thLocal: 'Місцева ціна',
-                    thConverted: 'У валюті',
-                    thVsPl: 'до PL',
                     chartTitle: 'Історія цін',
                     chartNow: 'Зараз',
                     chartSinglePoint: (dt) => `Відстеження почалося ${dt} (записана 1 точка). Реальний графік добудується автоматично при наступних змінах ціни.`,
@@ -801,7 +806,6 @@
                     noDirectStore: 'Немає в сторі',
                     bestShort: 'Найкраща:',
                     noPriceModalDesc: 'Прямої купівлі Xbox Store у цьому регіоні немає. Орієнтуйтеся на таблицю порівняння нижче або оберіть PL, TR, UA, KR чи JP.',
-                    vsPlShort: (pct) => `${pct > 0 ? '+' : ''}${pct}% до PL`,
                     openInStoreTitle: 'Відкрити в Xbox Store'
                 },
                 en: {
@@ -824,6 +828,11 @@
                     tabWishlist: 'Wishlist',
                     filterTitle: 'Filters',
                     filter: 'Filter',
+                    filterType: 'Type',
+                    filterGame: 'Game',
+                    filterDlc: 'DLC',
+                    filterPlatform: 'Platform',
+                    filterCategories: 'Categories',
                     genre: 'Genre',
                     newGames: 'New',
                     gamePassFilter: 'Game Pass',
@@ -872,14 +881,10 @@
                     openStore: (code) => `Xbox Store (${code})`,
                     priceIn: 'Price in',
                     bestBadge: 'Best price',
-                    basePl: 'base',
                     compareTitle: '5-Region Price Comparison',
                     thRegion: 'Region',
                     thDiscount: 'Off',
                     thPrice: 'Price',
-                    thLocal: 'Local Price',
-                    thConverted: 'Converted',
-                    thVsPl: 'vs PL',
                     chartTitle: 'Price History',
                     chartNow: 'Now',
                     chartSinglePoint: (dt) => `Tracking started on ${dt} (1 point recorded). The real chart builds out automatically as prices change.`,
@@ -904,7 +909,6 @@
                     noDirectStore: 'Unavailable',
                     bestShort: 'Best:',
                     noPriceModalDesc: 'No direct Xbox Store purchase is available in this region. Check the comparison table below or switch to PL, TR, UA, KR, or JP.',
-                    vsPlShort: (pct) => `${pct > 0 ? '+' : ''}${pct}% vs PL`,
                     openInStoreTitle: 'Open in Xbox Store'
                 }
             };
@@ -952,6 +956,8 @@
                 search: '',
                 searchType: 'game',
                 genre: 'all',
+                types: ['game', 'dlc'],
+                platforms: ['pc', 'console', 'both'],
                 budget: 'all',
                 priceMin: null,
                 priceMax: null,
@@ -1412,17 +1418,6 @@
                 return Number(usd) * currencyObj.rateFromUSD;
             }
 
-            function getSavingsVsPL(game, convertedTarget, displayObj) {
-                const plObj = getRegion('PL');
-                const plPrice = getGamePriceInRegion(game, plObj);
-                if (!plPrice.available || plPrice.usdCurrent == null || convertedTarget == null) return null;
-                const plConverted = convertUsdToCurrency(plPrice.usdCurrent, displayObj);
-                if (!plConverted || plConverted <= 0) return null;
-                const diff = convertedTarget - plConverted;
-                const pct = Math.round((diff / plConverted) * 100);
-                return { plConverted, diff, pct };
-            }
-
             function formatMoney(amount, currencyObj) {
                 if (amount == null || !Number.isFinite(Number(amount))) return '—';
                 const noDecimals = ['KRW', 'JPY'].includes(currencyObj.currency);
@@ -1600,10 +1595,7 @@
             }
 
             function renderTabs() {
-                const count = state.wishlist.length;
-                const wishlistCountEl = document.getElementById('profileWishlistCount');
-                if (wishlistCountEl) wishlistCountEl.textContent = count;
-
+                const wishlistCount = state.wishlist.length;
                 const map = {
                     all: t('tabAll'),
                     deals: t('tabDeals'),
@@ -1613,7 +1605,16 @@
                     const key = btn.dataset.tab;
                     const active = key === state.tab;
                     btn.querySelector('span').textContent = map[key] || '';
-                    btn.setAttribute('aria-label', map[key] || '');
+                    btn.setAttribute('aria-label', key === 'wishlist' && wishlistCount
+                        ? `${map[key]} (${wishlistCount})`
+                        : (map[key] || ''));
+                    if (key === 'wishlist') {
+                        const count = document.getElementById('wishlistTabCount');
+                        count.textContent = String(wishlistCount);
+                        count.classList.toggle('hidden', wishlistCount === 0);
+                        count.classList.toggle('text-white/75', active);
+                        count.classList.toggle('text-gray-500', !active);
+                    }
                     btn.setAttribute('aria-selected', String(active));
                     btn.setAttribute('aria-pressed', String(active));
                     if (key === state.tab) {
@@ -1638,7 +1639,9 @@
             function getActiveFilterCount() {
                 return Number(state.newDealsOnly) + Number(state.gamePassOnly) + Number(state.playAnywhereOnly) +
                     Number(state.budget !== 'all' || state.priceMin !== null || state.priceMax !== null) +
-                    Number(state.genre !== 'all');
+                    Number(state.genre !== 'all') +
+                    Number(state.types.length !== 2) +
+                    Number(state.platforms.length !== 3);
             }
 
             function renderFilterButton() {
@@ -1660,6 +1663,11 @@
             }
 
             function syncFilterControls() {
+                document.getElementById('filterTypeGame').checked = filterDraft.types.includes('game');
+                document.getElementById('filterTypeDlc').checked = filterDraft.types.includes('dlc');
+                document.getElementById('filterPlatformPc').checked = filterDraft.platforms.includes('pc');
+                document.getElementById('filterPlatformConsole').checked = filterDraft.platforms.includes('console');
+                document.getElementById('filterPlatformBoth').checked = filterDraft.platforms.includes('both');
                 document.getElementById('filterNewDeals').checked = filterDraft.newDeals;
                 document.getElementById('filterGamePass').checked = filterDraft.gamePass;
                 document.getElementById('filterPlayAnywhere').checked = filterDraft.playAnywhere;
@@ -1677,6 +1685,8 @@
             function openFilterModal() {
                 const selectedTier = BUDGET_TIERS_PLN.find(tier => tier.id === state.budget);
                 filterDraft = {
+                    types: [...state.types],
+                    platforms: [...state.platforms],
                     newDeals: state.newDealsOnly,
                     gamePass: state.gamePassOnly,
                     playAnywhere: state.playAnywhereOnly,
@@ -1722,6 +1732,8 @@
                 state.newDealsOnly = filterDraft.newDeals;
                 state.gamePassOnly = filterDraft.gamePass;
                 state.playAnywhereOnly = filterDraft.playAnywhere;
+                state.types = [...filterDraft.types];
+                state.platforms = [...filterDraft.platforms];
                 state.budget = filterDraft.budget;
                 state.priceMin = state.budget === 'all' ? min : null;
                 state.priceMax = state.budget === 'all' ? max : null;
@@ -1739,6 +1751,14 @@
                 document.getElementById('genreSelect').setAttribute('aria-label', t('genre'));
                 document.getElementById('filterModalTitle').textContent = t('filterTitle');
                 document.getElementById('filterButtonLabel').textContent = t('filter');
+                document.getElementById('filterTypeLabel').textContent = t('filterType');
+                document.getElementById('filterTypeGameLabel').textContent = t('filterGame');
+                document.getElementById('filterTypeDlcLabel').textContent = t('filterDlc');
+                document.getElementById('filterPlatformLabel').textContent = t('filterPlatform');
+                document.getElementById('filterPlatformPcLabel').textContent = t('platformPc');
+                document.getElementById('filterPlatformConsoleLabel').textContent = t('platformConsole');
+                document.getElementById('filterPlatformBothLabel').textContent = t('platformBoth');
+                document.getElementById('filterCategoriesLabel').textContent = t('filterCategories');
                 document.getElementById('filterNewDealsLabel').textContent = t('newGames');
                 document.getElementById('filterGamePassLabel').textContent = t('gamePassFilter');
                 document.getElementById('filterPlayAnywhereLabel').textContent = t('playAnywhereFilter');
@@ -1757,14 +1777,10 @@
                 document.getElementById('profileRegionLabel').textContent = t('regionLabel');
                 document.getElementById('profileCurrencyLabel').textContent = t('currencyLabel');
                 document.getElementById('profileLangLabel').textContent = t('langLabel');
-                document.getElementById('profileWishlistLabel').textContent = t('tabWishlist');
                 document.querySelectorAll('.search-input').forEach(inp => { inp.placeholder = t('search'); });
                 document.getElementById('thRegion').textContent = t('thRegion');
                 document.getElementById('thDiscount').textContent = t('thDiscount');
-                document.getElementById('thPriceCombined').textContent = t('thPrice');
-                document.getElementById('thLocal').textContent = t('thLocal');
-                document.getElementById('thConverted').textContent = t('thConverted');
-                document.getElementById('thVsPl').textContent = t('thVsPl');
+                document.getElementById('thPrice').textContent = t('thPrice');
                 document.getElementById('saveAlertBtn').textContent = t('save');
                 document.getElementById('removeAlertBtn').textContent = t('remove');
                 updateStatusUI();
@@ -1786,6 +1802,13 @@
 
                 const matchesEdition = (game, groupTitle) => {
                     if (state.genre !== 'all' && game.category !== state.genre) return false;
+                    if (state.types.length !== 2) {
+                        const type = game.itemType === 'dlc'
+                            ? 'dlc'
+                            : (['game', 'edition', 'bundle'].includes(game.itemType) ? 'game' : null);
+                        if (!type || !state.types.includes(type)) return false;
+                    }
+                    if (state.platforms.length !== 3 && !state.platforms.includes(game.platform)) return false;
                     if (q) {
                         const hit = game.title.toLowerCase().includes(q) ||
                             (game.bigId && game.bigId.toLowerCase().includes(q)) ||
@@ -2424,22 +2447,9 @@
                                     <span class="inline-flex items-center gap-1 sm:gap-2">${getFlagSvg(row.region.code, 'w-3.5 h-[10px] sm:w-4 sm:h-[11px]')} <span>${escapeHtml(row.region.names[state.lang])}</span></span>
                                 </td>
                                 <td class="py-2.5 px-1 sm:px-2 text-center whitespace-nowrap">—</td>
-                                <td class="sm:hidden py-2.5 px-1 text-right whitespace-nowrap text-[10px]">${escapeHtml(t('noDirectStore'))}</td>
-                                <td class="hidden sm:table-cell py-2.5 px-3 text-right whitespace-nowrap text-xs">${escapeHtml(t('noDirectStore'))}</td>
-                                <td class="hidden sm:table-cell py-2.5 px-3 text-right whitespace-nowrap">—</td>
-                                <td class="py-2.5 pl-1 pr-2.5 sm:px-3 text-right whitespace-nowrap">—</td>
+                                <td class="py-2.5 pl-1 pr-2.5 sm:px-4 text-right whitespace-nowrap text-xs">${escapeHtml(t('noDirectStore'))}</td>
                             </tr>
                         `;
-                    }
-
-                    const vsPl = row.region.code === 'PL' ? null : getSavingsVsPL(game, row.converted, displayObj);
-                    let vsPlHtml = `<span class="text-gray-500 text-[10px] sm:text-xs">—</span>`;
-                    if (row.region.code === 'PL') {
-                        vsPlHtml = `<span class="text-gray-400 text-[10px] sm:text-xs">${escapeHtml(t('basePl'))}</span>`;
-                    } else if (vsPl) {
-                        const cls = vsPl.pct < 0 ? 'text-xbox-light font-semibold' : vsPl.pct > 0 ? 'text-red-400' : 'text-gray-400';
-                        const sign = vsPl.pct > 0 ? '+' : '';
-                        vsPlHtml = `<div class="${cls} leading-tight">${sign}${vsPl.pct}%</div><div class="text-[9px] sm:text-[10px] text-gray-500">${vsPl.diff > 0 ? '+' : ''}${escapeHtml(formatMoney(vsPl.diff, displayObj))}</div>`;
                     }
 
                     const smRow = row.discount > 0 ? getSaleEndMeta(row.end) : null;
@@ -2460,13 +2470,10 @@
                                 ${isBest ? `<span class="block sm:inline-block mt-1 sm:mt-0 sm:ml-1.5 w-fit px-1.5 py-0.5 rounded bg-xbox/30 text-xbox-light text-[9px] sm:text-[10px] font-bold leading-none">${escapeHtml(t('bestBadge'))}</span>` : ''}
                             </td>
                             <td class="py-2.5 px-1 sm:px-2 text-center whitespace-nowrap">${discHtml}</td>
-                            <td class="sm:hidden py-2.5 px-1 text-right whitespace-nowrap">
+                            <td class="py-2.5 pl-1 pr-2.5 sm:px-4 text-right whitespace-nowrap">
                                 <div class="leading-tight ${isBest ? 'text-xbox-light font-bold' : 'font-semibold text-white'}">${escapeHtml(formatMoney(row.converted, displayObj))}</div>
                                 ${showLocalBelow ? `<div class="text-[9px] text-gray-400 leading-tight mt-0.5">${escapeHtml(formatMoney(row.localCurrent, row.currencyObj))}</div>` : ''}
                             </td>
-                            <td class="hidden sm:table-cell py-2.5 px-3 text-right whitespace-nowrap">${escapeHtml(formatMoney(row.localCurrent, row.currencyObj))}</td>
-                            <td class="hidden sm:table-cell py-2.5 px-3 text-right whitespace-nowrap ${isBest ? 'text-xbox-light font-bold' : ''}">${escapeHtml(formatMoney(row.converted, displayObj))}</td>
-                            <td class="py-2.5 pl-1 pr-2.5 sm:px-3 text-right whitespace-nowrap">${vsPlHtml}</td>
                         </tr>
                     `;
                 }).join('');
@@ -2883,18 +2890,11 @@
                 });
             });
 
-            document.getElementById('profileWishlistBtn').addEventListener('click', () => {
-                state.tab = 'wishlist';
-                state.visibleCount = VISIBLE_STEP;
-                renderTabs();
-                renderGames();
-                closeProfileMenu();
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            });
-
             document.getElementById('logoHomeBtn').addEventListener('click', () => {
                 state.tab = 'all';
                 state.genre = 'all';
+                state.types = ['game', 'dlc'];
+                state.platforms = ['pc', 'console', 'both'];
                 state.budget = 'all';
                 state.priceMin = null;
                 state.priceMax = null;
@@ -2993,6 +2993,27 @@
             });
             document.getElementById('filterModal').addEventListener('change', e => {
                 if (!filterDraft) return;
+                const typeInputs = {
+                    filterTypeGame: 'game',
+                    filterTypeDlc: 'dlc'
+                };
+                const platformInputs = {
+                    filterPlatformPc: 'pc',
+                    filterPlatformConsole: 'console',
+                    filterPlatformBoth: 'both'
+                };
+                if (typeInputs[e.target.id]) {
+                    const value = typeInputs[e.target.id];
+                    filterDraft.types = e.target.checked
+                        ? [...new Set([...filterDraft.types, value])]
+                        : filterDraft.types.filter(type => type !== value);
+                }
+                if (platformInputs[e.target.id]) {
+                    const value = platformInputs[e.target.id];
+                    filterDraft.platforms = e.target.checked
+                        ? [...new Set([...filterDraft.platforms, value])]
+                        : filterDraft.platforms.filter(platform => platform !== value);
+                }
                 if (e.target.id === 'filterNewDeals') filterDraft.newDeals = e.target.checked;
                 if (e.target.id === 'filterGamePass') filterDraft.gamePass = e.target.checked;
                 if (e.target.id === 'filterPlayAnywhere') filterDraft.playAnywhere = e.target.checked;
@@ -3016,6 +3037,8 @@
             });
             document.getElementById('resetFiltersBtn').addEventListener('click', () => {
                 filterDraft = {
+                    types: ['game', 'dlc'],
+                    platforms: ['pc', 'console', 'both'],
                     newDeals: false,
                     gamePass: false,
                     playAnywhere: false,
