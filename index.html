@@ -7,6 +7,7 @@
     <meta name="theme-color" content="#0b0f0c">
     <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/svg+xml" href="icon.svg?v=2">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -211,6 +212,17 @@
                                 </span>
                                 <span class="text-[11px] font-medium text-gray-400">RU / UA / EN</span>
                             </button>
+                        </div>
+
+                        <div id="accountSection" class="pt-3 border-t border-border">
+                            <div id="accountSignedOut">
+                                <button id="openAuthModalBtn" type="button" class="w-full px-3 py-2.5 rounded-xl bg-xbox hover:bg-xbox-light text-sm font-semibold text-white transition cursor-pointer"></button>
+                            </div>
+                            <div id="accountSignedIn" class="hidden space-y-2">
+                                <div id="accountIdentity" class="text-sm font-semibold text-white truncate"></div>
+                                <div id="accountSyncStatus" class="text-xs text-gray-400" role="status" aria-live="polite"></div>
+                                <button id="openProfileModalBtn" type="button" class="w-full px-3 py-2 rounded-xl bg-elevated hover:bg-border border border-border text-sm font-semibold text-white transition cursor-pointer"></button>
+                            </div>
                         </div>
 
                         <button
@@ -502,12 +514,68 @@
         </section>
     </div>
 
+    <div id="authModal" class="hidden fixed inset-0 z-[70] bg-black/80 backdrop-blur-sm items-center justify-center p-3 sm:p-6">
+        <section class="w-full max-w-md rounded-2xl bg-[#161616] border border-border shadow-2xl p-5 sm:p-6 space-y-4" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+            <div class="flex items-center justify-between gap-3">
+                <h2 id="authModalTitle" class="text-lg font-bold text-white"></h2>
+                <button id="closeAuthModalBtn" type="button" class="w-8 h-8 rounded-lg bg-elevated hover:bg-border text-gray-300 flex items-center justify-center" aria-label="Close">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+                <button id="authSignInModeBtn" type="button" class="px-3 py-2 rounded-xl text-sm font-semibold transition"></button>
+                <button id="authSignUpModeBtn" type="button" class="px-3 py-2 rounded-xl text-sm font-semibold transition"></button>
+            </div>
+            <form id="authForm" class="space-y-3">
+                <label class="block text-xs font-semibold text-gray-300">
+                    <span id="authEmailLabel"></span>
+                    <input id="authEmailInput" type="email" autocomplete="email" required class="mt-1 w-full px-3 py-2.5 rounded-xl bg-elevated border border-border text-sm text-white focus:outline-none focus:border-xbox-light">
+                </label>
+                <label class="block text-xs font-semibold text-gray-300">
+                    <span id="authPasswordLabel"></span>
+                    <input id="authPasswordInput" type="password" autocomplete="current-password" required minlength="6" class="mt-1 w-full px-3 py-2.5 rounded-xl bg-elevated border border-border text-sm text-white focus:outline-none focus:border-xbox-light">
+                </label>
+                <p id="authMessage" class="hidden text-xs leading-relaxed" role="status" aria-live="polite"></p>
+                <p id="authConfirmationHint" class="hidden text-xs leading-relaxed text-gray-400"></p>
+                <button id="authSubmitBtn" type="submit" class="w-full px-3 py-2.5 rounded-xl bg-xbox hover:bg-xbox-light text-sm font-semibold text-white transition cursor-pointer"></button>
+            </form>
+        </section>
+    </div>
+
+    <div id="profileModal" class="hidden fixed inset-0 z-[70] bg-black/80 backdrop-blur-sm items-center justify-center p-3 sm:p-6">
+        <section class="w-full max-w-md rounded-2xl bg-[#161616] border border-border shadow-2xl p-5 sm:p-6 space-y-4" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+            <div class="flex items-center justify-between gap-3">
+                <h2 id="profileModalTitle" class="text-lg font-bold text-white"></h2>
+                <button id="closeProfileModalBtn" type="button" class="w-8 h-8 rounded-lg bg-elevated hover:bg-border text-gray-300 flex items-center justify-center" aria-label="Close">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+            </div>
+            <p id="profileEmail" class="text-sm text-gray-400 break-all"></p>
+            <label class="block text-xs font-semibold text-gray-300">
+                <span id="profileNameLabel"></span>
+                <input id="profileNameInput" type="text" maxlength="80" autocomplete="name" class="mt-1 w-full px-3 py-2.5 rounded-xl bg-elevated border border-border text-sm text-white focus:outline-none focus:border-xbox-light">
+            </label>
+            <p id="profileMessage" class="hidden text-xs leading-relaxed" role="status" aria-live="polite"></p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button id="saveProfileBtn" type="button" class="px-3 py-2.5 rounded-xl bg-xbox hover:bg-xbox-light text-sm font-semibold text-white transition cursor-pointer"></button>
+                <button id="syncProfileBtn" type="button" class="px-3 py-2.5 rounded-xl bg-elevated hover:bg-border border border-border text-sm font-semibold text-white transition cursor-pointer"></button>
+            </div>
+            <button id="signOutBtn" type="button" class="w-full px-3 py-2.5 rounded-xl border border-red-500/40 text-sm font-semibold text-red-300 hover:bg-red-500/10 transition cursor-pointer"></button>
+        </section>
+    </div>
+
     <!-- Toast Container -->
     <div id="toastContainer" class="fixed bottom-4 right-4 left-4 sm:left-auto z-[60] flex flex-col gap-2 pointer-events-none"></div>
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             'use strict';
+
+            const SUPABASE_URL = 'https://elwpbwxjmnvixjqumwmg.supabase.co';
+            const SUPABASE_ANON_KEY = 'sb_publishable_3dYCC0sKlf81yJRDUsvRhw_Ek6Ljg2y';
+            const supabaseClient = window.supabase
+                ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+                : null;
 
             const REGIONS = [
                 { code: 'PL', locale: 'pl-pl', currency: 'PLN', symbol: 'zł', rateFromUSD: 4.00, names: { ru: 'Польша', ua: 'Польща', en: 'Poland' } },
@@ -674,7 +742,31 @@
                     noDirectStore: 'Нет в сторе',
                     bestShort: 'Лучшая:',
                     noPriceModalDesc: 'Прямой покупки Xbox Store в этом регионе нет. Ориентируйтесь на таблицу сравнения ниже или выберите PL, TR, UA, KR или JP.',
-                    openInStoreTitle: 'Открыть в Xbox Store'
+                    openInStoreTitle: 'Открыть в Xbox Store',
+                    accountSignIn: 'Войти / Регистрация',
+                    openProfile: 'Профиль',
+                    syncSynced: 'Синхронизировано',
+                    syncSaving: 'Сохранение...',
+                    syncError: 'Ошибка синхронизации',
+                    authTitleSignIn: 'Вход в аккаунт',
+                    authTitleSignUp: 'Регистрация',
+                    authModeSignIn: 'Вход',
+                    authModeSignUp: 'Регистрация',
+                    authEmail: 'Email',
+                    authPassword: 'Пароль',
+                    authSubmitSignIn: 'Войти',
+                    authSubmitSignUp: 'Зарегистрироваться',
+                    authConfirmationHint: 'Если включено подтверждение почты, откройте письмо от Supabase и подтвердите адрес, затем войдите.',
+                    authErrorPrefix: 'Не удалось выполнить запрос:',
+                    authUnavailable: 'Сервис входа временно недоступен. Проверьте подключение к интернету.',
+                    authSignUpSuccess: 'Аккаунт создан.',
+                    profileTitle: 'Профиль',
+                    profileName: 'Имя',
+                    profileSave: 'Сохранить',
+                    profileSyncNow: 'Синхронизировать сейчас',
+                    profileSignOut: 'Выйти',
+                    profileSaved: 'Имя сохранено.',
+                    profileSyncError: 'Не удалось синхронизировать данные. Изменения останутся на этом устройстве.'
                 },
                 ua: {
                     htmlLang: 'uk',
@@ -768,7 +860,31 @@
                     noDirectStore: 'Немає в сторі',
                     bestShort: 'Найкраща:',
                     noPriceModalDesc: 'Прямої купівлі Xbox Store у цьому регіоні немає. Орієнтуйтеся на таблицю порівняння нижче або оберіть PL, TR, UA, KR чи JP.',
-                    openInStoreTitle: 'Відкрити в Xbox Store'
+                    openInStoreTitle: 'Відкрити в Xbox Store',
+                    accountSignIn: 'Увійти / Реєстрація',
+                    openProfile: 'Профіль',
+                    syncSynced: 'Синхронізовано',
+                    syncSaving: 'Збереження...',
+                    syncError: 'Помилка синхронізації',
+                    authTitleSignIn: 'Вхід до акаунта',
+                    authTitleSignUp: 'Реєстрація',
+                    authModeSignIn: 'Вхід',
+                    authModeSignUp: 'Реєстрація',
+                    authEmail: 'Email',
+                    authPassword: 'Пароль',
+                    authSubmitSignIn: 'Увійти',
+                    authSubmitSignUp: 'Зареєструватися',
+                    authConfirmationHint: 'Якщо ввімкнено підтвердження пошти, відкрийте лист від Supabase і підтвердьте адресу, а потім увійдіть.',
+                    authErrorPrefix: 'Не вдалося виконати запит:',
+                    authUnavailable: 'Сервіс входу тимчасово недоступний. Перевірте підключення до інтернету.',
+                    authSignUpSuccess: 'Акаунт створено.',
+                    profileTitle: 'Профіль',
+                    profileName: "Ім'я",
+                    profileSave: 'Зберегти',
+                    profileSyncNow: 'Синхронізувати зараз',
+                    profileSignOut: 'Вийти',
+                    profileSaved: "Ім'я збережено.",
+                    profileSyncError: 'Не вдалося синхронізувати дані. Зміни залишаться на цьому пристрої.'
                 },
                 en: {
                     htmlLang: 'en',
@@ -862,7 +978,31 @@
                     noDirectStore: 'Unavailable',
                     bestShort: 'Best:',
                     noPriceModalDesc: 'No direct Xbox Store purchase is available in this region. Check the comparison table below or switch to PL, TR, UA, KR, or JP.',
-                    openInStoreTitle: 'Open in Xbox Store'
+                    openInStoreTitle: 'Open in Xbox Store',
+                    accountSignIn: 'Sign in / Sign up',
+                    openProfile: 'Profile',
+                    syncSynced: 'Synced',
+                    syncSaving: 'Saving...',
+                    syncError: 'Sync error',
+                    authTitleSignIn: 'Sign in',
+                    authTitleSignUp: 'Create account',
+                    authModeSignIn: 'Sign in',
+                    authModeSignUp: 'Sign up',
+                    authEmail: 'Email',
+                    authPassword: 'Password',
+                    authSubmitSignIn: 'Sign in',
+                    authSubmitSignUp: 'Create account',
+                    authConfirmationHint: 'If email confirmation is enabled, open the message from Supabase and confirm your address, then sign in.',
+                    authErrorPrefix: 'Request failed:',
+                    authUnavailable: 'Sign-in is temporarily unavailable. Check your internet connection.',
+                    authSignUpSuccess: 'Account created.',
+                    profileTitle: 'Profile',
+                    profileName: 'Name',
+                    profileSave: 'Save',
+                    profileSyncNow: 'Sync now',
+                    profileSignOut: 'Sign out',
+                    profileSaved: 'Name saved.',
+                    profileSyncError: 'Could not sync data. Your changes will remain on this device.'
                 }
             };
 
@@ -934,9 +1074,226 @@
             let groupByGameId = new Map();
             let filterDraft = null;
             let deferredInstallPrompt = null;
+            let authenticatedUser = null;
+            let activeProfileUserId = null;
+            let profileDisplayName = '';
+            let cloudSyncTimer = null;
+            let cloudSyncState = 'synced';
+            let authMode = 'signin';
 
             function t(key) {
                 return (I18N[state.lang] && I18N[state.lang][key]) || I18N.ru[key] || key;
+            }
+
+            function setModalOpen(id, open) {
+                const modal = document.getElementById(id);
+                modal.classList.toggle('hidden', !open);
+                modal.classList.toggle('flex', open);
+            }
+
+            function setAuthMessage(message, isError = false) {
+                const el = document.getElementById('authMessage');
+                el.textContent = message;
+                el.classList.toggle('hidden', !message);
+                el.classList.toggle('text-red-300', isError);
+                el.classList.toggle('text-xbox-light', !isError);
+            }
+
+            function setProfileMessage(message, isError = false) {
+                const el = document.getElementById('profileMessage');
+                el.textContent = message;
+                el.classList.toggle('hidden', !message);
+                el.classList.toggle('text-red-300', isError);
+                el.classList.toggle('text-xbox-light', !isError);
+            }
+
+            function renderAccountUI() {
+                const signedIn = Boolean(authenticatedUser);
+                document.getElementById('accountSignedOut').classList.toggle('hidden', signedIn);
+                document.getElementById('accountSignedIn').classList.toggle('hidden', !signedIn);
+                if (!signedIn) return;
+
+                document.getElementById('accountIdentity').textContent =
+                    profileDisplayName || authenticatedUser.email || '';
+                const statusEl = document.getElementById('accountSyncStatus');
+                statusEl.textContent = t(cloudSyncState === 'saving'
+                    ? 'syncSaving'
+                    : cloudSyncState === 'error' ? 'syncError' : 'syncSynced');
+                statusEl.classList.toggle('text-red-300', cloudSyncState === 'error');
+                statusEl.classList.toggle('text-gray-400', cloudSyncState !== 'error');
+            }
+
+            function setCloudSyncState(nextState) {
+                cloudSyncState = nextState;
+                renderAccountUI();
+            }
+
+            function renderAuthMode() {
+                const signIn = authMode === 'signin';
+                document.getElementById('authModalTitle').textContent = t(signIn ? 'authTitleSignIn' : 'authTitleSignUp');
+                document.getElementById('authSignInModeBtn').textContent = t('authModeSignIn');
+                document.getElementById('authSignUpModeBtn').textContent = t('authModeSignUp');
+                document.getElementById('authSubmitBtn').textContent = t(signIn ? 'authSubmitSignIn' : 'authSubmitSignUp');
+                document.getElementById('authPasswordInput').autocomplete = signIn ? 'current-password' : 'new-password';
+                document.getElementById('authConfirmationHint').textContent = t('authConfirmationHint');
+                document.getElementById('authConfirmationHint').classList.toggle('hidden', signIn);
+                document.getElementById('authSignInModeBtn').className = `px-3 py-2 rounded-xl text-sm font-semibold transition ${signIn ? 'bg-xbox text-white' : 'bg-elevated text-gray-300 hover:bg-border'}`;
+                document.getElementById('authSignUpModeBtn').className = `px-3 py-2 rounded-xl text-sm font-semibold transition ${!signIn ? 'bg-xbox text-white' : 'bg-elevated text-gray-300 hover:bg-border'}`;
+            }
+
+            function getProfilePayload(userId = authenticatedUser && authenticatedUser.id) {
+                return {
+                    id: userId,
+                    display_name: profileDisplayName || null,
+                    preferred_region: state.region,
+                    preferred_currency: state.displayCurrency,
+                    preferred_lang: state.lang,
+                    favorites: state.wishlist,
+                    alerts: state.alerts,
+                    updated_at: new Date().toISOString()
+                };
+            }
+
+            function persistProfileLocally() {
+                localStorage.setItem(KEYS.wishlist, JSON.stringify(state.wishlist));
+                localStorage.setItem(KEYS.alerts, JSON.stringify(state.alerts));
+                localStorage.setItem(KEYS.region, state.region);
+                localStorage.setItem(KEYS.displayCurrency, state.displayCurrency);
+                localStorage.setItem(KEYS.lang, state.lang);
+            }
+
+            function mergeProfileAlerts(cloudAlerts, localAlerts) {
+                const merged = { ...cloudAlerts, ...localAlerts };
+                for (const [gameId, alert] of Object.entries(merged)) {
+                    const amount = typeof alert === 'number'
+                        ? alert
+                        : alert && typeof alert === 'object' && alert.amount !== null && alert.amount !== undefined
+                            ? Number(alert.amount)
+                            : NaN;
+                    const currency = alert && typeof alert === 'object' && typeof alert.currency === 'string'
+                        ? alert.currency
+                        : state.displayCurrency;
+                    if (Number.isFinite(amount) && currency) merged[gameId] = { amount, currency };
+                }
+                return merged;
+            }
+
+            async function syncProfileNow() {
+                if (!authenticatedUser || !supabaseClient) return false;
+                setCloudSyncState('saving');
+                try {
+                    const { error } = await supabaseClient
+                        .from('user_profiles')
+                        .upsert(getProfilePayload(), { onConflict: 'id' });
+                    if (error) {
+                        setCloudSyncState('error');
+                        setProfileMessage(t('profileSyncError'), true);
+                        return false;
+                    }
+                } catch {
+                    setCloudSyncState('error');
+                    setProfileMessage(t('profileSyncError'), true);
+                    return false;
+                }
+                setCloudSyncState('synced');
+                return true;
+            }
+
+            function scheduleCloudSync() {
+                if (!authenticatedUser) return;
+                setCloudSyncState('saving');
+                clearTimeout(cloudSyncTimer);
+                cloudSyncTimer = setTimeout(() => {
+                    void syncProfileNow();
+                }, 800);
+            }
+
+            function applyCloudSettings(profile) {
+                if (typeof profile.preferred_region === 'string' &&
+                    REGIONS.some(region => region.code === profile.preferred_region)) {
+                    state.region = profile.preferred_region;
+                    localStorage.setItem(KEYS.region, state.region);
+                }
+                if (typeof profile.preferred_currency === 'string' &&
+                    getAllDisplayCurrencies().some(currency => currency.currency === profile.preferred_currency)) {
+                    state.displayCurrency = profile.preferred_currency;
+                    localStorage.setItem(KEYS.displayCurrency, state.displayCurrency);
+                }
+                if (['ru', 'ua', 'en'].includes(profile.preferred_lang)) {
+                    state.lang = profile.preferred_lang;
+                    localStorage.setItem(KEYS.lang, state.lang);
+                }
+            }
+
+            async function loadCloudProfile(user) {
+                if (!supabaseClient) {
+                    setCloudSyncState('error');
+                    return;
+                }
+                setCloudSyncState('saving');
+                let profile;
+                let error;
+                try {
+                    const result = await supabaseClient
+                        .from('user_profiles')
+                        .select('*')
+                        .eq('id', user.id)
+                        .maybeSingle();
+                    profile = result.data;
+                    error = result.error;
+                } catch {
+                    setCloudSyncState('error');
+                    return;
+                }
+                if (error || authenticatedUser?.id !== user.id) {
+                    if (error) setCloudSyncState('error');
+                    return;
+                }
+
+                const localAlerts = state.alerts && typeof state.alerts === 'object' && !Array.isArray(state.alerts)
+                    ? state.alerts
+                    : {};
+                let cloudAlerts = {};
+                if (profile) {
+                    profileDisplayName = typeof profile.display_name === 'string' ? profile.display_name : '';
+                    const localFavorites = Array.isArray(state.wishlist) ? state.wishlist : [];
+                    const cloudFavorites = Array.isArray(profile.favorites) ? profile.favorites : [];
+                    state.wishlist = [...new Set([...cloudFavorites, ...localFavorites]
+                        .filter(id => typeof id === 'string')
+                        .map(id => id.toLowerCase()))];
+                    cloudAlerts = profile.alerts && typeof profile.alerts === 'object' && !Array.isArray(profile.alerts)
+                        ? profile.alerts
+                        : {};
+                    applyCloudSettings(profile);
+                } else {
+                    profileDisplayName = '';
+                }
+
+                state.alerts = mergeProfileAlerts(cloudAlerts, localAlerts);
+                persistProfileLocally();
+                applyTranslations();
+                renderGames();
+                renderAccountUI();
+                await syncProfileNow();
+            }
+
+            async function handleAuthSession(session) {
+                const user = session && session.user;
+                if (!user) {
+                    authenticatedUser = null;
+                    activeProfileUserId = null;
+                    profileDisplayName = '';
+                    clearTimeout(cloudSyncTimer);
+                    setCloudSyncState('synced');
+                    renderAccountUI();
+                    return;
+                }
+                authenticatedUser = user;
+                renderAccountUI();
+                if (activeProfileUserId === user.id) return;
+                profileDisplayName = '';
+                activeProfileUserId = user.id;
+                await loadCloudProfile(user);
             }
 
             function escapeHtml(val) {
@@ -1680,12 +2037,23 @@
                 document.getElementById('profileRegionLabel').textContent = t('regionLabel');
                 document.getElementById('profileCurrencyLabel').textContent = t('currencyLabel');
                 document.getElementById('profileLangLabel').textContent = t('langLabel');
+                document.getElementById('openAuthModalBtn').textContent = t('accountSignIn');
+                document.getElementById('openProfileModalBtn').textContent = t('openProfile');
+                document.getElementById('authEmailLabel').textContent = t('authEmail');
+                document.getElementById('authPasswordLabel').textContent = t('authPassword');
+                document.getElementById('profileModalTitle').textContent = t('profileTitle');
+                document.getElementById('profileNameLabel').textContent = t('profileName');
+                document.getElementById('saveProfileBtn').textContent = t('profileSave');
+                document.getElementById('syncProfileBtn').textContent = t('profileSyncNow');
+                document.getElementById('signOutBtn').textContent = t('profileSignOut');
                 document.querySelectorAll('.search-input').forEach(inp => { inp.placeholder = t('search'); });
                 document.getElementById('thRegion').textContent = t('thRegion');
                 document.getElementById('thDiscount').textContent = t('thDiscount');
                 document.getElementById('thPrice').textContent = t('thPrice');
                 document.getElementById('saveAlertBtn').textContent = t('save');
                 document.getElementById('removeAlertBtn').textContent = t('remove');
+                renderAuthMode();
+                renderAccountUI();
                 updateStatusUI();
                 renderRegionPicker();
                 renderDisplayCurrencySelect();
@@ -2529,6 +2897,7 @@
                 if (idx >= 0) state.wishlist.splice(idx, 1);
                 else state.wishlist.push(gameId);
                 localStorage.setItem(KEYS.wishlist, JSON.stringify(state.wishlist));
+                scheduleCloudSync();
                 renderTabs();
                 renderGames();
                 if (state.selectedGameId) {
@@ -2553,6 +2922,94 @@
             const searchToggleBtn = document.getElementById('searchToggleBtn');
             const mobileSearchRow = document.getElementById('mobileSearchRow');
             const searchInputMobile = document.getElementById('searchInputMobile');
+
+            document.getElementById('openAuthModalBtn').addEventListener('click', () => {
+                closeProfileMenu();
+                authMode = 'signin';
+                setAuthMessage('');
+                setModalOpen('authModal', true);
+                renderAuthMode();
+                document.getElementById('authEmailInput').focus();
+            });
+            document.getElementById('openProfileModalBtn').addEventListener('click', () => {
+                closeProfileMenu();
+                document.getElementById('profileEmail').textContent = authenticatedUser?.email || '';
+                document.getElementById('profileNameInput').value = profileDisplayName;
+                setProfileMessage('');
+                setModalOpen('profileModal', true);
+            });
+            document.getElementById('closeAuthModalBtn').addEventListener('click', () => setModalOpen('authModal', false));
+            document.getElementById('closeProfileModalBtn').addEventListener('click', () => setModalOpen('profileModal', false));
+            document.getElementById('authModal').addEventListener('click', event => {
+                if (event.target.id === 'authModal') setModalOpen('authModal', false);
+            });
+            document.getElementById('profileModal').addEventListener('click', event => {
+                if (event.target.id === 'profileModal') setModalOpen('profileModal', false);
+            });
+            document.getElementById('authSignInModeBtn').addEventListener('click', () => {
+                authMode = 'signin';
+                setAuthMessage('');
+                renderAuthMode();
+            });
+            document.getElementById('authSignUpModeBtn').addEventListener('click', () => {
+                authMode = 'signup';
+                setAuthMessage('');
+                renderAuthMode();
+            });
+            document.getElementById('authForm').addEventListener('submit', async event => {
+                event.preventDefault();
+                if (!supabaseClient) {
+                    setAuthMessage(t('authUnavailable'), true);
+                    return;
+                }
+                const submitButton = document.getElementById('authSubmitBtn');
+                const email = document.getElementById('authEmailInput').value.trim();
+                const password = document.getElementById('authPasswordInput').value;
+                submitButton.disabled = true;
+                setAuthMessage('');
+                try {
+                    const result = authMode === 'signin'
+                        ? await supabaseClient.auth.signInWithPassword({ email, password })
+                        : await supabaseClient.auth.signUp({ email, password });
+                    if (result.error) {
+                        setAuthMessage(`${t('authErrorPrefix')} ${result.error.message}`, true);
+                    } else if (authMode === 'signup' && !result.data.session) {
+                        setAuthMessage(t('authSignUpSuccess'));
+                    } else {
+                        setAuthMessage('');
+                        setModalOpen('authModal', false);
+                    }
+                } catch {
+                    setAuthMessage(t('authUnavailable'), true);
+                } finally {
+                    submitButton.disabled = false;
+                }
+            });
+            document.getElementById('saveProfileBtn').addEventListener('click', () => {
+                if (!authenticatedUser) return;
+                profileDisplayName = document.getElementById('profileNameInput').value.trim();
+                renderAccountUI();
+                setProfileMessage(t('profileSaved'));
+                scheduleCloudSync();
+            });
+            document.getElementById('syncProfileBtn').addEventListener('click', async () => {
+                clearTimeout(cloudSyncTimer);
+                setProfileMessage('');
+                if (await syncProfileNow()) setProfileMessage(t('syncSynced'));
+            });
+            document.getElementById('signOutBtn').addEventListener('click', async () => {
+                if (!supabaseClient) {
+                    setProfileMessage(t('authUnavailable'), true);
+                    return;
+                }
+                try {
+                    const { error } = await supabaseClient.auth.signOut();
+                    if (error) setProfileMessage(`${t('authErrorPrefix')} ${error.message}`, true);
+                    else setModalOpen('profileModal', false);
+                } catch {
+                    setProfileMessage(t('authUnavailable'), true);
+                }
+            });
 
             function closeRegionList() {
                 regionDropdownList.classList.add('hidden');
@@ -2602,6 +3059,7 @@
                 state.region = btn.dataset.region;
                 state.visibleCount = VISIBLE_STEP;
                 localStorage.setItem(KEYS.region, state.region);
+                scheduleCloudSync();
                 closeRegionList();
                 renderRegionPicker();
                 renderGames();
@@ -2691,6 +3149,7 @@
                     if (state.priceMax !== null) state.priceMax = state.priceMax * newRate / oldRate;
                 }
                 localStorage.setItem(KEYS.displayCurrency, state.displayCurrency);
+                scheduleCloudSync();
                 renderFilterButton();
                 renderBudgetPresets();
                 renderGames();
@@ -2701,6 +3160,7 @@
                 const order = ['ru', 'ua', 'en'];
                 state.lang = order[(order.indexOf(state.lang) + 1) % order.length];
                 localStorage.setItem(KEYS.lang, state.lang);
+                scheduleCloudSync();
                 applyTranslations();
                 renderGames();
                 renderSearchSuggestions();
@@ -2870,6 +3330,7 @@
                     currency: getDisplayCurrencyObj().currency
                 };
                 localStorage.setItem(KEYS.alerts, JSON.stringify(state.alerts));
+                scheduleCloudSync();
                 updateActiveAlertUI(state.selectedGameId);
                 showToast(t('alertSaved'));
             });
@@ -2878,6 +3339,7 @@
                 if (!state.selectedGameId) return;
                 delete state.alerts[state.selectedGameId];
                 localStorage.setItem(KEYS.alerts, JSON.stringify(state.alerts));
+                scheduleCloudSync();
                 document.getElementById('targetPriceInput').value = '';
                 updateActiveAlertUI(state.selectedGameId);
                 showToast(t('alertRemoved'));
@@ -2916,6 +3378,14 @@
             });
             if ('serviceWorker' in navigator) {
                 navigator.serviceWorker.register('./sw.js').catch(error => console.error('Service worker registration failed:', error));
+            }
+
+            if (supabaseClient) {
+                supabaseClient.auth.onAuthStateChange((_event, session) => {
+                    setTimeout(() => {
+                        void handleAuthSession(session);
+                    }, 0);
+                });
             }
 
             applyTranslations();
