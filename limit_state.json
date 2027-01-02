@@ -9,18 +9,18 @@
   "last_bump_date": "2027-01-02",
   "last_run": {
     "date": "2027-01-02",
-    "duration_sec": 256.679,
-    "errors": 0,
-    "total_requests": 1513,
+    "duration_sec": 321.796,
+    "errors": 8,
+    "total_requests": 1706,
     "rate_limited": false,
-    "data_mb": 2.96,
-    "bumped": true,
-    "stop_reason": "Все предохранители пройдены",
+    "data_mb": 2.997,
+    "bumped": false,
+    "stop_reason": "С последнего повышения прошло 0 дн.; требуется не меньше 1 дн.",
     "price_update": {
       "date": "2027-01-02",
-      "duration_sec": 140.033,
+      "duration_sec": 174.2,
       "errors": 0,
-      "total_requests": 598,
+      "total_requests": 608,
       "rate_limited": false
     }
   }
