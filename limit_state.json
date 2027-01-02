@@ -1,20 +1,27 @@
 {
-  "current_limit": 1500,
+  "current_limit": 1750,
   "step": 250,
   "hard_max": 4000,
   "min_days_between_bumps": 1,
-  "max_duration_sec": 900,
+  "max_duration_sec": 900.0,
   "max_error_rate": 0.02,
-  "max_data_mb": 25,
-  "last_bump_date": "2027-01-01",
+  "max_data_mb": 25.0,
+  "last_bump_date": "2027-01-02",
   "last_run": {
-    "date": "2027-01-01",
-    "duration_sec": 0,
+    "date": "2027-01-02",
+    "duration_sec": 256.679,
     "errors": 0,
-    "total_requests": 0,
+    "total_requests": 1513,
     "rate_limited": false,
-    "data_mb": 0,
-    "bumped": false,
-    "stop_reason": "Ожидает первого прогона"
+    "data_mb": 2.96,
+    "bumped": true,
+    "stop_reason": "Все предохранители пройдены",
+    "price_update": {
+      "date": "2027-01-02",
+      "duration_sec": 140.033,
+      "errors": 0,
+      "total_requests": 598,
+      "rate_limited": false
+    }
   }
 }
