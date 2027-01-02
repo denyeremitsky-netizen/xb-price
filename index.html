@@ -239,7 +239,7 @@
                         <!-- Custom Region Picker with SVG Flags -->
                         <div>
                             <span id="profileRegionLabel" class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-gray-400 mb-1.5">
-                                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.2 7-12a7 7 0 1 0-14 0c0 6.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>
+                                <svg class="w-4 h-4 shrink-0 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.2 7-12a7 7 0 1 0-14 0c0 6.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>
                                 <span id="profileRegionLabelText">Регион</span>
                             </span>
                             <button
@@ -270,8 +270,8 @@
                             aria-describedby="bestModeDescription"
                             class="w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl bg-elevated hover:bg-border text-left transition cursor-pointer"
                         >
-                            <span class="flex items-start gap-2.5 min-w-0">
-                                <svg class="w-4 h-4 mt-0.5 shrink-0 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg>
+                            <span class="flex items-center gap-2.5 min-w-0">
+                                <svg class="w-4 h-4 shrink-0 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg>
                                 <span class="min-w-0">
                                     <span id="bestModeLabel" class="block text-xs sm:text-sm font-semibold text-white"></span>
                                     <span id="bestModeDescription" class="mt-0.5 block text-[10px] sm:text-[11px] leading-snug text-gray-400"></span>
@@ -284,7 +284,7 @@
 
                         <div>
                             <label for="displayCurrencySelect" id="profileCurrencyLabel" class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-gray-400 mb-1.5">
-                                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M16 8.5c-.7-.7-1.6-1-2.8-1-1.7 0-2.7.8-2.7 2s1 1.7 2.7 2 2.8.8 2.8 2-1 2-2.8 2c-1.2 0-2.3-.4-3-1.2M12 5.5v13"/></svg>
+                                <svg class="w-4 h-4 shrink-0 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.75 8.5c-.6-.7-1.5-1-2.75-1-1.7 0-2.75.85-2.75 2s1.05 1.75 2.75 2 2.75.85 2.75 2-1.05 2-2.75 2c-1.15 0-2.25-.4-2.9-1.1"/><path d="M12 5.75v12.5"/></svg>
                                 <span id="profileCurrencyLabelText">Валюта</span>
                             </label>
                             <select
@@ -296,7 +296,7 @@
 
                         <div>
                             <span id="profileLangLabel" class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-gray-400 mb-1.5">
-                                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+                                <svg class="w-4 h-4 shrink-0 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
                                 <span id="profileLangLabelText">Язык</span>
                             </span>
                             <button
@@ -313,20 +313,16 @@
 
                         <div id="accountSection" class="pt-3 border-t border-border">
                             <div id="accountLabel" class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-gray-400 mb-2">
-                                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+                                <svg class="w-4 h-4 shrink-0 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
                                 <span id="accountLabelText"></span>
                             </div>
                             <div id="accountSignedOut">
                                 <button id="openAuthModalBtn" type="button" class="w-full px-3 py-2.5 rounded-xl bg-xbox hover:bg-xbox-light text-sm font-semibold text-white transition cursor-pointer"></button>
                             </div>
                             <div id="accountSignedIn" class="hidden space-y-2">
-                                <div class="flex items-center gap-2">
-                                    <svg class="w-4 h-4 shrink-0 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
-                                    <div id="accountIdentity" class="text-sm font-semibold text-white truncate"></div>
-                                </div>
+                                <div id="accountIdentity" class="text-sm font-semibold text-white truncate"></div>
                                 <div id="accountSyncStatus" class="text-xs text-gray-400" role="status" aria-live="polite"></div>
-                                <button id="openProfileModalBtn" type="button" class="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-elevated hover:bg-border border border-border text-sm font-semibold text-white transition cursor-pointer">
-                                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+                                <button id="openProfileModalBtn" type="button" class="w-full px-3 py-2 rounded-xl bg-elevated hover:bg-border border border-border text-sm font-semibold text-white transition cursor-pointer">
                                     <span id="openProfileLabel"></span>
                                 </button>
                             </div>
