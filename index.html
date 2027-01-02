@@ -238,7 +238,10 @@
                     >
                         <!-- Custom Region Picker with SVG Flags -->
                         <div>
-                            <span id="profileRegionLabel" class="block text-[11px] font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Регион</span>
+                            <span id="profileRegionLabel" class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-gray-400 mb-1.5">
+                                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.2 7-12a7 7 0 1 0-14 0c0 6.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>
+                                <span id="profileRegionLabelText">Регион</span>
+                            </span>
                             <button
                                 id="regionSelectBtn"
                                 type="button"
@@ -258,8 +261,32 @@
                             ></div>
                         </div>
 
+                        <button
+                            id="bestModeBtn"
+                            type="button"
+                            role="switch"
+                            aria-checked="false"
+                            aria-labelledby="bestModeLabel"
+                            aria-describedby="bestModeDescription"
+                            class="w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl bg-elevated hover:bg-border text-left transition cursor-pointer"
+                        >
+                            <span class="flex items-start gap-2.5 min-w-0">
+                                <svg class="w-4 h-4 mt-0.5 shrink-0 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg>
+                                <span class="min-w-0">
+                                    <span id="bestModeLabel" class="block text-xs sm:text-sm font-semibold text-white"></span>
+                                    <span id="bestModeDescription" class="mt-0.5 block text-[10px] sm:text-[11px] leading-snug text-gray-400"></span>
+                                </span>
+                            </span>
+                            <span id="bestModeSwitchTrack" class="relative w-9 h-5 shrink-0 rounded-full bg-gray-600 transition-colors" aria-hidden="true">
+                                <span id="bestModeSwitchThumb" class="absolute left-0.5 top-0.5 w-4 h-4 rounded-full bg-white shadow transition-transform"></span>
+                            </span>
+                        </button>
+
                         <div>
-                            <label for="displayCurrencySelect" id="profileCurrencyLabel" class="block text-[11px] font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Валюта</label>
+                            <label for="displayCurrencySelect" id="profileCurrencyLabel" class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-gray-400 mb-1.5">
+                                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M16 8.5c-.7-.7-1.6-1-2.8-1-1.7 0-2.7.8-2.7 2s1 1.7 2.7 2 2.8.8 2.8 2-1 2-2.8 2c-1.2 0-2.3-.4-3-1.2M12 5.5v13"/></svg>
+                                <span id="profileCurrencyLabelText">Валюта</span>
+                            </label>
                             <select
                                 id="displayCurrencySelect"
                                 aria-label="Display currency"
@@ -267,29 +294,17 @@
                             ></select>
                         </div>
 
-                        <button
-                            id="bestModeBtn"
-                            type="button"
-                            aria-pressed="false"
-                            class="w-full inline-flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer"
-                        >
-                            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-                            </svg>
-                            <span id="bestModeLabel"></span>
-                        </button>
-
                         <div>
-                            <span id="profileLangLabel" class="block text-[11px] font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Язык</span>
+                            <span id="profileLangLabel" class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-gray-400 mb-1.5">
+                                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+                                <span id="profileLangLabelText">Язык</span>
+                            </span>
                             <button
                                 id="langToggleBtn"
                                 type="button"
                                 class="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-elevated hover:bg-border border border-border text-xs sm:text-sm font-bold text-white transition cursor-pointer"
                             >
                                 <span class="flex items-center gap-2">
-                                    <svg class="w-4 h-4 text-xbox-light shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-                                    </svg>
                                     <span id="langCode">RU</span>
                                 </span>
                                 <span class="text-[11px] font-medium text-gray-400">RU / UA / EN</span>
@@ -297,13 +312,23 @@
                         </div>
 
                         <div id="accountSection" class="pt-3 border-t border-border">
+                            <div id="accountLabel" class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-gray-400 mb-2">
+                                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+                                <span id="accountLabelText"></span>
+                            </div>
                             <div id="accountSignedOut">
                                 <button id="openAuthModalBtn" type="button" class="w-full px-3 py-2.5 rounded-xl bg-xbox hover:bg-xbox-light text-sm font-semibold text-white transition cursor-pointer"></button>
                             </div>
                             <div id="accountSignedIn" class="hidden space-y-2">
-                                <div id="accountIdentity" class="text-sm font-semibold text-white truncate"></div>
+                                <div class="flex items-center gap-2">
+                                    <svg class="w-4 h-4 shrink-0 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+                                    <div id="accountIdentity" class="text-sm font-semibold text-white truncate"></div>
+                                </div>
                                 <div id="accountSyncStatus" class="text-xs text-gray-400" role="status" aria-live="polite"></div>
-                                <button id="openProfileModalBtn" type="button" class="w-full px-3 py-2 rounded-xl bg-elevated hover:bg-border border border-border text-sm font-semibold text-white transition cursor-pointer"></button>
+                                <button id="openProfileModalBtn" type="button" class="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-elevated hover:bg-border border border-border text-sm font-semibold text-white transition cursor-pointer">
+                                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+                                    <span id="openProfileLabel"></span>
+                                </button>
                             </div>
                         </div>
 
@@ -466,7 +491,6 @@
                         </div>
                         <p id="modalSaleEndHint" class="hidden"></p>
                         <p id="modalLocalPriceHint" class="hidden text-xs text-gray-400 mt-1"></p>
-                        <p id="modalBestPrice" class="hidden text-xs text-gray-400 mt-1"></p>
                     </div>
                     <div id="modalEditionSlot" class="hidden flex items-center sm:justify-end min-w-0">
                         <!-- Xbox Store-style Edition Picker -->
@@ -776,6 +800,8 @@
                     budgetAll: 'Любой бюджет',
                     budgetUnder: 'До',
                     bestMode: 'Лучшая цена',
+                    bestModeDescription: 'Показывать лучшую цену в каталоге',
+                    accountLabel: 'Аккаунт',
                     genreAll: 'Все жанры',
                     sortDiscount: 'По скидке',
                     sortPriceAsc: 'Сначала дешёвые',
@@ -894,6 +920,8 @@
                     budgetAll: 'Будь-який бюджет',
                     budgetUnder: 'До',
                     bestMode: 'Найкраща ціна',
+                    bestModeDescription: 'Показувати найкращу ціну в каталозі',
+                    accountLabel: 'Акаунт',
                     genreAll: 'Усі жанри',
                     sortDiscount: 'За знижкою',
                     sortPriceAsc: 'Спочатку дешеві',
@@ -1011,7 +1039,9 @@
                     installUnavailable: 'App installation is not available in this browser.',
                     budgetAll: 'Any budget',
                     budgetUnder: 'Under',
-                    bestMode: 'Best Price',
+                    bestMode: 'Best price',
+                    bestModeDescription: 'Show best price in catalog',
+                    accountLabel: 'Account',
                     genreAll: 'All Genres',
                     sortDiscount: 'Biggest Discount',
                     sortPriceAsc: 'Lowest Price',
@@ -1960,11 +1990,15 @@
             function renderBestModeBtn() {
                 const btn = document.getElementById('bestModeBtn');
                 document.getElementById('bestModeLabel').textContent = t('bestMode');
-                btn.setAttribute('aria-pressed', String(state.bestMode));
+                document.getElementById('bestModeDescription').textContent = t('bestModeDescription');
+                btn.setAttribute('aria-checked', String(state.bestMode));
+                document.getElementById('bestModeSwitchThumb').classList.toggle('translate-x-4', state.bestMode);
                 if (state.bestMode) {
-                    btn.className = 'w-full inline-flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-xbox text-white';
+                    btn.className = 'w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl bg-xbox/15 border border-xbox-light/40 hover:bg-xbox/20 text-left transition cursor-pointer';
+                    document.getElementById('bestModeSwitchTrack').className = 'relative w-9 h-5 shrink-0 rounded-full bg-xbox-light transition-colors';
                 } else {
-                    btn.className = 'w-full inline-flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-elevated hover:bg-border text-gray-300';
+                    btn.className = 'w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl bg-elevated hover:bg-border text-left transition cursor-pointer';
+                    document.getElementById('bestModeSwitchTrack').className = 'relative w-9 h-5 shrink-0 rounded-full bg-gray-600 transition-colors';
                 }
             }
 
@@ -2148,11 +2182,12 @@
                     btn.setAttribute('aria-label', t('clearSearchAria'));
                 });
                 document.getElementById('langCode').textContent = state.lang.toUpperCase();
-                document.getElementById('profileRegionLabel').textContent = t('regionLabel');
-                document.getElementById('profileCurrencyLabel').textContent = t('currencyLabel');
-                document.getElementById('profileLangLabel').textContent = t('langLabel');
+                document.getElementById('profileRegionLabelText').textContent = t('regionLabel');
+                document.getElementById('profileCurrencyLabelText').textContent = t('currencyLabel');
+                document.getElementById('profileLangLabelText').textContent = t('langLabel');
+                document.getElementById('accountLabelText').textContent = t('accountLabel');
                 document.getElementById('openAuthModalBtn').textContent = t('accountSignIn');
-                document.getElementById('openProfileModalBtn').textContent = t('openProfile');
+                document.getElementById('openProfileLabel').textContent = t('openProfile');
                 document.getElementById('authEmailLabel').textContent = t('authEmail');
                 document.getElementById('authPasswordLabel').textContent = t('authPassword');
                 document.getElementById('profileModalTitle').textContent = t('profileTitle');
@@ -2364,6 +2399,7 @@
                 grid.innerHTML = visibleEntries.map(({ game, displayTitle, editionCount }) => {
                     const selectedPrice = getGamePriceInRegion(game, regionObj);
                     const bestPrice = state.bestMode ? getBestAvailablePrice(game) : null;
+                    const showBestPrice = bestPrice && (!selectedPrice.available || bestPrice.region.code !== regionObj.code);
                     const isFav = state.wishlist.includes(game.id);
                     const saleMeta = selectedPrice.available && selectedPrice.discount > 0 ? getSaleEndMeta(selectedPrice.end) : null;
 
@@ -2375,13 +2411,13 @@
                         <div class="flex flex-col items-start gap-0.5">
                             ${selectedPrice.available ? `
                                 <div class="flex items-center gap-1 min-w-0 whitespace-nowrap">
-                                    ${selectedPrice.discount > 0 ? `<span class="text-[9px] sm:text-[10px] text-gray-500 line-through shrink-0">${escapeHtml(formatMoney(convertUsdToCurrency(selectedPrice.usdOriginal, displayObj), displayObj))}</span>` : ''}
                                     ${getFlagSvg(regionObj.code, 'w-3 h-[8px]')}
-                                    <span class="text-[11px] sm:text-xs font-extrabold text-white truncate min-w-0">${escapeHtml(formatMoney(convertUsdToCurrency(selectedPrice.usdCurrent, displayObj), displayObj))}</span>
+                                    <span class="text-sm sm:text-base font-extrabold text-white truncate min-w-0">${escapeHtml(formatMoney(convertUsdToCurrency(selectedPrice.usdCurrent, displayObj), displayObj))}</span>
+                                    ${selectedPrice.discount > 0 ? `<span class="text-[9px] sm:text-[10px] text-gray-500 line-through shrink-0">${escapeHtml(formatMoney(convertUsdToCurrency(selectedPrice.usdOriginal, displayObj), displayObj))}</span>` : ''}
                                     ${selectedPrice.discount > 0 ? `<span class="px-1 py-0.5 rounded bg-xbox-light text-white text-[9px] sm:text-[10px] font-extrabold leading-none shrink-0">-${selectedPrice.discount}%</span>` : ''}
                                 </div>
                             ` : `<div class="text-xs font-semibold text-gray-500">${escapeHtml(t('noDirectStore'))}</div>`}
-                            ${bestPrice ? `
+                            ${showBestPrice ? `
                                 <div class="flex items-center gap-1 text-[10px] text-gray-400 whitespace-nowrap">
                                     <span>${escapeHtml(t('bestShort'))}</span>
                                     ${getFlagSvg(bestPrice.region.code, 'w-3 h-[8px]')}
@@ -2715,7 +2751,6 @@
                 const regionObj = getRegion(state.region);
                 const displayObj = getDisplayCurrencyObj();
                 const p = getGamePriceInRegion(game, regionObj);
-                const bestAvailable = getBestAvailablePrice(game);
                 const displayCurrent = p.available ? convertUsdToCurrency(p.usdCurrent, displayObj) : null;
                 const displayOriginal = p.available ? convertUsdToCurrency(p.usdOriginal, displayObj) : null;
                 const isFav = state.wishlist.includes(game.id);
@@ -2771,7 +2806,6 @@
                 const pillEl = document.getElementById('modalDiscountPill');
                 const saleEndEl = document.getElementById('modalSaleEndHint');
                 const localHintEl = document.getElementById('modalLocalPriceHint');
-                const bestPriceEl = document.getElementById('modalBestPrice');
 
                 if (p.available) {
                     currEl.className = 'text-2xl sm:text-3xl font-extrabold text-white';
@@ -2808,14 +2842,6 @@
                     localHintEl.textContent = t('noPriceModalDesc');
                     localHintEl.classList.remove('hidden');
                 }
-                if (state.bestMode && bestAvailable) {
-                    bestPriceEl.innerHTML = `${escapeHtml(t('bestShort'))} ${getFlagSvg(bestAvailable.region.code, 'w-3.5 h-[10px]')} ${escapeHtml(formatMoney(convertUsdToCurrency(bestAvailable.usdCurrent, displayObj), displayObj))}`;
-                    bestPriceEl.classList.remove('hidden');
-                } else {
-                    bestPriceEl.textContent = '';
-                    bestPriceEl.classList.add('hidden');
-                }
-
                 document.getElementById('modalCompareTitle').textContent = t('compareTitle');
                 const allRows = REGIONS.map(r => {
                     const rp = getGamePriceInRegion(game, r);
