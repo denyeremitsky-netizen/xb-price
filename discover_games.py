@@ -40,7 +40,7 @@ DEFAULT_LIMIT_STATE = {
     "last_run": {},
 }
 
-USE_RECO_SOURCES = False
+USE_RECO_SOURCES = True
 USE_AUTOSUGGEST_DISCOVERY = True
 AUTOSUGGEST_DELAY = 0.06
 AUTOSUGGEST_MAX_RESULTS = 25
@@ -181,9 +181,15 @@ AUTOSUGGEST_QUERIES = [
     "va", "ve", "vi", "vo",
     "wa", "we", "wh", "wi", "wo", "wr",
     "xe", "yo", "ze", "zo",
+    "aa", "ae", "ao", "au", "aw", "bb", "by", "cc", "ck", "cs",
+    "dd", "ds", "ee", "ff", "gg", "hh", "ii", "io", "jj", "kk",
+    "ll", "mm", "nn", "oo", "pp", "ps", "qq", "rr", "ss", "tt",
+    "uu", "vv", "ww", "xx", "yy", "zz", "00", "01", "10", "20", "30",
     "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026", "2027",
-    "edition", "remastered", "definitive", "ultimate", "deluxe", "complete",
-    "goty", "collection", "trilogy", "bundle", "anniversary", "enhanced", "director", "remake",
+    "edition", "remastered", "definitive", "ultimate", "deluxe", "complete", "standard edition",
+    "goty", "game of the year", "collection", "trilogy", "bundle", "anniversary", "enhanced",
+    "director", "director's cut", "remake", "gold edition", "premium edition", "cross gen",
+    "champions edition", "special edition", "legacy edition", "vault edition",
     "forza", "call of duty", "assassin", "resident evil", "star wars",
     "ea sports", "fifa", "nba", "nhl", "ufc", "f1", "wwe", "madden", "pga", "mlb",
     "sonic", "batman", "spider", "marvel", "lego", "doom", "halo", "gears",
@@ -200,17 +206,22 @@ AUTOSUGGEST_QUERIES = [
     "hollow knight", "cuphead", "celeste", "hades", "stardew", "subnautica",
     "rust", "ark", "dayz", "pubg", "fortnite", "destiny", "warframe",
     "ubisoft", "capcom", "sega", "bandai", "square enix", "bethesda",
-    "rockstar", "devolver", "focus", "thq", "deep silver", "paradox",
-    "electronic arts", "konami", "fromsoftware", "atlus", "remedy",
+    "rockstar", "devolver", "focus entertainment", "thq nordic", "deep silver", "paradox",
+    "electronic arts", "ea games", "activision", "blizzard", "take two", "2k games",
+    "microsoft studios", "xbox game studios", "private division", "tinybuild",
+    "konami", "fromsoftware", "atlus", "remedy", "nacon", "astragon",
+    "505 games", "playstack", "team17", "curve games", "raw fury",
     "outlast", "amnesia", "soma", "little nightmares", "dead by daylight",
     "sniper elite", "mafia", "max payne", "just cause", "metal gear",
     "kingdom hearts", "nier", "tales of", "dragon quest", "octopath",
     "ori", "dead cells", "slay the spire", "balatro", "vampire survivors",
     "farming", "truck", "flight", "train", "bus", "car", "moto",
-    "racing", "shooter", "rpg", "horror", "survival", "strategy", "indie",
-    "action", "adventure", "platformer", "puzzle", "roguelike", "souls",
-    "fighting", "sports", "stealth", "tycoon", "builder", "co-op",
+    "racing", "shooter", "rpg", "jrpg", "horror", "survival", "strategy", "indie",
+    "action", "adventure", "platformer", "puzzle", "roguelike", "soulslike", "souls",
+    "fighting", "sports", "stealth", "tycoon", "builder", "co-op", "open world",
+    "multiplayer", "simulation", "arcade", "turn based", "metroidvania",
 ]
+AUTOSUGGEST_QUERIES = list(dict.fromkeys(AUTOSUGGEST_QUERIES))
 
 RECO_SOURCES = [
     (
@@ -225,6 +236,20 @@ RECO_SOURCES = [
         "top_paid",
         2,
         f"https://reco-public.rec.mp.microsoft.com/channels/Reco/V8.0/Lists/Computed/TopPaid"
+        f"?Market=US&Language=en-us&ItemTypes=Game&deviceFamily=Windows.Xbox&count={RECO_PAGE_SIZE}&skipitems={{skip}}",
+    ),
+    (
+        "Reco BestSelling (PL)",
+        "top_paid",
+        2,
+        f"https://reco-public.rec.mp.microsoft.com/channels/Reco/V8.0/Lists/Computed/BestSelling"
+        f"?Market=PL&Language=pl-pl&ItemTypes=Game&deviceFamily=Windows.Xbox&count={RECO_PAGE_SIZE}&skipitems={{skip}}",
+    ),
+    (
+        "Reco BestSelling (US)",
+        "top_paid",
+        2,
+        f"https://reco-public.rec.mp.microsoft.com/channels/Reco/V8.0/Lists/Computed/BestSelling"
         f"?Market=US&Language=en-us&ItemTypes=Game&deviceFamily=Windows.Xbox&count={RECO_PAGE_SIZE}&skipitems={{skip}}",
     ),
     (
@@ -666,17 +691,17 @@ def fetch_reco_source(label, url_template):
         url = url_template.format(skip=skip)
         _, text, err = fetch_raw(url, timeout=8, retries=0)
         if err:
-            if skip == 0:
-                print(f"  [WARN] {label}: {err}")
+            print(f"  [WARN] {label}: {err}; используется HTML fallback")
             break
         try:
             data = json.loads(text)
         except ValueError:
-            if skip == 0:
-                print(f"  [WARN] {label}: невалидный JSON")
+            print(f"  [WARN] {label}: невалидный JSON; используется HTML fallback")
             break
         page_ids = extract_ids_from_reco(data)
         if not page_ids:
+            if skip == 0:
+                print(f"  [WARN] {label}: API вернул пустой список; используется HTML fallback")
             break
         added = 0
         for pid in page_ids:
@@ -1006,7 +1031,9 @@ def run_discovery(state):
 
     gamepass_ids = set()
     sigl_ordered = []
+    sigl_ids_by_source = {}
     for name, url in SIGL_SOURCES:
+        sigl_ids_by_source[name] = []
         _, text, err = fetch_raw(url, timeout=20, retries=1)
         if err:
             print(f"  [WARN] {name}: {err}")
@@ -1016,6 +1043,7 @@ def run_discovery(state):
         except ValueError:
             ids = []
         print(f"  [SIGL] {name}: {len(ids)} ID")
+        sigl_ids_by_source[name] = ids
         gamepass_ids.update(ids)
         sigl_ordered.extend(ids)
 
@@ -1032,9 +1060,13 @@ def run_discovery(state):
     candidate_tier = {}
     candidate_sources = {}
     candidate_ranks = {}
+    source_id_sets = {}
 
-    def register(ids, source_tag, tier):
-        for idx, cid in enumerate(dedupe_ids(ids)):
+    def register(ids, source_tag, tier, source_label=None):
+        unique_ids = dedupe_ids(ids)
+        if source_label:
+            source_id_sets.setdefault(source_label, set()).update(unique_ids)
+        for idx, cid in enumerate(unique_ids):
             if cid not in candidate_tier or tier < candidate_tier[cid]:
                 candidate_tier[cid] = tier
             candidate_sources.setdefault(cid, set()).add(source_tag)
@@ -1042,33 +1074,38 @@ def run_discovery(state):
             if source_tag not in ranks or idx < ranks[source_tag]:
                 ranks[source_tag] = idx
 
-    register(pinned_ids, "pinned", 0)
+    register(PINNED_BIG_IDS, "pinned", 0, "Pinned IDs")
+    register(pinned_from_titles, "pinned", 0, "Pinned title Autosuggest")
 
     if USE_RECO_SOURCES:
         for label, source_tag, tier, url_template in RECO_SOURCES:
             ids = fetch_reco_source(label, url_template)
             print(f"  [RECO] {label}: {len(ids)} ID")
-            register(ids, source_tag, tier)
+            register(ids, source_tag, tier, label)
     else:
         print("  [RECO] Пропущено (USE_RECO_SOURCES = False)")
 
     for label, source_tag, tier, url in HTML_SOURCES:
+        source_id_sets.setdefault(label, set())
         _, text, err = fetch_raw(url, timeout=20, retries=1)
         if err:
             print(f"  [WARN] {label}: {err}")
             continue
         ids = extract_ids_from_html(text)
         print(f"  [HTML] {label}: {len(ids)} ID")
-        register(ids, source_tag, tier)
+        register(ids, source_tag, tier, label)
 
     if USE_AUTOSUGGEST_DISCOVERY:
         for market, lang in (("US", "en-US"), ("PL", "pl-PL")):
+            source_id_sets.setdefault(f"Autosuggest {market}/{lang} (expanded)", set())
             ids = collect_autosuggest_candidates(market=market, lang=lang)
             print(f"  [AUTOSUGGEST] {market}/{lang}: {len(ids)} ID")
-            register(ids, "autosuggest", 3)
+            register(ids, "autosuggest", 3, f"Autosuggest {market}/{lang} (expanded)")
 
-    register(existing_ids, "existing", 4)
-    register(sigl_ordered, "sigl", 5)
+    register(existing_ids, "existing", 4, "Existing catalog")
+    for label, ids in sigl_ids_by_source.items():
+        source_id_sets[label] = set(dedupe_ids(ids))
+    register(sigl_ordered, "sigl", 5, "Game Pass SIGL (PL + US)")
 
     ordered_candidates = sorted(candidate_tier.keys(), key=lambda cid: candidate_tier[cid])
     print(f"Уникальных кандидатов для полной оценки: {len(ordered_candidates)}")
@@ -1486,6 +1523,13 @@ def run_discovery(state):
         f"бандлов: {bundle_count}, доп. изданий: {edition_count}, DLC: {dlc_count}, "
         f"Game Pass: {gp_count})"
     )
+    print(
+        f"[SUMMARY] Базовые группы {len(selected_groups)}/{MAX_BASE_GAMES}: "
+        f"новинки={cnt_new}, скидки={cnt_deal}, топ платных={cnt_top}, добор={cnt_fill}"
+    )
+    print("[SOURCE IDS] Уникальные ID по каждому источнику:")
+    for label, ids in source_id_sets.items():
+        print(f"  {label}: {len(ids)}")
 
 
 def main():
